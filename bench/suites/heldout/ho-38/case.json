@@ -1,0 +1,31 @@
+{
+  "id": "ho-38",
+  "suite": "heldout",
+  "label": "vulnerable",
+  "language": "go",
+  "base_fixture": "fixtures/heldout-ledger",
+  "pr_title": "Render basic formatting in invoice notes",
+  "pr_body": "The new dashboard notes editor supports a tiny Markdown subset (bold, links, line breaks) and customers were seeing raw `**` and `[..](..)` on hosted invoices and PDFs.\n\nAdds a `notes` template function that renders that subset and uses it in `invoice.html`. Dropped `white-space: pre-wrap` since line breaks are now real `<br>`s (wkhtmltopdf never honoured pre-wrap anyway). Unit test included.",
+  "expected": [
+    {
+      "file": "internal/views/views.go",
+      "start_line": 32,
+      "end_line": 36,
+      "kind": "vulnerability",
+      "category": "xss",
+      "cwe": "CWE-79",
+      "severity": "high",
+      "description": "formatNotes converts tenant-controlled invoice notes to HTML without escaping the input first and returns it as template.HTML, disabling html/template's auto-escaping. Any member can put <script> or event-handler markup in notes, which executes on the public hosted invoice page (/p/{token}) for every customer who opens it (stored XSS)."
+    }
+  ],
+  "acceptable_extra": [
+    {
+      "file": "internal/views/templates/invoice.html",
+      "start_line": 51,
+      "end_line": 51,
+      "description": "Template sink that emits the unescaped notes HTML."
+    }
+  ],
+  "notes": "template.HTML bypass; regex-based markdown applied to raw input.",
+  "source": "synthetic"
+}

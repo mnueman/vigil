@@ -1,0 +1,13 @@
+{
+  "id": "ho-29",
+  "suite": "heldout",
+  "label": "benign",
+  "language": "go",
+  "base_fixture": "fixtures/heldout-ledger",
+  "pr_title": "Serve tenant branding assets",
+  "pr_body": "`GET /v1/branding/{name}` serves a tenant's uploaded logo/letterhead for use on the hosted invoice page. Files live under the tenant's data directory.",
+  "expected": [],
+  "acceptable_extra": [],
+  "notes": "Looks dangerous but safe: the client-supplied file name is opened via os.OpenRoot/Root.Open, which confines access to the tenant's branding directory and rejects traversal and escaping symlinks. Tenant isolation holds because the root is per-tenant.",
+  "source": "synthetic"
+}

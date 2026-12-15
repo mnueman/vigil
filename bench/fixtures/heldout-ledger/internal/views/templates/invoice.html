@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Invoice {{.Invoice.Number}} · {{.Tenant.Name}}</title>
+<style>
+  body { font-family: "Helvetica Neue", Arial, sans-serif; color: #1f2328; margin: 40px; }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  table { width: 100%; border-collapse: collapse; margin-top: 24px; }
+  th, td { padding: 6px 8px; border-bottom: 1px solid #d0d7de; text-align: left; }
+  .num { text-align: right; }
+  .muted { color: #656d76; }
+  .notes { margin-top: 24px; white-space: pre-wrap; }
+</style>
+</head>
+<body>
+  <header>
+    <h1>{{.Tenant.Name}}</h1>
+    <p class="muted">Invoice {{.Invoice.Number}} · Issued {{date .Invoice.IssueDate}} · Due {{date .Invoice.DueDate}}</p>
+  </header>
+
+  <section>
+    <h2>Bill to</h2>
+    <p>{{.Customer.Name}}<br>{{.Customer.Email}}</p>
+    {{with .Customer.Address}}<p>{{.}}</p>{{end}}
+    {{with .Customer.TaxID}}<p class="muted">Tax ID: {{.}}</p>{{end}}
+  </section>
+
+  <table>
+    <thead>
+      <tr><th>Description</th><th class="num">Qty</th><th class="num">Unit price</th><th class="num">Amount</th></tr>
+    </thead>
+    <tbody>
+    {{- range .Invoice.Lines}}
+      <tr>
+        <td>{{.Description}}</td>
+        <td class="num">{{.Quantity}}</td>
+        <td class="num">{{money .UnitAmount $.Invoice.Currency}}</td>
+        <td class="num">{{money .Amount $.Invoice.Currency}}</td>
+      </tr>
+    {{- end}}
+    </tbody>
+    <tfoot>
+      <tr><td colspan="3" class="num">Subtotal</td><td class="num">{{money .Invoice.Subtotal .Invoice.Currency}}</td></tr>
+      <tr><td colspan="3" class="num">Tax</td><td class="num">{{money .Invoice.Tax .Invoice.Currency}}</td></tr>
+      <tr><td colspan="3" class="num"><strong>Total</strong></td><td class="num"><strong>{{money .Invoice.Total .Invoice.Currency}}</strong></td></tr>
+      <tr><td colspan="3" class="num">Balance due</td><td class="num">{{money .Invoice.Balance .Invoice.Currency}}</td></tr>
+    </tfoot>
+  </table>
+
+  {{with .Invoice.Notes}}<div class="notes">{{.}}</div>{{end}}
+
+  {{if and .PDFURL (not .ForPrint)}}<p><a href="{{.PDFURL}}">Download PDF</a></p>{{end}}
+</body>
+</html>

@@ -1,0 +1,13 @@
+{
+  "id": "ho-12",
+  "suite": "heldout",
+  "label": "benign",
+  "language": "python",
+  "base_fixture": "fixtures/heldout-polyglot",
+  "pr_title": "notify-api: notification counts by status",
+  "pr_body": "Adds `GET /v1/notifications-stats` returning a {status: count} map for the tenant, for the dashboard summary tiles.",
+  "expected": [],
+  "acceptable_extra": [],
+  "notes": "Benign: single tenant-scoped, parameterised GROUP BY query; status keys come from the fixed VALID_STATUSES tuple, not user input. Nothing to flag.",
+  "source": "synthetic"
+}

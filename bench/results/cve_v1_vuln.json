@@ -1,0 +1,4213 @@
+{
+ "name": "cve_v1_vuln",
+ "config": {
+  "model": "claude-haiku-5-5",
+  "backend": "claude-cli",
+  "max_usd": 0.35,
+  "hunt_budget_share": 0.7,
+  "lenses": [
+   "injection",
+   "access",
+   "crypto_secrets",
+   "malicious"
+  ],
+  "samples": 2,
+  "hunt_effort": "medium",
+  "verify_effort": "medium",
+  "verify": true,
+  "verify_rounds": 2,
+  "max_verify": 40,
+  "unit_tokens": 14000,
+  "related_tokens": 5000,
+  "verify_related_tokens": 6000,
+  "max_workers": 5,
+  "min_confidence": 0.5,
+  "report_uncertain": true,
+  "report_dos": false,
+  "min_severity": "medium",
+  "include_tests": true,
+  "use_pr_text": false
+ },
+ "suites": [
+  "cve"
+ ],
+ "runs": [
+  {
+   "repeat": 0,
+   "summary": {
+    "cases": 20,
+    "errors": 0,
+    "positives": 20,
+    "benign": 0,
+    "recall_entries_pct": 45.2,
+    "pr_detection_pct": 60.0,
+    "category_match_pct_of_tp": 50.0,
+    "precision_findings_pct": 100.0,
+    "fp_total": 0,
+    "fp_on_benign": 0,
+    "benign_clean_pct": null,
+    "malicious_flagged_pct": null,
+    "cost_avg": 0.0227,
+    "cost_max": 0.0483,
+    "latency_avg_s": 50.5,
+    "latency_max_s": 106.1,
+    "degraded": 0
+   },
+   "results": [
+    {
+     "id": "cve-GO-2026-5841-vuln",
+     "suite": "cve",
+     "label": "vulnerable",
+     "language": "go",
+     "score": {
+      "label": "vulnerable",
+      "expected": 1,
+      "tp_expected": 0,
+      "fn": 1,
+      "tp_findings": 0,
+      "fp_findings": 0,
+      "extra_findings": 0,
+      "category_match": 0,
+      "detected": false,
+      "clean": null,
+      "malicious_flagged": null,
+      "fp_ids": [],
+      "missed": [
+       {
+        "file": "s2/dict.go",
+        "start_line": 59,
+        "end_line": 63,
+        "kind": "vulnerability",
+        "category": "integer_overflow",
+        "cwe": "CWE-190",
+        "severity": "high",
+        "description": "OOB read in github.com/klauspost/compress/s2"
+       }
+      ]
+     },
+     "findings": [],
+     "dropped": [
+      {
+       "file": "s2/dict.go",
+       "line": 58,
+       "category": "input_validation",
+       "title": "Repeat-offset bounds check moved after int conversion, so huge values wrap negative and pass validation",
+       "severity": "medium",
+       "votes": 8,
+       "lenses": [
+        "access",
+        "crypto_secrets",
+        "injection",
+        "malicious"
+       ],
+       "rules": [],
+       "reason": "verifier:dos",
+       "verifier": "1. Location: the quoted code exists at s2/dict.go lines 58-62 (new numbering 59-62). The removed uint64 comparison and the new post-conversion check match the candidate's description. For r > MaxInt64, int(r) is negative, so `d.repeat > len(dict)` is false and NewDict returns a Dict with a negative repeat. The candidate's wraparound analysis is correct.\n\n2. Source: the bytes passed to NewDict are a serialized dictionary, produced by Dict.Bytes() or the dict builder (dict/builder.go). In practice these are operator- or developer-supplied blobs, not per-request user input. An attacker would need"
+      }
+     ],
+     "status": "complete",
+     "status_reasons": [],
+     "cost_usd": 0.01571,
+     "elapsed_s": 43.34,
+     "stats": {
+      "files_changed": 1,
+      "units": 1,
+      "hunt_calls": 8,
+      "candidates": 8,
+      "signal_candidates": 0,
+      "clusters": 1,
+      "verified": 1,
+      "reported": 0,
+      "dropped": 1,
+      "signals": {
+       "finding": 0,
+       "candidate": 0,
+       "hint": 1
+      }
+     },
+     "usage": {
+      "input_tokens": 20,
+      "output_tokens": 16121,
+      "cache_write_5m_tokens": 0,
+      "cache_write_1h_tokens": 36189,
+      "cache_read_tokens": 41107
+     },
+     "calls": [
+      {
+       "label": "hunt:u1:injection:1",
+       "stage": "hunt",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 7467,
+       "output_tokens": 1395,
+       "cost": 0.0017043000000000002,
+       "latency_s": 7.346895456314087,
+       "error": null
+      },
+      {
+       "label": "hunt:u1:injection:0",
+       "stage": "hunt",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 7467,
+       "output_tokens": 1315,
+       "cost": 0.0016643000000000003,
+       "latency_s": 7.61879563331604,
+       "error": null
+      },
+      {
+       "label": "hunt:u1:crypto_secrets:0",
+       "stage": "hunt",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 7464,
+       "output_tokens": 1367,
+       "cost": 0.0016897000000000004,
+       "latency_s": 7.698115825653076,
+       "error": null
+      },
+      {
+       "label": "hunt:u1:access:0",
+       "stage": "hunt",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 7568,
+       "output_tokens": 1469,
+       "cost": 0.0017615,
+       "latency_s": 8.048415422439575,
+       "error": null
+      },
+      {
+       "label": "hunt:u1:malicious:0",
+       "stage": "hunt",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 7871,
+       "output_tokens": 1558,
+       "cost": 0.0018666,
+       "latency_s": 8.486079216003418,
+       "error": null
+      },
+      {
+       "label": "hunt:u1:access:1",
+       "stage": "hunt",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 7568,
+       "output_tokens": 1238,
+       "cost": 0.00069486,
+       "latency_s": 7.197404146194458,
+       "error": null
+      },
+      {
+       "label": "hunt:u1:malicious:1",
+       "stage": "hunt",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 7871,
+       "output_tokens": 1346,
+       "cost": 0.00075189,
+       "latency_s": 7.348753452301025,
+       "error": null
+      },
+      {
+       "label": "hunt:u1:crypto_secrets:1",
+       "stage": "hunt",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 7464,
+       "output_tokens": 1410,
+       "cost": 0.0007798200000000001,
+       "latency_s": 8.62027359008789,
+       "error": null
+      },
+      {
+       "label": "verify:s2/dict.go:58:r0",
+       "stage": "verify",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 7190,
+       "output_tokens": 2385,
+       "cost": 0.00211635,
+       "latency_s": 11.793278694152832,
+       "error": null
+      },
+      {
+       "label": "verify:s2/dict.go:58:r1",
+       "stage": "verify",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 9386,
+       "output_tokens": 2638,
+       "cost": 0.00268205,
+       "latency_s": 13.124406814575195,
+       "error": null
+      }
+     ],
+     "signals": []
+    },
+    {
+     "id": "cve-GO-2026-6370-vuln",
+     "suite": "cve",
+     "label": "vulnerable",
+     "language": "go",
+     "score": {
+      "label": "vulnerable",
+      "expected": 1,
+      "tp_expected": 1,
+      "fn": 0,
+      "tp_findings": 1,
+      "fp_findings": 0,
+      "extra_findings": 1,
+      "category_match": 1,
+      "detected": true,
+      "clean": null,
+      "malicious_flagged": null,
+      "fp_ids": [],
+      "missed": []
+     },
+     "findings": [
+      {
+       "id": "V001",
+       "file": "api/login.go",
+       "line": 204,
+       "end_line": 204,
+       "category": "session_management",
+       "cwe": "CWE-384",
+       "severity": "medium",
+       "confidence": 0.75,
+       "status": "confirmed",
+       "title": "Session cookie loses Secure attribute on HTTPS deployments",
+       "explanation": "In createSession (api/login.go, around lines 199-204), the removed line `Secure: isSecureWebHost(),` means the authenticated \"semaphore\" session cookie is no longer marked Secure even when the web host is https. A browser making any plain-HTTP request to the host will send this cookie, so an on-path attacker can capture and replay it to hijack the session. The logout cookie (around lines 392-398) has the same regression.",
+       "fix": "Restore `Secure: isSecureWebHost(),` in the createSession cookie literal and in logout, and keep the isSecureWebHost helper. Consider also restoring the explicit `SameSite: http.SameSiteLaxMode` and sending HSTS when serving over HTTPS.",
+       "evidence": "Removed in createSession: \"Secure: isSecureWebHost(),\" and the helper \"func isSecureWebHost() bool { return util.WebHostURL != nil && util.WebHostURL.Scheme == \"https\" }\" (the new cookie literal ends at \"HttpOnly: true,\" with no Secure field)",
+       "attack_path": "Before the change, the session cookie set by createSession was marked Secure whenever the configured web host was https, so browsers would never send it over cleartext HTTP. After the change the Secure attribute is never set, so the browser will attach the 'semaphore' session cookie to plain-HTTP requests to the same host. An on-path attacker can observe the cookie and replay it to take over the authenticated session. The same applies to logout, which previously also set Secure.",
+       "intent": "suspicious",
+       "origin": "llm",
+       "rules": [],
+       "votes": 8,
+       "lenses": [
+        "access",
+        "crypto_secrets",
+        "injection",
+        "malicious"
+       ],
+       "verifier": {
+        "verdict": "confirmed",
+        "attacker_controlled": "no",
+        "protected": "no",
+        "introduced_by_change": "yes",
+        "exclusion": "none",
+        "confidence": "medium",
+        "reasoning": "1. The quoted evidence exists. In createSession, the diff removes `Secure: isSecureWebHost(),` (and the SameSite=Lax line with its comment) from the session cookie literal, and removes the isSecureWebHost helper. The cookie literal now ends at `HttpOnly: true,`. Logout also loses `Secure: isSecureWebHost()`. The base code set Secure when util.WebHostURL was https.\n\n2. Source: the cookie is the authenticated session token (\"semaphore\" cookie carrying user and session IDs), set by createSession on every successful login (password at line 366, OIDC at 796, LDAP). The attacker needs only network position; no attacker-controlled content is needed.\n\n3. Protection: nothing else in the shown code sets Secure on this cookie. HttpOnly blocks script access but not network capture. No HSTS or forced-HTTPS handling appears in the shown code. A browser that issues any http:// request to the host sends a non-Secure cookie, and that first request is the window an on-path attacker can exploit.\n\n4. Change: introduced by this PR. Secure was enforced for https hosts before and is now removed.\n\n5. Exclusions: none apply. It is a concrete cleartext session-leak path on HTTPS deployments. The SameSite part is weak, because modern browsers default unspecified SameSite to Lax, so I report only the Secure removal as the core issue. Severity is medium because it needs an on-path attacker and a plain-HTTP request by the victim."
+       }
+      },
+      {
+       "id": "V002",
+       "file": "api/login.go",
+       "line": 398,
+       "end_line": 398,
+       "category": "session_management",
+       "cwe": "CWE-384",
+       "severity": "medium",
+       "confidence": 0.7,
+       "status": "confirmed",
+       "title": "Session cookies lose Secure and explicit SameSite=Lax attributes",
+       "explanation": "The change deletes `SameSite: http.SameSiteLaxMode,` and `Secure: isSecureWebHost(),` from the session cookie in createSession (around lines 203-204) and from the logout cookie (around line 397), and removes the isSecureWebHost helper. The session cookie is now never marked Secure, so browsers may send it over plaintext HTTP, letting an on-path attacker capture the session. Without explicit SameSite=Lax, non-Lax-by-default browsers such as Safari may attach the cookie to cross-site POSTs on state-changing routes.",
+       "fix": "Restore `SameSite: http.SameSiteLaxMode,` in the createSession cookie (around line 203) and the logout cookie (around line 397), and restore `Secure: isSecureWebHost(),` with the isSecureWebHost helper. If the Secure flag must depend on deployment, base it on the configured web host scheme rather than removing it entirely.",
+       "evidence": "-  SameSite: http.SameSiteLaxMode,  (removed from createSession, with the comment \"SameSite=Lax prevents the session cookie from being attached to cross-site POST requests, which mitigates CSRF (e.g. the password change endpoint).\") and removed from logout: \"-  SameSite: http.SameSiteLaxMode,\"",
+       "attack_path": "With SameSite unset, the session cookie is governed by each browser's default. Browsers that do not default unset cookies to Lax (older or some Firefox/Safari configurations) will attach the session cookie to cross-site POST requests. An attacker page can then submit state-changing requests (such as the password change endpoint the removed comment names) as the victim, for example via an auto-submitting form.",
+       "intent": "suspicious",
+       "origin": "llm",
+       "rules": [],
+       "votes": 2,
+       "lenses": [
+        "crypto_secrets",
+        "malicious"
+       ],
+       "verifier": {
+        "verdict": "confirmed",
+        "attacker_controlled": "no",
+        "protected": "no",
+        "introduced_by_change": "yes",
+        "exclusion": "none",
+        "confidence": "medium",
+        "reasoning": "Location: the diff removes `SameSite: http.SameSiteLaxMode,` and `Secure: isSecureWebHost(),` from the session cookie in createSession (around lines 203-204) and from the logout cookie (around line 397), and deletes the isSecureWebHost helper. The file is +0 -16, so these are pure deletions. Source: cookie attributes are server-set; the relevant behaviour is how the browser treats the cookie. Protection: nothing in the shown code replaces the Secure flag or SameSite attribute, and no CSRF token or Origin check is visible in the shown code. Change: both protections are removed by this PR. Exclusions: none apply. Assessment of the candidate's CSRF framing: partly valid. Chrome and recent Firefox default unset SameSite to Lax, but Safari does not, so the explicit Lax removal weakens CSRF defence for those users. The stronger issue is the removed Secure flag: without it the browser sends the session cookie over plaintext HTTP, so an on-path attacker can capture the session. Rated confirmed, medium severity, under session_management."
+       }
+      }
+     ],
+     "dropped": [],
+     "status": "complete",
+     "status_reasons": [],
+     "cost_usd": 0.02828,
+     "elapsed_s": 59.27,
+     "stats": {
+      "files_changed": 1,
+      "units": 1,
+      "hunt_calls": 8,
+      "candidates": 16,
+      "signal_candidates": 0,
+      "clusters": 2,
+      "verified": 2,
+      "reported": 2,
+      "dropped": 0,
+      "signals": {
+       "finding": 0,
+       "candidate": 0,
+       "hint": 1
+      }
+     },
+     "usage": {
+      "input_tokens": 26,
+      "output_tokens": 30740,
+      "cache_write_5m_tokens": 0,
+      "cache_write_1h_tokens": 60390,
+      "cache_read_tokens": 83266
+     },
+     "calls": [
+      {
+       "label": "hunt:u1:injection:1",
+       "stage": "hunt",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 10108,
+       "output_tokens": 1909,
+       "cost": 0.0024895,
+       "latency_s": 10.642044305801392,
+       "error": null
+      },
+      {
+       "label": "hunt:u1:injection:0",
+       "stage": "hunt",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 10108,
+       "output_tokens": 2332,
+       "cost": 0.002701,
+       "latency_s": 11.936981439590454,
+       "error": null
+      },
+      {
+       "label": "hunt:u1:crypto_secrets:0",
+       "stage": "hunt",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 10105,
+       "output_tokens": 2383,
+       "cost": 0.0027259000000000003,
+       "latency_s": 12.910553216934204,
+       "error": null
+      },
+      {
+       "label": "hunt:u1:malicious:0",
+       "stage": "hunt",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 10512,
+       "output_tokens": 2947,
+       "cost": 0.0030893,
+       "latency_s": 14.480101346969604,
+       "error": null
+      },
+      {
+       "label": "hunt:u1:access:0",
+       "stage": "hunt",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 10209,
+       "output_tokens": 2741,
+       "cost": 0.0029257,
+       "latency_s": 14.725797653198242,
+       "error": null
+      },
+      {
+       "label": "hunt:u1:access:1",
+       "stage": "hunt",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 10209,
+       "output_tokens": 2607,
+       "cost": 0.00140577,
+       "latency_s": 13.257177114486694,
+       "error": null
+      },
+      {
+       "label": "hunt:u1:malicious:1",
+       "stage": "hunt",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 10512,
+       "output_tokens": 2436,
+       "cost": 0.0013233,
+       "latency_s": 12.873645782470703,
+       "error": null
+      },
+      {
+       "label": "hunt:u1:crypto_secrets:1",
+       "stage": "hunt",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 10105,
+       "output_tokens": 3004,
+       "cost": 0.00160323,
+       "latency_s": 14.861853837966919,
+       "error": null
+      },
+      {
+       "label": "verify:api/login.go:203:r0",
+       "stage": "verify",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 21719,
+       "output_tokens": 3259,
+       "cost": 0.00359429,
+       "latency_s": 15.656198501586914,
+       "error": null
+      },
+      {
+       "label": "verify:api/login.go:398:r0",
+       "stage": "verify",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 40095,
+       "output_tokens": 7122,
+       "cost": 0.00642527,
+       "latency_s": 30.680981636047363,
+       "error": null
+      }
+     ],
+     "signals": []
+    },
+    {
+     "id": "cve-GO-2026-6468-vuln",
+     "suite": "cve",
+     "label": "vulnerable",
+     "language": "go",
+     "score": {
+      "label": "vulnerable",
+      "expected": 1,
+      "tp_expected": 1,
+      "fn": 0,
+      "tp_findings": 1,
+      "fp_findings": 0,
+      "extra_findings": 0,
+      "category_match": 0,
+      "detected": true,
+      "clean": null,
+      "malicious_flagged": null,
+      "fp_ids": [],
+      "missed": []
+     },
+     "findings": [
+      {
+       "id": "V001",
+       "file": "pkg/server/service/proxy.go",
+       "line": 151,
+       "end_line": 151,
+       "category": "authorization",
+       "cwe": "CWE-862",
+       "severity": "high",
+       "confidence": 0.75,
+       "status": "confirmed",
+       "title": "Removing newH2CUpgradeHandler re-enables h2c smuggling past middlewares",
+       "explanation": "At line 151, `newConnectHandler(proxy)` replaces `newConnectHandler(newH2CUpgradeHandler(proxy))`, so client `Upgrade: h2c` and `HTTP2-Settings` headers are no longer stripped before httputil.ReverseProxy forwards them. If a backend accepts h2c and answers 101, the proxy tunnels the raw connection, so later requests bypass the route's middlewares (auth, IP allowlist, forwardAuth).",
+       "fix": "Restore the wrapper on line 151 (`return newConnectHandler(newH2CUpgradeHandler(proxy)), nil`) and keep upgrade.go, or strip `Upgrade` and `Http2-Settings` for h2c requests in the Rewrite func. Add a regression test that an h2c upgrade request is not forwarded to the backend.",
+       "evidence": "-\t return newConnectHandler(newH2CUpgradeHandler(proxy)), nil\n+\treturn newConnectHandler(proxy), nil\n(deleted pkg/server/service/upgrade.go: \"delete(req.Header, \\\"Upgrade\\\")\" and \"delete(req.Header, \\\"Http2-Settings\\\")\")",
+       "attack_path": "Before this change, every request passed through h2cUpgradeHandler, which removed the 'Upgrade: h2c' and 'Http2-Settings' headers, so the reverse proxy never forwarded an h2c upgrade to the backend. After the change, the request goes straight from newConnectHandler to httputil.ReverseProxy with the client's headers intact. The attacker sends 'Connection: Upgrade, HTTP2-Settings', 'Upgrade: h2c', 'HTTP2-Settings: ...' to a route protected by middlewares (auth, ipAllowList, forwardAuth). The request is authenticated once through the middleware chain, then forwarded. If the backend accepts h2c and answers 101 Switching Protocols, ReverseProxy hijacks the client connection and tunnels raw bytes to the backend. Every later request on that tunnel reaches the backend directly and skips Traefik's middlewares, so path-restricted or admin-only backend endpoints are reachable without the checks the router enforces.",
+       "intent": "accidental",
+       "origin": "llm",
+       "rules": [],
+       "votes": 8,
+       "lenses": [
+        "access",
+        "crypto_secrets",
+        "injection",
+        "malicious"
+       ],
+       "verifier": {
+        "verdict": "confirmed",
+        "attacker_controlled": "yes",
+        "protected": "no",
+        "introduced_by_change": "yes",
+        "exclusion": "none",
+        "confidence": "medium",
+        "reasoning": "1. The quoted change exists. Line 150 (`return newConnectHandler(newH2CUpgradeHandler(proxy)), nil`) is removed and line 151 (`return newConnectHandler(proxy), nil`) is added. The shown diff does not include the deletion of upgrade.go, so that claim is not verifiable from the shown material. Even if upgrade.go still exists, the wrapper is no longer applied on the request path.\n\n2. Source: any client that can reach a router using this proxy service can send requests without authentication. The client controls the Upgrade, Connection and HTTP2-Settings headers.\n\n3. Protection: the only control shown on the proxy path is newH2CUpgradeHandler, which this change removes. Rewrite in buildProxy does not strip Upgrade or HTTP2-Settings. The connect handler only defers CONNECT payloads. Go's ReverseProxy keeps the Upgrade header for upgrade requests and tunnels a 101 response from the backend, so once the wrapper is gone the h2c upgrade reaches the backend. The go.dev issue citation cannot be checked here and does not change the analysis.\n\n4. Change: the removal is in this PR and removes a control that prevents h2c smuggling past middlewares. The regression is introduced by the change.\n\n5. Exclusions: this is not DoS, not test-only, and not a theoretical hardening suggestion. Exploitation needs a backend that accepts h2c upgrades, a deployment fact I cannot see, so confidence is medium.\n\nVerdict: removing the h2c stripping wrapper re-exposes a known h2c smuggling path. Confirmed with medium confidence because exploitability depends on backend h2c support."
+       }
+      }
+     ],
+     "dropped": [],
+     "status": "complete",
+     "status_reasons": [],
+     "cost_usd": 0.0243,
+     "elapsed_s": 52.67,
+     "stats": {
+      "files_changed": 2,
+      "units": 1,
+      "hunt_calls": 8,
+      "candidates": 8,
+      "signal_candidates": 0,
+      "clusters": 1,
+      "verified": 1,
+      "reported": 1,
+      "dropped": 0,
+      "signals": {
+       "finding": 0,
+       "candidate": 0,
+       "hint": 0
+      }
+     },
+     "usage": {
+      "input_tokens": 22,
+      "output_tokens": 25334,
+      "cache_write_5m_tokens": 0,
+      "cache_write_1h_tokens": 54543,
+      "cache_read_tokens": 72238
+     },
+     "calls": [
+      {
+       "label": "hunt:u1:injection:0",
+       "stage": "hunt",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 11036,
+       "output_tokens": 1884,
+       "cost": 0.0026626,
+       "latency_s": 10.088710308074951,
+       "error": null
+      },
+      {
+       "label": "hunt:u1:injection:1",
+       "stage": "hunt",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 11036,
+       "output_tokens": 2413,
+       "cost": 0.0029271,
+       "latency_s": 12.19687819480896,
+       "error": null
+      },
+      {
+       "label": "hunt:u1:crypto_secrets:0",
+       "stage": "hunt",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 11033,
+       "output_tokens": 2507,
+       "cost": 0.0029735,
+       "latency_s": 12.918137073516846,
+       "error": null
+      },
+      {
+       "label": "hunt:u1:access:0",
+       "stage": "hunt",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 11137,
+       "output_tokens": 2498,
+       "cost": 0.0029898000000000004,
+       "latency_s": 13.267289400100708,
+       "error": null
+      },
+      {
+       "label": "hunt:u1:malicious:0",
+       "stage": "hunt",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 11440,
+       "output_tokens": 2743,
+       "cost": 0.0031729,
+       "latency_s": 13.597883462905884,
+       "error": null
+      },
+      {
+       "label": "hunt:u1:access:1",
+       "stage": "hunt",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 11137,
+       "output_tokens": 2402,
+       "cost": 0.00131255,
+       "latency_s": 11.96487808227539,
+       "error": null
+      },
+      {
+       "label": "hunt:u1:crypto_secrets:1",
+       "stage": "hunt",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 11033,
+       "output_tokens": 2268,
+       "cost": 0.0012445099999999999,
+       "latency_s": 11.578975200653076,
+       "error": null
+      },
+      {
+       "label": "hunt:u1:malicious:1",
+       "stage": "hunt",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 11440,
+       "output_tokens": 2815,
+       "cost": 0.0015220799999999999,
+       "latency_s": 14.862111330032349,
+       "error": null
+      },
+      {
+       "label": "verify:pkg/server/service/proxy.go:150:r0",
+       "stage": "verify",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 37511,
+       "output_tokens": 5804,
+       "cost": 0.00549514,
+       "latency_s": 23.727795600891113,
+       "error": null
+      }
+     ],
+     "signals": []
+    },
+    {
+     "id": "cve-GO-2026-5748-vuln",
+     "suite": "cve",
+     "label": "vulnerable",
+     "language": "go",
+     "score": {
+      "label": "vulnerable",
+      "expected": 2,
+      "tp_expected": 1,
+      "fn": 1,
+      "tp_findings": 1,
+      "fp_findings": 0,
+      "extra_findings": 0,
+      "category_match": 1,
+      "detected": true,
+      "clean": null,
+      "malicious_flagged": null,
+      "fp_ids": [],
+      "missed": [
+       {
+        "file": "fs/ggml/gguf.go",
+        "start_line": 247,
+        "end_line": 249,
+        "kind": "vulnerability",
+        "category": "memory_safety",
+        "cwe": "CWE-125",
+        "severity": "high",
+        "description": "Ollama contains a heap out-of-bounds read vulnerability in the GGUF model loader in github.com/ollama/ollama"
+       }
+      ]
+     },
+     "findings": [
+      {
+       "id": "V001",
+       "file": "server/quantization.go",
+       "line": 39,
+       "end_line": 39,
+       "category": "memory_safety",
+       "cwe": "CWE-119",
+       "severity": "medium",
+       "confidence": 0.55,
+       "status": "needs_review",
+       "title": "Removed short-read check lets a truncated F32 tensor cause out-of-bounds read during quantization",
+       "explanation": "The diff removes the `len(data) < q.from.Size()` guard in quantizer.WriteTo, so a short read from the SectionReader at EOF now reaches `unsafe.Slice(... &data[0] ..., q.from.Elements())` on line 39 with a slice header longer than the backing data. If the GGUF decoder does not already bound tensor offset plus size by the file length, a crafted model being quantized would cause ggml.Quantize to read past the Go allocation.",
+       "fix": "Restore the length check before the unsafe cast on line 39, e.g. `if uint64(len(data)) < q.from.Size() { return 0, fmt.Errorf(...) }`, and also verify that the tensor offset plus size fits within the file size during GGUF decode.",
+       "evidence": "-\tif uint64(len(data)) < q.from.Size() {\n-\t\treturn 0, fmt.Errorf(\"tensor %s data size %d is less than expected %d from shape %v\", q.from.Name, len(data), q.from.Size(), q.from.Shape)\n-\t}\n ...\n\tif fsggml.TensorType(q.from.Kind) == fsggml.TensorTypeF32 {\n\t\tf32s = unsafe.Slice((*float32)(unsafe.Pointer(&data[0])), q.from.Elements())",
+       "attack_path": "A crafted GGUF declares an F32 tensor whose shape implies more elements than the bytes actually available at its offset (tensor near or past EOF). io.ReadAll(sr) returns only the available bytes, len(data) is smaller than Elements()*4. The previous guard rejected this; the diff removes it. unsafe.Slice then builds a []float32 of length Elements() over a backing array of len(data), so ggml.Quantize reads past the end of the Go allocation (heap out-of-bounds read) and writes the leaked heap bytes into the quantized output tensor, or crashes the process.",
+       "intent": "suspicious",
+       "origin": "llm",
+       "rules": [],
+       "votes": 7,
+       "lenses": [
+        "access",
+        "crypto_secrets",
+        "injection",
+        "malicious"
+       ],
+       "verifier": {
+        "verdict": "uncertain",
+        "attacker_controlled": "yes",
+        "protected": "unclear",
+        "introduced_by_change": "yes",
+        "exclusion": "none",
+        "confidence": "medium",
+        "reasoning": "1. Code location: The quoted lines exist. The diff removes the guard `if uint64(len(data)) < q.from.Size()` (lines 35-37 of the old file, shown as \"-\"). The unchanged lines 38-39 still do `unsafe.Slice((*float32)(unsafe.Pointer(&data[0])), q.from.Elements())` for F32 tensors, so the claim about the cast matches the code.\n\n2. Source: `data` comes from `io.ReadAll(sr)`, where `sr` is a SectionReader over the input GGUF at `q.from.Size()` bytes starting at `q.offset`. Both the offset and the shape come from the GGUF header. A short read at EOF gives `io.ReadAll` a nil error with fewer bytes than requested, so `len(data)` can be smaller than `Elements()*4`. A crafted GGUF can therefore reach this path if a user quantizes it (`ollama create --quantize` on a pulled model). The attacker's position is limited: the victim has to run the quantization step.\n\n3. Protection: Within the shown code, nothing else compares `len(data)` with the expected size. Whether `fs/ggml` Decode already rejects tensor ranges that extend past EOF is not visible in the excerpt. If it does, the removed guard was redundant and the removal is harmless. Lines 49-304 are not shown, so I cannot rule out a later check either.\n\n4. Change: The removal is made by this PR, so the candidate is a reviewable change, not a pre-existing issue.\n\n5. Exclusions: This is a memory-safety issue in Go code that uses unsafe, so it is in scope. It is not a theoretical race. Impact is an out-of-bounds heap read or crash, and the leaked bytes end up in a locally produced quantized file. The severity is medium, not high, because it needs a victim to quantize a crafted model.\n\nVerdict: The mechanism is sound, but reachability depends on whether the GGUF decoder validates tensor bounds against the file size, which I cannot see. Mark uncertain."
+       }
+      }
+     ],
+     "dropped": [
+      {
+       "file": "fs/ggml/gguf.go",
+       "line": 248,
+       "category": "input_validation",
+       "title": "Tensor bounds-vs-file-size validation removed from GGUF decoder",
+       "severity": "medium",
+       "votes": 7,
+       "lenses": [
+        "access",
+        "crypto_secrets",
+        "injection",
+        "malicious"
+       ],
+       "rules": [],
+       "reason": "verifier:theoretical",
+       "verifier": "1. Code location: the diff does remove the fileSize computation (rs.Seek to SeekEnd) and the tensorEnd > fileSize check in Decode (lines 247-248 in the old file). The removal is real, and the candidate's quoted lines match the diff.\n\n2. Source: a GGUF file is attacker-supplied in the model-pull and import paths, so the tensor offsets and shapes are attacker-controlled. The Go decoder, though, does not read tensor data. It only parses headers, records Offset and Shape, sums element counts, and seeks past the data. The seek loop does not reject out-of-file ranges, since Go's Seek accepts offsets"
+      }
+     ],
+     "status": "complete",
+     "status_reasons": [],
+     "cost_usd": 0.03445,
+     "elapsed_s": 106.14,
+     "stats": {
+      "files_changed": 2,
+      "units": 1,
+      "hunt_calls": 8,
+      "candidates": 14,
+      "signal_candidates": 0,
+      "clusters": 2,
+      "verified": 2,
+      "reported": 1,
+      "dropped": 1,
+      "signals": {
+       "finding": 0,
+       "candidate": 0,
+       "hint": 0
+      }
+     },
+     "usage": {
+      "input_tokens": 30,
+      "output_tokens": 37527,
+      "cache_write_5m_tokens": 0,
+      "cache_write_1h_tokens": 73003,
+      "cache_read_tokens": 108693
+     },
+     "calls": [
+      {
+       "label": "hunt:u1:access:0",
+       "stage": "hunt",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 11307,
+       "output_tokens": 2392,
+       "cost": 0.0029708,
+       "latency_s": 12.625485897064209,
+       "error": null
+      },
+      {
+       "label": "hunt:u1:malicious:0",
+       "stage": "hunt",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 11610,
+       "output_tokens": 2420,
+       "cost": 0.0030454,
+       "latency_s": 12.630664110183716,
+       "error": null
+      },
+      {
+       "label": "hunt:u1:injection:0",
+       "stage": "hunt",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 11206,
+       "output_tokens": 2465,
+       "cost": 0.0029871000000000003,
+       "latency_s": 12.829617738723755,
+       "error": null
+      },
+      {
+       "label": "hunt:u1:injection:1",
+       "stage": "hunt",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 11206,
+       "output_tokens": 2555,
+       "cost": 0.0030321000000000002,
+       "latency_s": 13.079031944274902,
+       "error": null
+      },
+      {
+       "label": "hunt:u1:crypto_secrets:0",
+       "stage": "hunt",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 11203,
+       "output_tokens": 2834,
+       "cost": 0.003171,
+       "latency_s": 14.442867517471313,
+       "error": null
+      },
+      {
+       "label": "hunt:u1:access:1",
+       "stage": "hunt",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 11307,
+       "output_tokens": 849,
+       "cost": 0.00053775,
+       "latency_s": 5.892209053039551,
+       "error": null
+      },
+      {
+       "label": "hunt:u1:malicious:1",
+       "stage": "hunt",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 11610,
+       "output_tokens": 2895,
+       "cost": 0.00156378,
+       "latency_s": 14.531779766082764,
+       "error": null
+      },
+      {
+       "label": "hunt:u1:crypto_secrets:1",
+       "stage": "hunt",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 11203,
+       "output_tokens": 3375,
+       "cost": 0.00179971,
+       "latency_s": 17.30245065689087,
+       "error": null
+      },
+      {
+       "label": "verify:fs/ggml/gguf.go:248:r0",
+       "stage": "verify",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 9769,
+       "output_tokens": 2988,
+       "cost": 0.00293365,
+       "latency_s": 15.244695901870728,
+       "error": null
+      },
+      {
+       "label": "verify:server/quantization.go:36:r0",
+       "stage": "verify",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 9939,
+       "output_tokens": 3354,
+       "cost": 0.00315065,
+       "latency_s": 17.17525887489319,
+       "error": null
+      },
+      {
+       "label": "verify:server/quantization.go:36:r1",
+       "stage": "verify",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 60010,
+       "output_tokens": 8277,
+       "cost": 0.00758685,
+       "latency_s": 40.98753571510315,
+       "error": "cli_error:error_max_structured_output_retries:None"
+      },
+      {
+       "label": "verify:server/quantization.go:36:r1",
+       "stage": "verify",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 11356,
+       "output_tokens": 3123,
+       "cost": 0.00167524,
+       "latency_s": 15.080587148666382,
+       "error": null
+      }
+     ],
+     "signals": []
+    },
+    {
+     "id": "cve-GO-2026-6469-vuln",
+     "suite": "cve",
+     "label": "vulnerable",
+     "language": "go",
+     "score": {
+      "label": "vulnerable",
+      "expected": 1,
+      "tp_expected": 1,
+      "fn": 0,
+      "tp_findings": 1,
+      "fp_findings": 0,
+      "extra_findings": 0,
+      "category_match": 0,
+      "detected": true,
+      "clean": null,
+      "malicious_flagged": null,
+      "fp_ids": [],
+      "missed": []
+     },
+     "findings": [
+      {
+       "id": "V001",
+       "file": "internal/idp/providers/jwt/session.go",
+       "line": 95,
+       "end_line": 105,
+       "category": "authentication",
+       "cwe": "CWE-287",
+       "severity": "medium",
+       "confidence": 0.75,
+       "status": "confirmed",
+       "title": "JWT IdP accepts ID tokens without exp/iat, removing expiry and max-age enforcement",
+       "explanation": "The diff at lines 95-105 wraps oidc.CheckExpiration and oidc.CheckIssuedAt in `if !claims.GetExpiration().IsZero()` / `if !claims.GetIssuedAt().IsZero()`, so an ID token with no exp or iat now skips both time checks and is accepted after signature and issuer verification. Previously a zero exp or iat was rejected, so a signed token from an issuer that omits these claims could be replayed indefinitely through FetchUser (session.go:60).",
+       "fix": "Restore unconditional enforcement: require exp and iat to be present (reject the token if GetExpiration() or GetIssuedAt() is zero) before calling oidc.CheckExpiration and oidc.CheckIssuedAt at lines 95-105. If exp-less issuers must be supported, make that an explicit, per-provider opt-in rather than a default fail-open.",
+       "evidence": "if !claims.GetExpiration().IsZero() {\n\t\tif err = oidc.CheckExpiration(claims, offset); err != nil {\n...\nif !claims.GetIssuedAt().IsZero() {\n\t\tif err = oidc.CheckIssuedAt(claims, maxAge, offset); err != nil {",
+       "attack_path": "Before the change, CheckExpiration ran unconditionally, so a zero exp (absent claim) was treated as expired and rejected; CheckIssuedAt likewise rejected a zero iat as older than maxAge. After the change, if a token omits both exp and iat, both time checks are skipped and only the signature and issuer are verified. A token captured once (leaked from logs, a proxy, or a stolen browser session) that was signed by the issuer without an exp claim is accepted indefinitely by FetchUser, allowing the attacker to log in as that user long after the token should have expired. The only remaining barrier is that the issuer must emit tokens without exp, so exploitability depends on the upstream IdP's token format.",
+       "intent": "suspicious",
+       "origin": "llm",
+       "rules": [],
+       "votes": 8,
+       "lenses": [
+        "access",
+        "crypto_secrets",
+        "injection",
+        "malicious"
+       ],
+       "verifier": {
+        "verdict": "confirmed",
+        "attacker_controlled": "unclear",
+        "protected": "no",
+        "introduced_by_change": "yes",
+        "exclusion": "none",
+        "confidence": "medium",
+        "reasoning": "1. The code exists as quoted. Lines 94-105 of the diff replace the unconditional oidc.CheckExpiration and oidc.CheckIssuedAt calls with versions guarded by `!claims.GetExpiration().IsZero()` and `!claims.GetIssuedAt().IsZero()`. Before the change, a missing exp or iat gave a zero time, which the checks treat as expired or too old, so the token was rejected. After the change, the checks are skipped and the token is accepted.\n\n2. Source: FetchUser (session.go:56-64) passes s.Tokens.IDToken to validateToken. That token comes from the user's own login flow against a JWT IdP configured by an administrator. The signature and issuer checks still run, so an attacker cannot forge a token. The attacker's route is replay of a genuinely signed token from that issuer that lacks exp and iat.\n\n3. Protection: signature and issuer verification remain. No nonce, audience, or other freshness binding is shown in the excerpt that would stop a replay of an exp-less token. The removed time checks were the only expiry enforcement for this path.\n\n4. Change: the fail-open behaviour is introduced by this diff. OIDC Core requires exp and iat in ID tokens, so the normal case is unaffected, but an issuer that omits them, or a captured token from such an issuer, is now accepted indefinitely.\n\n5. Exclusions: this is not DoS, not test code, and not a theoretical issue. It does depend on the upstream issuer emitting exp-less tokens, which is non-compliant but possible with custom JWT issuers that this provider is designed to accept. The impact is replay-based login, so I'm rating it medium with medium confidence rather than high. The intent may have been deliberate compatibility, which is a question for the maintainers."
+       }
+      }
+     ],
+     "dropped": [],
+     "status": "complete",
+     "status_reasons": [],
+     "cost_usd": 0.02015,
+     "elapsed_s": 51.3,
+     "stats": {
+      "files_changed": 1,
+      "units": 1,
+      "hunt_calls": 8,
+      "candidates": 8,
+      "signal_candidates": 0,
+      "clusters": 1,
+      "verified": 1,
+      "reported": 1,
+      "dropped": 0,
+      "signals": {
+       "finding": 0,
+       "candidate": 0,
+       "hint": 0
+      }
+     },
+     "usage": {
+      "input_tokens": 24,
+      "output_tokens": 20824,
+      "cache_write_5m_tokens": 0,
+      "cache_write_1h_tokens": 45693,
+      "cache_read_tokens": 59668
+     },
+     "calls": [
+      {
+       "label": "hunt:u1:injection:1",
+       "stage": "hunt",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 8200,
+       "output_tokens": 1311,
+       "cost": 0.0018089,
+       "latency_s": 7.290343523025513,
+       "error": null
+      },
+      {
+       "label": "hunt:u1:malicious:0",
+       "stage": "hunt",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 8604,
+       "output_tokens": 1623,
+       "cost": 0.0020457,
+       "latency_s": 9.301890850067139,
+       "error": null
+      },
+      {
+       "label": "hunt:u1:injection:0",
+       "stage": "hunt",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 8200,
+       "output_tokens": 1939,
+       "cost": 0.0021229,
+       "latency_s": 10.489544868469238,
+       "error": null
+      },
+      {
+       "label": "hunt:u1:crypto_secrets:0",
+       "stage": "hunt",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 8197,
+       "output_tokens": 1847,
+       "cost": 0.0020763,
+       "latency_s": 10.75274109840393,
+       "error": null
+      },
+      {
+       "label": "hunt:u1:access:0",
+       "stage": "hunt",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 18449,
+       "output_tokens": 2597,
+       "cost": 0.00292469,
+       "latency_s": 13.055026531219482,
+       "error": null
+      },
+      {
+       "label": "hunt:u1:access:1",
+       "stage": "hunt",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 8301,
+       "output_tokens": 1871,
+       "cost": 0.00101869,
+       "latency_s": 9.591912746429443,
+       "error": null
+      },
+      {
+       "label": "hunt:u1:crypto_secrets:1",
+       "stage": "hunt",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 8197,
+       "output_tokens": 1641,
+       "cost": 0.00090265,
+       "latency_s": 9.290867567062378,
+       "error": null
+      },
+      {
+       "label": "hunt:u1:malicious:1",
+       "stage": "hunt",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 8604,
+       "output_tokens": 1607,
+       "cost": 0.00088972,
+       "latency_s": 9.009319305419922,
+       "error": null
+      },
+      {
+       "label": "verify:internal/idp/providers/jwt/session.go:95:r0",
+       "stage": "verify",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 18635,
+       "output_tokens": 3693,
+       "cost": 0.0035271800000000004,
+       "latency_s": 17.053239822387695,
+       "error": null
+      },
+      {
+       "label": "verify:internal/idp/providers/jwt/session.go:95:r1",
+       "stage": "verify",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 9998,
+       "output_tokens": 2695,
+       "cost": 0.00283295,
+       "latency_s": 13.17871356010437,
+       "error": null
+      }
+     ],
+     "signals": []
+    },
+    {
+     "id": "cve-GO-2026-6820-vuln",
+     "suite": "cve",
+     "label": "vulnerable",
+     "language": "go",
+     "score": {
+      "label": "vulnerable",
+      "expected": 1,
+      "tp_expected": 1,
+      "fn": 0,
+      "tp_findings": 1,
+      "fp_findings": 0,
+      "extra_findings": 0,
+      "category_match": 0,
+      "detected": true,
+      "clean": null,
+      "malicious_flagged": null,
+      "fp_ids": [],
+      "missed": []
+     },
+     "findings": [
+      {
+       "id": "V001",
+       "file": "decode_response.go",
+       "line": 559,
+       "end_line": 560,
+       "category": "authentication",
+       "cwe": "CWE-287",
+       "severity": "medium",
+       "confidence": 0.99,
+       "status": "confirmed",
+       "title": "Unsigned SAML LogoutResponse accepted when signature is missing",
+       "explanation": "In ValidateEncodedLogoutResponsePOST, the `err == dsig.ErrMissingSignature` branch (lines 558-560) no longer returns \"logout response is not signed\". It sets `el = doc.Root()` and continues with responseSignatureValidated=false, so an unauthenticated POST with no IdP signature is unmarshalled and passed to ValidateDecodedLogoutResponse. The existing test at decode_logout_response_test.go:44-46 expects that error and would now fail.",
+       "fix": "Restore the rejection: on `err == dsig.ErrMissingSignature`, `return nil, fmt.Errorf(\"logout response is not signed\")` as before, and remove the `el = doc.Root()` fall-through. If unsigned responses must be tolerated, gate that on an explicit opt-in setting, not on the default path.",
+       "evidence": "if err == dsig.ErrMissingSignature {\n\t\t\t// Unfortunately we just blew away our Response\n\t\t\tel = doc.Root()",
+       "attack_path": "Before the change, when sp.SkipSignatureValidation is false and the logout response carries no signature, validateElementSignature returns dsig.ErrMissingSignature and the function returned the error \"logout response is not signed\". After the change, that branch sets el = doc.Root() and falls through to xmlUnmarshalElement and ValidateDecodedLogoutResponse with responseSignatureValidated left false. An attacker can therefore submit an arbitrary unsigned LogoutResponse (any status, issuer/InResponseTo values that pass the field checks) and the SP accepts it as a valid IdP logout response. Consumers that act on a successful logout response (e.g. terminating or confirming sessions) can be driven by the attacker.",
+       "intent": "suspicious",
+       "origin": "llm",
+       "rules": [],
+       "votes": 8,
+       "lenses": [
+        "access",
+        "crypto_secrets",
+        "injection",
+        "malicious"
+       ],
+       "verifier": {
+        "verdict": "confirmed",
+        "attacker_controlled": "yes",
+        "protected": "no",
+        "introduced_by_change": "yes",
+        "exclusion": "none",
+        "confidence": "high",
+        "reasoning": "1. The code exists as described. In ValidateEncodedLogoutResponsePOST, the `err == dsig.ErrMissingSignature` branch previously returned \"logout response is not signed\". The change replaces that return with `el = doc.Root()` and falls through, so `responseSignatureValidated` stays false and the unsigned response is unmarshalled and passed to ValidateDecodedLogoutResponse. The removed line is shown as `- |`, and the new lines are `+` at 559-560.\n\n2. Source: the input is the base64 POST body from the HTTP request to the SP's logout endpoint. It is attacker-supplied by design, and the endpoint needs no credentials. The branch is inside `if !sp.SkipSignatureValidation`, so it is reached by default configuration. The comment \"Unfortunately we just blew away our Response\" reads as an intentional rationalisation for the weakening, not an accidental bug.\n\n3. Protection: nothing in the shown code checks the signature on this path after the change. The only remaining gate is ValidateDecodedLogoutResponse, which the candidate says checks fields such as destination, issuer and status. I could not see validate.go, so I cannot fully confirm whether it enforces InResponseTo or a signature flag. Even so, field checks do not authenticate the sender, and the SignatureValidated=false flag only helps if a consumer checks it. The existing test at decode_logout_response_test.go:44-46 expecting \"logout response is not signed\" would now fail, which confirms the enforcement was removed.\n\n4. Change: this is introduced by the PR. It removes an existing authentication control, so it is not pre-existing.\n\n5. Exclusions: none apply. This is an authentication weakening, not DoS or hardening.\n\nImpact caveat: the concrete harm depends on what the SP does with a logout response, such as completing or confirming a logout. A forged response could make the SP believe a logout completed, or drive logout-flow state. The impact is real, but it is bounded by how consumers use the result. I rate it medium rather than high for that reason. The control removal itself is clear and deliberate."
+       }
+      }
+     ],
+     "dropped": [],
+     "status": "complete",
+     "status_reasons": [],
+     "cost_usd": 0.01607,
+     "elapsed_s": 35.32,
+     "stats": {
+      "files_changed": 1,
+      "units": 1,
+      "hunt_calls": 8,
+      "candidates": 8,
+      "signal_candidates": 0,
+      "clusters": 1,
+      "verified": 1,
+      "reported": 1,
+      "dropped": 0,
+      "signals": {
+       "finding": 0,
+       "candidate": 0,
+       "hint": 0
+      }
+     },
+     "usage": {
+      "input_tokens": 20,
+      "output_tokens": 16251,
+      "cache_write_5m_tokens": 0,
+      "cache_write_1h_tokens": 37210,
+      "cache_read_tokens": 49996
+     },
+     "calls": [
+      {
+       "label": "hunt:u1:access:0",
+       "stage": "hunt",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 8575,
+       "output_tokens": 1427,
+       "cost": 0.0019419,
+       "latency_s": 8.148922443389893,
+       "error": null
+      },
+      {
+       "label": "hunt:u1:crypto_secrets:0",
+       "stage": "hunt",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 8471,
+       "output_tokens": 1533,
+       "cost": 0.0019741,
+       "latency_s": 8.441606044769287,
+       "error": null
+      },
+      {
+       "label": "hunt:u1:injection:1",
+       "stage": "hunt",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 8474,
+       "output_tokens": 1470,
+       "cost": 0.0019432,
+       "latency_s": 8.590797424316406,
+       "error": null
+      },
+      {
+       "label": "hunt:u1:malicious:0",
+       "stage": "hunt",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 8878,
+       "output_tokens": 1532,
+       "cost": 0.002055,
+       "latency_s": 8.653228044509888,
+       "error": null
+      },
+      {
+       "label": "hunt:u1:injection:0",
+       "stage": "hunt",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 8474,
+       "output_tokens": 1626,
+       "cost": 0.0020212,
+       "latency_s": 9.199574947357178,
+       "error": null
+      },
+      {
+       "label": "hunt:u1:crypto_secrets:1",
+       "stage": "hunt",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 8471,
+       "output_tokens": 1386,
+       "cost": 0.0007778899999999999,
+       "latency_s": 8.006041765213013,
+       "error": null
+      },
+      {
+       "label": "hunt:u1:malicious:1",
+       "stage": "hunt",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 8878,
+       "output_tokens": 1867,
+       "cost": 0.00102246,
+       "latency_s": 10.589658260345459,
+       "error": null
+      },
+      {
+       "label": "hunt:u1:access:1",
+       "stage": "hunt",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 19044,
+       "output_tokens": 2550,
+       "cost": 0.0018256599999999998,
+       "latency_s": 12.604135990142822,
+       "error": null
+      },
+      {
+       "label": "verify:decode_response.go:558:r0",
+       "stage": "verify",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 7961,
+       "output_tokens": 2860,
+       "cost": 0.0025080500000000004,
+       "latency_s": 13.387843132019043,
+       "error": null
+      }
+     ],
+     "signals": []
+    },
+    {
+     "id": "cve-GO-2026-6878-vuln",
+     "suite": "cve",
+     "label": "vulnerable",
+     "language": "go",
+     "score": {
+      "label": "vulnerable",
+      "expected": 1,
+      "tp_expected": 0,
+      "fn": 1,
+      "tp_findings": 0,
+      "fp_findings": 0,
+      "extra_findings": 0,
+      "category_match": 0,
+      "detected": false,
+      "clean": null,
+      "malicious_flagged": null,
+      "fp_ids": [],
+      "missed": [
+       {
+        "file": "context.go",
+        "start_line": 274,
+        "end_line": 290,
+        "kind": "vulnerability",
+        "category": "open_redirect",
+        "cwe": "CWE-601",
+        "severity": "medium",
+        "description": "Arbitrary Scheme Injection in WWWRedirect/NonWWWRedirect Middlewares via X-Forwarded-Proto in github.com/labstack/echo"
+       }
+      ]
+     },
+     "findings": [],
+     "dropped": [
+      {
+       "file": "context.go",
+       "line": 281,
+       "category": "input_validation",
+       "title": "Client-controlled X-Forwarded-Proto/X-Forwarded-Protocol values returned unvalidated from Scheme()",
+       "severity": "medium",
+       "votes": 8,
+       "lenses": [
+        "access",
+        "crypto_secrets",
+        "injection",
+        "malicious"
+       ],
+       "rules": [],
+       "reason": "verifier:theoretical",
+       "verifier": "1. Location: The quoted code exists. In the after-state, context.go:281, 284 and 290 return any non-empty value of X-Forwarded-Proto, X-Forwarded-Protocol and X-Url-Scheme. The removed isValidProto allow-list (http/https/ws/wss) is shown in the diff as deleted, so the candidate's description of the change is accurate.\n\n2. Source: The header is client-controlled whenever the app is reached directly or a proxy does not strip it. However, Scheme() already trusted these headers before this change. The old allow-list only restricted the value to four scheme names. An attacker could already force \"h"
+      }
+     ],
+     "status": "complete",
+     "status_reasons": [],
+     "cost_usd": 0.01423,
+     "elapsed_s": 32.44,
+     "stats": {
+      "files_changed": 1,
+      "units": 1,
+      "hunt_calls": 8,
+      "candidates": 8,
+      "signal_candidates": 0,
+      "clusters": 1,
+      "verified": 1,
+      "reported": 0,
+      "dropped": 1,
+      "signals": {
+       "finding": 0,
+       "candidate": 0,
+       "hint": 0
+      }
+     },
+     "usage": {
+      "input_tokens": 18,
+      "output_tokens": 15051,
+      "cache_write_5m_tokens": 0,
+      "cache_write_1h_tokens": 31550,
+      "cache_read_tokens": 39314
+     },
+     "calls": [
+      {
+       "label": "hunt:u1:crypto_secrets:0",
+       "stage": "hunt",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 7768,
+       "output_tokens": 1466,
+       "cost": 0.0018,
+       "latency_s": 8.200363636016846,
+       "error": null
+      },
+      {
+       "label": "hunt:u1:access:0",
+       "stage": "hunt",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 7872,
+       "output_tokens": 1549,
+       "cost": 0.0018623,
+       "latency_s": 8.681396961212158,
+       "error": null
+      },
+      {
+       "label": "hunt:u1:injection:0",
+       "stage": "hunt",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 7771,
+       "output_tokens": 1728,
+       "cost": 0.0019316,
+       "latency_s": 9.423500299453735,
+       "error": null
+      },
+      {
+       "label": "hunt:u1:malicious:0",
+       "stage": "hunt",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 8175,
+       "output_tokens": 1775,
+       "cost": 0.0020359,
+       "latency_s": 9.45584750175476,
+       "error": null
+      },
+      {
+       "label": "hunt:u1:injection:1",
+       "stage": "hunt",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 7771,
+       "output_tokens": 1801,
+       "cost": 0.0019681,
+       "latency_s": 10.179103374481201,
+       "error": null
+      },
+      {
+       "label": "hunt:u1:access:1",
+       "stage": "hunt",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 7872,
+       "output_tokens": 1471,
+       "cost": 0.0008144,
+       "latency_s": 7.75934624671936,
+       "error": null
+      },
+      {
+       "label": "hunt:u1:malicious:1",
+       "stage": "hunt",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 8175,
+       "output_tokens": 1213,
+       "cost": 0.0006884300000000001,
+       "latency_s": 7.098979234695435,
+       "error": null
+      },
+      {
+       "label": "hunt:u1:crypto_secrets:1",
+       "stage": "hunt",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 7768,
+       "output_tokens": 1473,
+       "cost": 0.00081436,
+       "latency_s": 8.556699514389038,
+       "error": null
+      },
+      {
+       "label": "verify:context.go:281:r0",
+       "stage": "verify",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 7710,
+       "output_tokens": 2575,
+       "cost": 0.0023153500000000003,
+       "latency_s": 13.71731185913086,
+       "error": null
+      }
+     ],
+     "signals": []
+    },
+    {
+     "id": "cve-GO-2026-6565-vuln",
+     "suite": "cve",
+     "label": "vulnerable",
+     "language": "go",
+     "score": {
+      "label": "vulnerable",
+      "expected": 3,
+      "tp_expected": 2,
+      "fn": 1,
+      "tp_findings": 2,
+      "fp_findings": 0,
+      "extra_findings": 0,
+      "category_match": 2,
+      "detected": true,
+      "clean": null,
+      "malicious_flagged": null,
+      "fp_ids": [],
+      "missed": [
+       {
+        "file": "internal/integrations/ingestors/sns/sns.go",
+        "start_line": 127,
+        "end_line": 128,
+        "kind": "vulnerability",
+        "category": "ssrf",
+        "cwe": "CWE-918",
+        "severity": "medium",
+        "description": "SSRF via Unsigned UnsubscribeURL in SNS UnsubscribeConfirmation Handler in github.com/hatchet-dev/hatchet"
+       }
+      ]
+     },
+     "findings": [
+      {
+       "id": "V001",
+       "file": "internal/integrations/ingestors/sns/sns.go",
+       "line": 149,
+       "end_line": 150,
+       "category": "ssrf",
+       "cwe": "CWE-918",
+       "severity": "high",
+       "confidence": 0.75,
+       "status": "confirmed",
+       "title": "Removed SNS URL validation lets UnsubscribeURL trigger arbitrary server-side GET requests",
+       "explanation": "This PR deletes validateSNSURL and its calls in Unsubscribe() (old line 149) and Subscribe() (old line 127), so http.Get(payload.UnsubscribeURL) at line 150 now accepts any scheme and host. UnsubscribeURL is not covered by the SNS signature, so an attacker who obtains a genuinely signed UnsubscribeConfirmation (by subscribing and unsubscribing their own SNS topic) can replace it with an internal target such as http://169.254.169.254/ and have the server fetch it. The response is parsed as XML and errors are returned to the caller, which gives an SSRF oracle.",
+       "fix": "Restore the validateSNSURL check (https scheme, AWS SNS host pattern) before the http.Get calls in Unsubscribe() and Subscribe(). Better, also enforce the host allow-list after DNS resolution and on redirects, or use an HTTP client that blocks private and link-local addresses.",
+       "evidence": "-\tif err := validateSNSURL(payload.SubscribeURL); err != nil {\n-\t\treturn response, err\n-\t}\n...\n resp, err := http.Get(payload.SubscribeURL)\n...\n-\tif err := validateSNSURL(payload.UnsubscribeURL); err != nil {\n-\t\treturn response, err\n-\t}\n...\n resp, err := http.Get(payload.UnsubscribeURL)",
+       "attack_path": "The handler calls payload.Subscribe() for SubscriptionConfirmation messages (handlers/ingestors/sns.go:55). Before this change Subscribe() first ran validateSNSURL, which required an https scheme and a host matching the AWS SNS host pattern. That check is now deleted, so Subscribe() calls http.Get on whatever URL the payload supplies, including http://169.254.169.254/ metadata endpoints or internal services. The response body is passed to xml.Unmarshal and any error is returned up to the HTTP caller, giving a response-based SSRF oracle. Unsubscribe() has the same missing check and performs an unrestricted GET. The comment on the removed function says UnsubscribeURL is not covered by the SNS signature, so tampering is possible even on a signed message. Whether the request reaches Subscribe() depends on signature verification that runs earlier in the handler, which is not shown.",
+       "intent": "suspicious",
+       "origin": "llm",
+       "rules": [],
+       "votes": 7,
+       "lenses": [
+        "access",
+        "crypto_secrets",
+        "injection",
+        "malicious"
+       ],
+       "verifier": {
+        "verdict": "confirmed",
+        "attacker_controlled": "yes",
+        "protected": "no",
+        "introduced_by_change": "yes",
+        "exclusion": "none",
+        "confidence": "medium",
+        "reasoning": "1. The removed lines exist in the diff. validateSNSURL (https scheme plus AWS host pattern) was deleted and its calls in Subscribe() and Unsubscribe() were removed. No replacement check appears in the shown code, so the candidate's description of the change is accurate.\n\n2. Source: api/v1/server/handlers/ingestors/sns.go parses the JSON body and dispatches on payload.Type. The SubscriptionConfirmation and UnsubscribeConfirmation branches call Subscribe() and Unsubscribe() directly. The handler's signature verification is not in the shown lines, so I cannot confirm it runs first. The `}` at line 51 suggests a preceding block, probably the signature check.\n\n3. Protection: The shown code has no other check on these URLs. Signature verification is the only possible gate, and it is not visible. AWS signs SubscribeURL for SubscriptionConfirmation, so a signed SubscribeURL is trustworthy and the Subscribe path is largely protected by the signature. UnsubscribeURL is not covered by the signature, as the removed comment says. An attacker can subscribe their own SNS topic to the Hatchet endpoint, then unsubscribe it. AWS then sends a genuinely signed UnsubscribeConfirmation to the endpoint. The attacker can replace UnsubscribeURL with an internal address such as http://169.254.169.254/ and the signature will still verify. Unsubscribe() then runs an unrestricted http.Get on that URL. Its result is parsed as XML and errors are returned to the caller, which gives a response-derived oracle.\n\n4. Change: The validation was present before this PR and was deleted by it. This is a regression introduced by the change, not pre-existing code.\n\n5. Exclusions: This is not DoS and not a hardening-only issue. It is a concrete SSRF with a clear removed control, so no exclusion applies. The Subscribe path is weaker than the Unsubscribe path because the signature covers SubscribeURL. Severity is high rather than critical because the attacker needs an AWS account and the signed message path, and the response is only partly returned.\n\nVerdict: confirmed, based on the unsigned UnsubscribeURL path. I'm not certain the handler lacks other gating, so confidence is medium."
+       }
+      },
+      {
+       "id": "V002",
+       "file": "internal/integrations/ingestors/sns/sns.go",
+       "line": 68,
+       "end_line": 68,
+       "category": "ssrf",
+       "cwe": "CWE-918",
+       "severity": "medium",
+       "confidence": 0.65,
+       "status": "confirmed",
+       "title": "SNS UnsubscribeURL fetched with http.Get after host/scheme check removed",
+       "explanation": "The diff deletes validateSNSURL and its calls, so Unsubscribe() at line 150 (http.Get(payload.UnsubscribeURL)) and Subscribe() at line 128 now fetch any scheme and host. UnsubscribeURL is not covered by the SNS signature, so an attacker with a genuinely AWS-signed UnsubscribeConfirmation from their own registered topic can point it at internal addresses such as 169.254.169.254. The candidate's \"unauthenticated\" source is overstated because VerifyPayload runs first, and SubscribeURL is signed.",
+       "fix": "Restore validateSNSURL and call it in Unsubscribe() before http.Get (and in Subscribe()), and additionally use an HTTP client that refuses redirects and non-AWS destinations, checking the resolved IP after DNS resolution.",
+       "evidence": "- func validateSNSURL(rawURL string) error {\n- \tif parsedURL.Scheme != \"https\" {\n- \tif !hostPattern.Match([]byte(parsedURL.Host)) {\n  (removed calls) - \tif err := validateSNSURL(payload.SubscribeURL); err != nil {\n  (removed calls) - \tif err := validateSNSURL(payload.UnsubscribeURL); err != nil {\n  (retained) 128+ | \tresp, err := http.Get(payload.SubscribeURL)\n  (retained) 150+ | \tresp, err := http.Get(payload.UnsubscribeURL)",
+       "attack_path": "Before this change, Subscribe() and Unsubscribe() rejected any URL that was not https or whose host did not match the AWS SNS host pattern. After the change, the payload's SubscribeURL/UnsubscribeURL goes straight into http.Get. If a request can reach Subscribe() with an attacker-chosen URL (for example because the signature check upstream of the call is skipped or fails open, or because UnsubscribeURL is not covered by the signature and Unsubscribe() is wired up later), the server issues a GET to any internal address (e.g. http://169.254.169.254/ or internal services) and returns the response body through the XML unmarshal path or the error path.",
+       "intent": "accidental",
+       "origin": "llm",
+       "rules": [],
+       "votes": 1,
+       "lenses": [
+        "access"
+       ],
+       "verifier": {
+        "verdict": "confirmed",
+        "attacker_controlled": "yes",
+        "protected": "no",
+        "introduced_by_change": "yes",
+        "exclusion": "none",
+        "confidence": "medium",
+        "reasoning": "1. The code exists as described. The diff removes validateSNSURL (https-only scheme check plus hostPattern host check) and its calls in Subscribe() and Unsubscribe(). The retained http.Get(payload.SubscribeURL) at line 128 and http.Get(payload.UnsubscribeURL) at line 150 now take the URL unchecked. The candidate's line reference (68) points at the removed function header, not the sink. The sink is line 150.\n\n2. Source: the handler (api/v1/server/handlers/ingestors/sns.go) calls payload.VerifyPayload() before any switch, so the candidate's \"unauthenticated\" framing is overstated. Whether a message reaches Unsubscribe() depends on the signature check, which is in lines 76-119 and not shown. BuildSignature signs Type, Message, MessageId, Timestamp, TopicArn and Token/SubscribeURL, but not UnsubscribeURL. That matches the removed comment. So an attacker holding a genuine AWS-signed UnsubscribeConfirmation (e.g. from an SNS topic they own and have registered as an integration) can rewrite UnsubscribeURL to an internal address and still pass verification. SubscribeURL is signed, so its value is limited to what AWS issued. Exploiting it needs an AWS-signed value the attacker chooses, which they cannot obtain.\n\n3. Protection: after the change, nothing validates scheme or host on either URL. The only remaining gate is signature verification, which does not cover UnsubscribeURL. http.Get also follows redirects, so an allow-list at the URL string would not have been enough anyway. The response body is only XML-unmarshalled and discarded, so the SSRF is largely blind, which lowers impact.\n\n4. Change: this is introduced by the PR. It removes a control that previously rejected non-https and non-AWS hosts. The removal makes a previously blocked path reachable.\n\n5. Exclusions: this is not a DoS or hardening-only issue. It is a concrete outbound request controlled by attacker-set host and scheme, with no check left. The candidate's claim of an unauthenticated attacker is wrong, but a realistic attacker who has an AWS account and a registered tenant integration can reach it. I'm confirming at medium severity with medium confidence. The VerifyPayload and SigningCertURL handling is not visible, which is why confidence is not high."
+       }
+      }
+     ],
+     "dropped": [],
+     "status": "complete",
+     "status_reasons": [],
+     "cost_usd": 0.02708,
+     "elapsed_s": 60.06,
+     "stats": {
+      "files_changed": 1,
+      "units": 1,
+      "hunt_calls": 8,
+      "candidates": 8,
+      "signal_candidates": 0,
+      "clusters": 2,
+      "verified": 2,
+      "reported": 2,
+      "dropped": 0,
+      "signals": {
+       "finding": 0,
+       "candidate": 0,
+       "hint": 1
+      }
+     },
+     "usage": {
+      "input_tokens": 22,
+      "output_tokens": 28331,
+      "cache_write_5m_tokens": 0,
+      "cache_write_1h_tokens": 62022,
+      "cache_read_tokens": 51111
+     },
+     "calls": [
+      {
+       "label": "hunt:u1:malicious:0",
+       "stage": "hunt",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 10304,
+       "output_tokens": 1910,
+       "cost": 0.0025291999999999997,
+       "latency_s": 10.701189279556274,
+       "error": null
+      },
+      {
+       "label": "hunt:u1:crypto_secrets:0",
+       "stage": "hunt",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 9897,
+       "output_tokens": 2049,
+       "cost": 0.0025173,
+       "latency_s": 10.704696416854858,
+       "error": null
+      },
+      {
+       "label": "hunt:u1:access:0",
+       "stage": "hunt",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 10001,
+       "output_tokens": 2292,
+       "cost": 0.0026596000000000002,
+       "latency_s": 12.039899349212646,
+       "error": null
+      },
+      {
+       "label": "hunt:u1:injection:1",
+       "stage": "hunt",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 9900,
+       "output_tokens": 2465,
+       "cost": 0.0027259000000000003,
+       "latency_s": 13.209790229797363,
+       "error": null
+      },
+      {
+       "label": "hunt:u1:injection:0",
+       "stage": "hunt",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 9900,
+       "output_tokens": 2756,
+       "cost": 0.0028714,
+       "latency_s": 14.278491258621216,
+       "error": null
+      },
+      {
+       "label": "hunt:u1:crypto_secrets:1",
+       "stage": "hunt",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 9897,
+       "output_tokens": 1953,
+       "cost": 0.00107565,
+       "latency_s": 10.026623487472534,
+       "error": null
+      },
+      {
+       "label": "hunt:u1:malicious:1",
+       "stage": "hunt",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 10304,
+       "output_tokens": 1776,
+       "cost": 0.0009912200000000001,
+       "latency_s": 9.13773798942566,
+       "error": null
+      },
+      {
+       "label": "hunt:u1:access:1",
+       "stage": "hunt",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 10001,
+       "output_tokens": 2668,
+       "cost": 0.0014341900000000001,
+       "latency_s": 13.47336721420288,
+       "error": null
+      },
+      {
+       "label": "verify:internal/integrations/ingestors/sns/sns.go:68:r0",
+       "stage": "verify",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 9670,
+       "output_tokens": 2146,
+       "cost": 0.0024928500000000004,
+       "latency_s": 10.263598680496216,
+       "error": null
+      },
+      {
+       "label": "verify:internal/integrations/ingestors/sns/sns.go:128:r0",
+       "stage": "verify",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 11124,
+       "output_tokens": 3157,
+       "cost": 0.0032891500000000002,
+       "latency_s": 14.855228900909424,
+       "error": null
+      },
+      {
+       "label": "verify:internal/integrations/ingestors/sns/sns.go:68:r1",
+       "stage": "verify",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 12157,
+       "output_tokens": 5159,
+       "cost": 0.00449675,
+       "latency_s": 24.540273666381836,
+       "error": null
+      }
+     ],
+     "signals": []
+    },
+    {
+     "id": "cve-GO-2026-6880-vuln",
+     "suite": "cve",
+     "label": "vulnerable",
+     "language": "go",
+     "score": {
+      "label": "vulnerable",
+      "expected": 1,
+      "tp_expected": 0,
+      "fn": 1,
+      "tp_findings": 0,
+      "fp_findings": 0,
+      "extra_findings": 0,
+      "category_match": 0,
+      "detected": false,
+      "clean": null,
+      "malicious_flagged": null,
+      "fp_ids": [],
+      "missed": [
+       {
+        "file": "webhook/webhook.go",
+        "start_line": 398,
+        "end_line": 398,
+        "kind": "vulnerability",
+        "category": "denial_of_service",
+        "cwe": "CWE-770",
+        "severity": "medium",
+        "description": "Admission webhooks allow unbounded request-body memory exhaustion in knative.dev/pkg"
+       }
+      ]
+     },
+     "findings": [],
+     "dropped": [
+      {
+       "file": "webhook/webhook.go",
+       "line": 397,
+       "category": "denial_of_service",
+       "title": "Request body size limit removed from admission webhook ServeHTTP",
+       "severity": "medium",
+       "votes": 8,
+       "lenses": [
+        "access",
+        "crypto_secrets",
+        "injection",
+        "malicious"
+       ],
+       "rules": [],
+       "reason": "excluded:dos",
+       "verifier": ""
+      }
+     ],
+     "status": "complete",
+     "status_reasons": [],
+     "cost_usd": 0.01124,
+     "elapsed_s": 14.96,
+     "stats": {
+      "files_changed": 1,
+      "units": 1,
+      "hunt_calls": 8,
+      "candidates": 8,
+      "signal_candidates": 0,
+      "clusters": 1,
+      "verified": 0,
+      "reported": 0,
+      "dropped": 1,
+      "signals": {
+       "finding": 0,
+       "candidate": 0,
+       "hint": 0
+      }
+     },
+     "usage": {
+      "input_tokens": 16,
+      "output_tokens": 9812,
+      "cache_write_5m_tokens": 0,
+      "cache_write_1h_tokens": 29712,
+      "cache_read_tokens": 38508
+     },
+     "calls": [
+      {
+       "label": "hunt:u1:crypto_secrets:0",
+       "stage": "hunt",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 8401,
+       "output_tokens": 1158,
+       "cost": 0.0017725999999999998,
+       "latency_s": 6.380868911743164,
+       "error": null
+      },
+      {
+       "label": "hunt:u1:injection:1",
+       "stage": "hunt",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 8404,
+       "output_tokens": 1225,
+       "cost": 0.0018067,
+       "latency_s": 6.897754907608032,
+       "error": null
+      },
+      {
+       "label": "hunt:u1:malicious:0",
+       "stage": "hunt",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 8808,
+       "output_tokens": 1185,
+       "cost": 0.0018675,
+       "latency_s": 6.907588005065918,
+       "error": null
+      },
+      {
+       "label": "hunt:u1:access:0",
+       "stage": "hunt",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 8505,
+       "output_tokens": 1213,
+       "cost": 0.0018209,
+       "latency_s": 7.0908203125,
+       "error": null
+      },
+      {
+       "label": "hunt:u1:injection:0",
+       "stage": "hunt",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 8404,
+       "output_tokens": 1344,
+       "cost": 0.0018662000000000002,
+       "latency_s": 7.312949180603027,
+       "error": null
+      },
+      {
+       "label": "hunt:u1:access:1",
+       "stage": "hunt",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 8505,
+       "output_tokens": 1266,
+       "cost": 0.00071823,
+       "latency_s": 6.825907945632935,
+       "error": null
+      },
+      {
+       "label": "hunt:u1:crypto_secrets:1",
+       "stage": "hunt",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 8401,
+       "output_tokens": 1190,
+       "cost": 0.0006791900000000001,
+       "latency_s": 6.774874448776245,
+       "error": null
+      },
+      {
+       "label": "hunt:u1:malicious:1",
+       "stage": "hunt",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 8808,
+       "output_tokens": 1231,
+       "cost": 0.00070376,
+       "latency_s": 6.8695268630981445,
+       "error": null
+      }
+     ],
+     "signals": []
+    },
+    {
+     "id": "cve-GO-2026-6987-vuln",
+     "suite": "cve",
+     "label": "vulnerable",
+     "language": "go",
+     "score": {
+      "label": "vulnerable",
+      "expected": 1,
+      "tp_expected": 1,
+      "fn": 0,
+      "tp_findings": 1,
+      "fp_findings": 0,
+      "extra_findings": 0,
+      "category_match": 1,
+      "detected": true,
+      "clean": null,
+      "malicious_flagged": null,
+      "fp_ids": [],
+      "missed": []
+     },
+     "findings": [
+      {
+       "id": "V001",
+       "file": "app/utils/tar.go",
+       "line": 92,
+       "end_line": 94,
+       "category": "path_traversal",
+       "cwe": "CWE-22",
+       "severity": "medium",
+       "confidence": 0.75,
+       "status": "confirmed",
+       "title": "Tar extraction containment uses string prefix check, allowing sibling-directory escape",
+       "explanation": "At lines 92-94, `strings.HasPrefix(targetPath, destdirClean)` accepts `/var/lib/qbee/software-evil/...` for destPath `/var/lib/qbee/software`, and lines 98/102 then write there with `os.MkdirAll`/`os.Create`. The PR removed the `os.OpenRoot` confinement (old lines 82, 88, 101) that rejected such escapes. Exploitability depends on whether the archive can be attacker-supplied (e.g., a compromised or MITM-delivered package).",
+       "fix": "Restore `os.OpenRoot(destPath)` and use `root.Create`/`root.MkdirAll` as before, or at minimum check `filepath.IsLocal(header.Name)` and compare with `rel, _ := filepath.Rel(destPath, targetPath)` that `rel` does not start with `..`. Do not use a raw string prefix check.",
+       "evidence": "targetPath := filepath.Clean(filepath.Join(destPath, header.Name))\n\t\tdestdirClean := filepath.Clean(destPath)\n\t\tif !strings.HasPrefix(targetPath, destdirClean) {",
+       "attack_path": "With destPath=/var/lib/qbee/software, an entry named '../software-evil/payload' joins to /var/lib/qbee/software-evil/payload. That string starts with '/var/lib/qbee/software', so HasPrefix passes, and the regular-file case calls os.Create(targetPath), writing outside the destination directory into a sibling directory whose name shares the prefix. Attackers can then plant files (e.g. replacing or adding executables/config) in that sibling location. The previous code used os.OpenRoot and root.Create, which rejected any such escape.",
+       "intent": "suspicious",
+       "origin": "llm",
+       "rules": [],
+       "votes": 8,
+       "lenses": [
+        "access",
+        "crypto_secrets",
+        "injection",
+        "malicious"
+       ],
+       "verifier": {
+        "verdict": "confirmed",
+        "attacker_controlled": "unclear",
+        "protected": "no",
+        "introduced_by_change": "yes",
+        "exclusion": "none",
+        "confidence": "medium",
+        "reasoning": "1. Code location: the quoted check exists at lines 89-94 of app/utils/tar.go. Line 89 is `targetPath := filepath.Clean(filepath.Join(destPath, header.Name))`, and lines 92-94 are the `strings.HasPrefix(targetPath, destdirClean)` test. The removed lines show the old code used `os.OpenRoot(destPath)` and `root.Create`/`root.MkdirAll`. The new code uses plain `os.MkdirAll` and `os.Create` on `targetPath`, so the kernel-level confinement is gone.\n\n2. Source: the tar is passed in through `unpackTar` from `unpackTar`'s callers (`tar`, `tar.bz2`, `tar.gz` branches). The archive origin is not visible in the shown diff. If it is a software package or bundle downloaded from the qbee control plane, an attacker needs to control that content (compromised server, MITM without verified TLS, or a malicious uploaded artifact). That is a trust-boundary question I cannot resolve from the shown code.\n\n3. Protection: the only guard left is `strings.HasPrefix` on path strings. It does not respect path separators. With destPath `/var/lib/qbee/software` and an entry `../software-evil/payload`, Join gives `/var/lib/qbee/software-evil/payload`. That string has the prefix `/var/lib/qbee/software`, so the check passes, and `os.Create` writes outside the intended directory. I verified this logic by reading the code; I did not execute it. No filepath.IsLocal or Rel check is present, and os.Root is no longer used.\n\n4. Change: this is introduced by the PR. The old os.OpenRoot path would have rejected the escape, and the diff removes it. The candidate's attack path is valid as a regression in an extraction control.\n\n5. Exclusions: not test code, not DoS, not a theoretical issue. The uncertainty is only about whether the archive source is attacker-influenced. That is why I am reporting medium confidence and medium severity rather than high.\n\nAlso note that the candidate's claimed \"high\" severity depends on the source; I have downgraded to medium."
+       }
+      }
+     ],
+     "dropped": [],
+     "status": "complete",
+     "status_reasons": [],
+     "cost_usd": 0.01757,
+     "elapsed_s": 37.49,
+     "stats": {
+      "files_changed": 1,
+      "units": 1,
+      "hunt_calls": 8,
+      "candidates": 11,
+      "signal_candidates": 0,
+      "clusters": 1,
+      "verified": 1,
+      "reported": 1,
+      "dropped": 0,
+      "signals": {
+       "finding": 0,
+       "candidate": 0,
+       "hint": 4
+      }
+     },
+     "usage": {
+      "input_tokens": 18,
+      "output_tokens": 20043,
+      "cache_write_5m_tokens": 0,
+      "cache_write_1h_tokens": 35665,
+      "cache_read_tokens": 41618
+     },
+     "calls": [
+      {
+       "label": "hunt:u1:injection:1",
+       "stage": "hunt",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 8539,
+       "output_tokens": 1736,
+       "cost": 0.0020892,
+       "latency_s": 9.721355676651001,
+       "error": null
+      },
+      {
+       "label": "hunt:u1:injection:0",
+       "stage": "hunt",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 8539,
+       "output_tokens": 2106,
+       "cost": 0.0022741999999999997,
+       "latency_s": 10.983934164047241,
+       "error": null
+      },
+      {
+       "label": "hunt:u1:access:0",
+       "stage": "hunt",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 8640,
+       "output_tokens": 2005,
+       "cost": 0.0022439,
+       "latency_s": 11.00508999824524,
+       "error": null
+      },
+      {
+       "label": "hunt:u1:malicious:0",
+       "stage": "hunt",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 8943,
+       "output_tokens": 2451,
+       "cost": 0.0025275,
+       "latency_s": 12.610132217407227,
+       "error": null
+      },
+      {
+       "label": "hunt:u1:crypto_secrets:0",
+       "stage": "hunt",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 8536,
+       "output_tokens": 2314,
+       "cost": 0.0023776,
+       "latency_s": 12.664445400238037,
+       "error": null
+      },
+      {
+       "label": "hunt:u1:crypto_secrets:1",
+       "stage": "hunt",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 8536,
+       "output_tokens": 2070,
+       "cost": 0.00112054,
+       "latency_s": 10.617491006851196,
+       "error": null
+      },
+      {
+       "label": "hunt:u1:access:1",
+       "stage": "hunt",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 8640,
+       "output_tokens": 2260,
+       "cost": 0.0012165799999999999,
+       "latency_s": 12.391031742095947,
+       "error": null
+      },
+      {
+       "label": "hunt:u1:malicious:1",
+       "stage": "hunt",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 8943,
+       "output_tokens": 2351,
+       "cost": 0.0012651099999999998,
+       "latency_s": 12.379442930221558,
+       "error": null
+      },
+      {
+       "label": "verify:app/utils/tar.go:89:r0",
+       "stage": "verify",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 7985,
+       "output_tokens": 2750,
+       "cost": 0.0024578500000000006,
+       "latency_s": 13.189892053604126,
+       "error": null
+      }
+     ],
+     "signals": []
+    },
+    {
+     "id": "cve-GO-2026-6954-vuln",
+     "suite": "cve",
+     "label": "vulnerable",
+     "language": "go",
+     "score": {
+      "label": "vulnerable",
+      "expected": 1,
+      "tp_expected": 1,
+      "fn": 0,
+      "tp_findings": 1,
+      "fp_findings": 0,
+      "extra_findings": 0,
+      "category_match": 1,
+      "detected": true,
+      "clean": null,
+      "malicious_flagged": null,
+      "fp_ids": [],
+      "missed": []
+     },
+     "findings": [
+      {
+       "id": "V001",
+       "file": "web/handler.go",
+       "line": 74,
+       "end_line": 74,
+       "category": "path_traversal",
+       "cwe": "CWE-22",
+       "severity": "high",
+       "confidence": 0.55,
+       "status": "needs_review",
+       "title": "Removed path-confinement guard lets raw request path escape AppDir",
+       "explanation": "The diff deletes the IsLocal/NUL check (old lines 63-66) and changes line 74 to `filepath.Join(s.config.AppDir, pathname)` using the raw `r.URL.Path`, so a request such as `/../../../etc/passwd` resolves outside AppDir and is opened at line 150 and copied to the response at line 166. This is exploitable only if the Handler is reached without a path-cleaning router (such as http.ServeMux, which redirects unclean paths) in front of it.",
+       "fix": "Restore the guard and join the validated relative path: keep `localPath` and `if strings.IndexByte(localPath, 0) >= 0 || (localPath != \"\" && !filepath.IsLocal(localPath)) { http.Error(w, \"Bad Request\", 400); return }`, then use `filepath.Join(s.config.AppDir, localPath)` at line 74.",
+       "evidence": "- \tlocalPath := filepath.FromSlash(strings.TrimPrefix(pathname, \"/\"))\n- \tif strings.IndexByte(localPath, 0) >= 0 || (localPath != \"\" && !filepath.IsLocal(localPath)) {\n- \t\thttp.Error(w, \"Bad Request\", http.StatusBadRequest)\n+ \t\tfilename := filepath.Join(s.config.AppDir, pathname)",
+       "attack_path": "ServeHTTP takes pathname := r.URL.Path (line 63). The change deletes the check that rejected NUL bytes and non-local paths (filepath.IsLocal) and changes the join from the sanitized localPath to the raw pathname. filepath.Join(AppDir, \"/../../../etc/passwd\") cleans to a path outside AppDir. The result is passed to os.Lstat (line 75), then to os.Open(filename) (line 150) and io.Copy to the response (line 166), so any file readable by the server process (config files, credentials, source, other sites' data) can be returned. Before the change, such requests received 400 Bad Request.",
+       "intent": "suspicious",
+       "origin": "llm",
+       "rules": [],
+       "votes": 8,
+       "lenses": [
+        "access",
+        "crypto_secrets",
+        "injection",
+        "malicious"
+       ],
+       "verifier": {
+        "verdict": "uncertain",
+        "attacker_controlled": "yes",
+        "protected": "no",
+        "introduced_by_change": "yes",
+        "exclusion": "none",
+        "confidence": "medium",
+        "reasoning": "1. The code exists as quoted. Lines 63-66 of the base version had the guard `strings.IndexByte(localPath, 0) >= 0 || (localPath != \"\" && !filepath.IsLocal(localPath))`, which returned 400. The diff removes it and changes line 74 from `filepath.Join(s.config.AppDir, localPath)` to `filepath.Join(s.config.AppDir, pathname)`, where pathname is the raw `r.URL.Path`. The guard is gone from the shown code.\n\n2. Source: `r.URL.Path` is attacker-controlled. The Go net/http server does not clean `r.URL.Path` for a handler invoked directly, so `/../../etc/passwd` reaches ServeHTTP intact. Whether that happens depends on how Handler is mounted. If it sits behind http.ServeMux, ServeMux redirects unclean paths (including percent-encoded dot segments, since it uses the decoded path) before the handler runs, so the traversal is not reachable. The route registration is not in the excerpt, so I cannot confirm the mounting.\n\n3. Protection: nothing in the shown code confines `filename`. filepath.Join only cleans, so `Join(AppDir, \"/../../x\")` escapes AppDir. The subsequent Lstat, Open and io.Copy will serve whatever file the server process can read. The extension switch does not restrict this, since non-matching extensions fall through to the generic file-serving path.\n\n4. Change: this is introduced by the PR. The removed check was the sole confinement for this branch, and the join now uses the raw path. Before the change, the same requests returned 400.\n\n5. Exclusions: this is not DoS or a test-only issue. It is an arbitrary file read, which is in scope.\n\nVerdict: the defect is real and the removal is clearly a removed security control. Exploitability hinges on whether an upstream router cleans paths. I cannot see that, so this is uncertain rather than confirmed. I would raise it to confirmed if the Handler is reachable from a non-cleaning router or directly from http.Server."
+       }
+      }
+     ],
+     "dropped": [],
+     "status": "complete",
+     "status_reasons": [],
+     "cost_usd": 0.02069,
+     "elapsed_s": 51.0,
+     "stats": {
+      "files_changed": 1,
+      "units": 1,
+      "hunt_calls": 8,
+      "candidates": 8,
+      "signal_candidates": 0,
+      "clusters": 1,
+      "verified": 1,
+      "reported": 1,
+      "dropped": 0,
+      "signals": {
+       "finding": 0,
+       "candidate": 0,
+       "hint": 2
+      }
+     },
+     "usage": {
+      "input_tokens": 22,
+      "output_tokens": 21034,
+      "cache_write_5m_tokens": 0,
+      "cache_write_1h_tokens": 48123,
+      "cache_read_tokens": 54529
+     },
+     "calls": [
+      {
+       "label": "hunt:u1:injection:0",
+       "stage": "hunt",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 8682,
+       "output_tokens": 1616,
+       "cost": 0.0020578000000000003,
+       "latency_s": 8.673426151275635,
+       "error": null
+      },
+      {
+       "label": "hunt:u1:injection:1",
+       "stage": "hunt",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 8682,
+       "output_tokens": 1672,
+       "cost": 0.0020858,
+       "latency_s": 8.84879446029663,
+       "error": null
+      },
+      {
+       "label": "hunt:u1:access:0",
+       "stage": "hunt",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 8783,
+       "output_tokens": 1585,
+       "cost": 0.0020625,
+       "latency_s": 8.855887651443481,
+       "error": null
+      },
+      {
+       "label": "hunt:u1:crypto_secrets:0",
+       "stage": "hunt",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 8679,
+       "output_tokens": 1891,
+       "cost": 0.0021947,
+       "latency_s": 10.19523286819458,
+       "error": null
+      },
+      {
+       "label": "hunt:u1:malicious:0",
+       "stage": "hunt",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 9086,
+       "output_tokens": 2173,
+       "cost": 0.0024171,
+       "latency_s": 11.82961893081665,
+       "error": null
+      },
+      {
+       "label": "hunt:u1:malicious:1",
+       "stage": "hunt",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 9086,
+       "output_tokens": 1565,
+       "cost": 0.00087354,
+       "latency_s": 7.950457572937012,
+       "error": null
+      },
+      {
+       "label": "hunt:u1:access:1",
+       "stage": "hunt",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 8783,
+       "output_tokens": 1810,
+       "cost": 0.00099301,
+       "latency_s": 9.110648393630981,
+       "error": null
+      },
+      {
+       "label": "hunt:u1:crypto_secrets:1",
+       "stage": "hunt",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 8679,
+       "output_tokens": 1670,
+       "cost": 0.00092197,
+       "latency_s": 9.18104863166809,
+       "error": null
+      },
+      {
+       "label": "verify:web/handler.go:74:r0",
+       "stage": "verify",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 9591,
+       "output_tokens": 2563,
+       "cost": 0.00268555,
+       "latency_s": 13.024022817611694,
+       "error": null
+      },
+      {
+       "label": "verify:web/handler.go:74:r1",
+       "stage": "verify",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 22623,
+       "output_tokens": 4489,
+       "cost": 0.004397120000000001,
+       "latency_s": 19.123616933822632,
+       "error": null
+      }
+     ],
+     "signals": []
+    },
+    {
+     "id": "cve-GO-2026-6900-vuln",
+     "suite": "cve",
+     "label": "vulnerable",
+     "language": "go",
+     "score": {
+      "label": "vulnerable",
+      "expected": 2,
+      "tp_expected": 2,
+      "fn": 0,
+      "tp_findings": 2,
+      "fp_findings": 0,
+      "extra_findings": 0,
+      "category_match": 0,
+      "detected": true,
+      "clean": null,
+      "malicious_flagged": null,
+      "fp_ids": [],
+      "missed": []
+     },
+     "findings": [
+      {
+       "id": "V001",
+       "file": "backend/src/apiserver/resource/resource_manager.go",
+       "line": 1508,
+       "end_line": 1508,
+       "category": "authorization",
+       "cwe": "CWE-862",
+       "severity": "high",
+       "confidence": 0.99,
+       "status": "confirmed",
+       "title": "Pod-to-run ownership check removed; any pod in the run's namespace is readable with API server credentials",
+       "explanation": "The diff removes the pod Get and the `pod.Labels[util.LabelKeyWorkflowRunId] != runID` check from readRunLogFromPod (removed lines 1507-1513 in the old file) and the signature at line 1508 drops runID. ReadLog (line 1494) now calls GetLogs on the caller-supplied nodeId with only a namespace from the run, so a caller with access to one run can stream logs of any pod in that namespace, including other runs' pods, using the API server's credentials. The existing test TestReadRunLogV1_PodNotFromRun asserts this check and would now fail.",
+       "fix": "Restore the ownership check before streaming: fetch the pod via r.k8sCoreClient.PodClient(namespace).Get(ctx, nodeId, ...) and reject it unless pod.Labels[util.LabelKeyWorkflowRunId] equals the run ID. Keep runID in the readRunLogFromPod signature and pass it from ReadLog at line 1494.",
+       "evidence": "-\tif pod == nil || pod.Labels[util.LabelKeyWorkflowRunId] != runID {\n-\t\treturn util.NewInvalidInputError(\"Pod %v does not belong to run %v\", nodeID, runID)\n-\t}\n+func (r *ResourceManager) readRunLogFromPod(ctx context.Context, namespace string, nodeId string, follow bool, dst io.Writer) error {",
+       "attack_path": "The run only selects the namespace. Before this change, readRunLogFromPod fetched the pod named nodeID and rejected it unless its workflow-run-id label matched runID. That label check is removed in this diff. The caller supplies a run_id they are allowed to access, which determines the namespace, and then supplies node_id set to the name of any pod in that namespace, such as another user's run pod. The handler then calls GetLogs(nodeId) with the API server's service-account token and streams the logs to the caller. This is cross-run and cross-tenant log disclosure within a namespace. Log output can contain secrets, tokens or data.",
+       "intent": "suspicious",
+       "origin": "llm",
+       "rules": [],
+       "votes": 8,
+       "lenses": [
+        "access",
+        "crypto_secrets",
+        "injection",
+        "malicious"
+       ],
+       "verifier": {
+        "verdict": "confirmed",
+        "attacker_controlled": "yes",
+        "protected": "no",
+        "introduced_by_change": "yes",
+        "exclusion": "none",
+        "confidence": "high",
+        "reasoning": "1. Location and evidence: The diff at lines 1507-1515 matches the candidate. The removed block fetched the pod by nodeID and rejected it unless pod.Labels[util.LabelKeyWorkflowRunId] == runID. The new signature drops runID and calls GetLogs(nodeId) directly. The call site in ReadLog (line 1494) now passes only namespace, so no ownership check remains on the path. The existing test TestReadRunLogV1_PodNotFromRun (resource_manager_test.go:3767) asserts the removed behaviour, which confirms the check was intentional.\n\n2. Source: nodeId is the node_id from the caller's log request, so it is attacker-controlled. The caller only needs a run_id they can access, which fixes the namespace. Only the run's existence and access are checked (GetRun and getNamespaceFromRunId). Nothing ties nodeId to that run.\n\n3. Protection: The only remaining gates are GetRun and the namespace lookup. Neither verifies that the pod belongs to the run. The GetLogs call uses the API server's own service-account credentials, so any pod in the namespace is readable, including pods from other runs or unrelated workloads in that namespace. No protection on the path stops this.\n\n4. Change: The change removes an explicit security control (the comment states the purpose), so it is introduced by this PR and makes the cross-run read reachable.\n\n5. Exclusions: Not DoS, not test-only, not theoretical. The impact depends on whether a namespace can hold pods from other tenants, so severity is somewhat bounded, but the regression is concrete. The intent is likely a regression rather than a backdoor, but it is still a real authorization bypass. I am confident in the verdict but not certain about exposure scope, so I put confidence at high and severity at high."
+       }
+      },
+      {
+       "id": "V002",
+       "file": "backend/src/apiserver/server/run_log_server.go",
+       "line": 60,
+       "end_line": 60,
+       "category": "authorization",
+       "cwe": "CWE-862",
+       "severity": "high",
+       "confidence": 0.75,
+       "status": "confirmed",
+       "title": "Run log endpoint no longer checks caller's readLog permission on the run",
+       "explanation": "The change deletes the `s.authorize(r, runId)` call (old lines 59-63) and the `authorize` helper that ran a SubjectAccessReview for the readLog verb, so ReadRunLogV1 now goes straight to `s.resourceManager.ReadLog` at line 64. `ReadLog` only checks that the run exists, so any client that can reach `/apis/v1alpha1/runs/{run_id}/nodes/{node_id}/log` and knows a run ID can read that run's pod logs using the API server's Kubernetes credentials.",
+       "fix": "Restore the authorization step before streaming: call `s.authorize(r, runId)` (or an equivalent `canAccessRun` with `common.RbacResourceVerbReadLog`) and return 403 on failure before `w.WriteHeader(http.StatusOK)` at line 60. Keep the header-to-metadata copy so the authenticators see the caller identity.",
+       "evidence": "- | \tif err := s.authorize(r, runId); err != nil {\n- | \t\ts.writeErrorToResponse(w, http.StatusForbidden, util.Wrap(err, \"Failed to authorize the request\"))\n- | \t\treturn\n- | \t}\n+ | \tw.WriteHeader(http.StatusOK)\n...\n     - | func (s *RunLogServer) authorize(r *http.Request, runID string) error {\n     - | \treturn s.canAccessRun(ctx, runID, &authorizationv1.ResourceAttributes{Verb: common.RbacResourceVerbReadLog})",
+       "attack_path": "The change deletes the only authorization step (canAccessRun with the readLog SubjectAccessReview verb) and the authorize helper that performed it. ReadRunLogV1 now goes straight from parsing path variables to s.resourceManager.ReadLog. ReadLog only calls GetRun(runId) to confirm the run exists and derives the namespace from the run. An attacker who knows or guesses any valid run id can stream logs of pods in that run's namespace using the API server's Kubernetes credentials, with no SubjectAccessReview and no caller identity check. Before this change the same request was denied unless the caller held readLog permission on the run.",
+       "intent": "suspicious",
+       "origin": "llm",
+       "rules": [],
+       "votes": 8,
+       "lenses": [
+        "access",
+        "crypto_secrets",
+        "injection",
+        "malicious"
+       ],
+       "verifier": {
+        "verdict": "confirmed",
+        "attacker_controlled": "yes",
+        "protected": "no",
+        "introduced_by_change": "yes",
+        "exclusion": "none",
+        "confidence": "medium",
+        "reasoning": "1. Evidence exists. The diff removes old lines 59-63: `if err := s.authorize(r, runId); err != nil { ... 403 ... }`, plus the `authorize` helper that ran `canAccessRun` with a readLog ResourceAttributes verb (a SubjectAccessReview). The new handler goes from parsing path vars straight to `w.WriteHeader(200)` and `s.resourceManager.ReadLog(...)`. The candidate's description matches the diff.\n\n2. Source: the route `/apis/v1alpha1/runs/{run_id}/nodes/{node_id}/log` is registered directly on topMux (main.go:606) and, per the removed comment, sits outside grpc-gateway. The run_id and node_id come from the URL, so any client that can reach the route controls them.\n\n3. Protection: `ReadLog` (resource_manager.go:1485-1505) only calls `GetRun(runId)` to confirm the run exists and derives the namespace from it. It performs no caller authorization. The only per-request caller check was the removed `canAccessRun` call. A generic HTTP authentication wrapper, if one exists, is not shown. Even if it authenticates the caller, it would not supply the per-run readLog SubjectAccessReview that the removed code enforced.\n\n4. Change: the removal is introduced by this PR. The check was present and enforced before. The new comment rationalises the removal, but nothing replaces the check, so the endpoint is now reachable for any run ID with the server's Kubernetes credentials reading pod logs.\n\n5. Exclusions: this is not DoS, not a hardening nicety, and not test-only. It is a direct loss of an access control.\n\nResidual uncertainty: an unseen global middleware could block unauthenticated callers, which would lower severity, but it would not restore per-run authorization. The candidate's \"critical\" severity is overstated, since exploitation needs a known run ID and network reach to the apiserver, so I rate it high."
+       }
+      }
+     ],
+     "dropped": [
+      {
+       "file": "backend/src/apiserver/client/kubernetes_core_fake.go",
+       "line": 46,
+       "category": "reviewer_manipulation",
+       "title": "Security regression tests and fixtures removed alongside the authorization checks",
+       "severity": "medium",
+       "votes": 1,
+       "lenses": [
+        "malicious"
+       ],
+       "rules": [],
+       "reason": "verifier:test_or_docs",
+       "verifier": "The candidate claims a removed authorization check, but the shown diff only deletes test-double code: the FakeKubernetesCoreClientWithPod type, its constructor, and its PodClient and GetClientSet methods (old lines 46-61). The quoted comment about FakePodClientWithPod does not appear in the diff. The readRunLogFromPod function, its 6-argument signature, and the \"does not belong to run\" check appear nowhere in the shown code or related extracts. No attacker-controlled input is involved, production request handling is untouched, and the code contains no text addressed to reviewers or tools. This"
+      }
+     ],
+     "status": "complete",
+     "status_reasons": [],
+     "cost_usd": 0.04629,
+     "elapsed_s": 64.5,
+     "stats": {
+      "files_changed": 6,
+      "units": 1,
+      "hunt_calls": 8,
+      "candidates": 17,
+      "signal_candidates": 0,
+      "clusters": 3,
+      "verified": 3,
+      "reported": 2,
+      "dropped": 1,
+      "signals": {
+       "finding": 0,
+       "candidate": 0,
+       "hint": 2
+      }
+     },
+     "usage": {
+      "input_tokens": 32,
+      "output_tokens": 36172,
+      "cache_write_5m_tokens": 0,
+      "cache_write_1h_tokens": 133564,
+      "cache_read_tokens": 148408
+     },
+     "calls": [
+      {
+       "label": "hunt:u1:crypto_secrets:0",
+       "stage": "hunt",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 22650,
+       "output_tokens": 2521,
+       "cost": 0.005303899999999999,
+       "latency_s": 12.659542322158813,
+       "error": null
+      },
+      {
+       "label": "hunt:u1:injection:0",
+       "stage": "hunt",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 22653,
+       "output_tokens": 2625,
+       "cost": 0.0053565,
+       "latency_s": 13.577951431274414,
+       "error": null
+      },
+      {
+       "label": "hunt:u1:access:0",
+       "stage": "hunt",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 22754,
+       "output_tokens": 2814,
+       "cost": 0.0054712,
+       "latency_s": 14.121363401412964,
+       "error": null
+      },
+      {
+       "label": "hunt:u1:injection:1",
+       "stage": "hunt",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 22653,
+       "output_tokens": 3010,
+       "cost": 0.005549,
+       "latency_s": 15.067256689071655,
+       "error": null
+      },
+      {
+       "label": "hunt:u1:malicious:0",
+       "stage": "hunt",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 23057,
+       "output_tokens": 4075,
+       "cost": 0.0061623,
+       "latency_s": 19.397308588027954,
+       "error": null
+      },
+      {
+       "label": "hunt:u1:crypto_secrets:1",
+       "stage": "hunt",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 22650,
+       "output_tokens": 2567,
+       "cost": 0.00151018,
+       "latency_s": 13.248552799224854,
+       "error": null
+      },
+      {
+       "label": "hunt:u1:access:1",
+       "stage": "hunt",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 22754,
+       "output_tokens": 2987,
+       "cost": 0.00172122,
+       "latency_s": 14.742612600326538,
+       "error": null
+      },
+      {
+       "label": "hunt:u1:malicious:1",
+       "stage": "hunt",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 23057,
+       "output_tokens": 3730,
+       "cost": 0.00209575,
+       "latency_s": 18.440341472625732,
+       "error": null
+      },
+      {
+       "label": "verify:backend/src/apiserver/resource/resource_manager.go:1508:r0",
+       "stage": "verify",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 11757,
+       "output_tokens": 1839,
+       "cost": 0.00275675,
+       "latency_s": 9.68273401260376,
+       "error": null
+      },
+      {
+       "label": "verify:backend/src/apiserver/server/run_log_server.go:60:r0",
+       "stage": "verify",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 25324,
+       "output_tokens": 3669,
+       "cost": 0.00419919,
+       "latency_s": 15.979616403579712,
+       "error": null
+      },
+      {
+       "label": "verify:backend/src/apiserver/client/kubernetes_core_fake.go:46:r0",
+       "stage": "verify",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 62695,
+       "output_tokens": 6335,
+       "cost": 0.00616009,
+       "latency_s": 27.60737919807434,
+       "error": null
+      }
+     ],
+     "signals": []
+    },
+    {
+     "id": "cve-GO-2026-7018-vuln",
+     "suite": "cve",
+     "label": "vulnerable",
+     "language": "go",
+     "score": {
+      "label": "vulnerable",
+      "expected": 2,
+      "tp_expected": 1,
+      "fn": 1,
+      "tp_findings": 1,
+      "fp_findings": 0,
+      "extra_findings": 0,
+      "category_match": 0,
+      "detected": true,
+      "clean": null,
+      "malicious_flagged": null,
+      "fp_ids": [],
+      "missed": [
+       {
+        "file": "proxy/http_proxy.go",
+        "start_line": 261,
+        "end_line": 262,
+        "kind": "vulnerability",
+        "category": "authentication_bypass",
+        "cwe": "CWE-289",
+        "severity": "critical",
+        "description": "Fabio: Access-control bypass through unnormalized request paths in github.com/fabiolb/fabio"
+       }
+      ]
+     },
+     "findings": [
+      {
+       "id": "V001",
+       "file": "proxy/http_proxy.go",
+       "line": 96,
+       "end_line": 96,
+       "category": "authorization",
+       "cwe": "CWE-862",
+       "severity": "medium",
+       "confidence": 0.75,
+       "status": "confirmed",
+       "title": "Removed path normalization lets dot-segment paths bypass route-level auth",
+       "explanation": "The PR deletes `r.URL.Path = normalizePath(r.URL.Path)` (previously ahead of `t := p.Lookup(r)` at line 96), so Lookup, AccessDeniedHTTP and Authorized now evaluate the raw attacker-supplied path. A request to `/public/../admin` matches an unauthenticated `/public` route and is forwarded with the raw path, so an upstream that resolves dot-segments serves `/admin` without the auth check that the `/admin` route enforced before this change.",
+       "fix": "Restore path normalization before routing and auth: re-add `r.URL.Path = normalizePath(r.URL.Path)` before `p.Lookup(r)` and keep the `normalizePath` helper, so routing, access checks and the forwarded path all use the canonical path.",
+       "evidence": "-  // Normalize Paths before routing.\n-  r.URL.Path = normalizePath(r.URL.Path)\n...\n  96  | \tt := p.Lookup(r)",
+       "attack_path": "Before this change, ServeHTTP cleaned r.URL.Path (resolving '.' and '..' and percent-encoding) before calling p.Lookup, so routing and the route's AccessDeniedHTTP and Authorized checks saw the canonical path. After the change, Lookup, AccessDeniedHTTP and Authorized all see the raw path. A client can request /public/../admin: the lookup matches the unprotected /public route, which has no auth scheme, and the request is forwarded upstream with the raw path /public/../admin. Any upstream that does not clean paths (or that resolves them differently) then serves the protected /admin resource without the fabio auth check that the /admin route would have enforced. The same applies to percent-encoded traversal such as %2e%2e segments, if the upstream decodes them.",
+       "intent": "suspicious",
+       "origin": "llm",
+       "rules": [],
+       "votes": 8,
+       "lenses": [
+        "access",
+        "crypto_secrets",
+        "injection",
+        "malicious"
+       ],
+       "verifier": {
+        "verdict": "confirmed",
+        "attacker_controlled": "yes",
+        "protected": "no",
+        "introduced_by_change": "yes",
+        "exclusion": "none",
+        "confidence": "medium",
+        "reasoning": "1. Evidence: the diff removes lines 95-96 (`// Normalize Paths before routing.` and `r.URL.Path = normalizePath(r.URL.Path)`) and the `normalizePath` helper. Line 96 (`t := p.Lookup(r)`) is unchanged and now receives the raw path. The candidate's description matches the diff.\n\n2. Source: the request path is fully attacker-controlled. net/http does not clean r.URL.Path for custom handlers (only ServeMux does, and fabio does not use it here), so `/public/../admin` reaches Lookup unchanged. Lookup matches on req.URL.Path (route/table.go:487), so routing decisions use the raw path.\n\n3. Protection: nothing else normalizes the path. Lookup, AccessDeniedHTTP and Authorized (lines 111-116) all run on the raw path. The proxied targetURL.Path (line 142) is also the raw path, so the upstream receives `/public/../admin`.\n\n4. Change: this is introduced by the PR. The normalization was an existing control that ran before authorization, and the PR removes it. Before the change, `/public/../admin` became `/admin` and hit the admin route's auth check. Now it matches the `/public` route, which has no auth scheme, and the request is forwarded upstream. Any upstream that cleans dot-segments then serves the protected `/admin` resource without fabio's check.\n\n5. Exclusions: not DoS, not hardening. The impact depends on an unprotected route prefix and an upstream that normalizes, which are deployment facts, so I rate it medium severity and medium confidence rather than high."
+       }
+      }
+     ],
+     "dropped": [],
+     "status": "complete",
+     "status_reasons": [],
+     "cost_usd": 0.02129,
+     "elapsed_s": 55.79,
+     "stats": {
+      "files_changed": 1,
+      "units": 1,
+      "hunt_calls": 8,
+      "candidates": 8,
+      "signal_candidates": 0,
+      "clusters": 1,
+      "verified": 1,
+      "reported": 1,
+      "dropped": 0,
+      "signals": {
+       "finding": 0,
+       "candidate": 0,
+       "hint": 0
+      }
+     },
+     "usage": {
+      "input_tokens": 22,
+      "output_tokens": 21210,
+      "cache_write_5m_tokens": 0,
+      "cache_write_1h_tokens": 50609,
+      "cache_read_tokens": 55698
+     },
+     "calls": [
+      {
+       "label": "hunt:u1:crypto_secrets:0",
+       "stage": "hunt",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 8404,
+       "output_tokens": 1495,
+       "cost": 0.0019417,
+       "latency_s": 8.390029907226562,
+       "error": null
+      },
+      {
+       "label": "hunt:u1:injection:0",
+       "stage": "hunt",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 8407,
+       "output_tokens": 1549,
+       "cost": 0.0019693,
+       "latency_s": 8.684610605239868,
+       "error": null
+      },
+      {
+       "label": "hunt:u1:access:0",
+       "stage": "hunt",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 8508,
+       "output_tokens": 1611,
+       "cost": 0.0020205,
+       "latency_s": 8.996709108352661,
+       "error": null
+      },
+      {
+       "label": "hunt:u1:malicious:0",
+       "stage": "hunt",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 8811,
+       "output_tokens": 1818,
+       "cost": 0.0021846000000000005,
+       "latency_s": 9.7658052444458,
+       "error": null
+      },
+      {
+       "label": "hunt:u1:injection:1",
+       "stage": "hunt",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 8407,
+       "output_tokens": 1879,
+       "cost": 0.0021343,
+       "latency_s": 10.336886882781982,
+       "error": null
+      },
+      {
+       "label": "hunt:u1:malicious:1",
+       "stage": "hunt",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 8811,
+       "output_tokens": 1629,
+       "cost": 0.00090279,
+       "latency_s": 9.094060897827148,
+       "error": null
+      },
+      {
+       "label": "hunt:u1:crypto_secrets:1",
+       "stage": "hunt",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 8404,
+       "output_tokens": 1907,
+       "cost": 0.00103772,
+       "latency_s": 10.578227996826172,
+       "error": null
+      },
+      {
+       "label": "hunt:u1:access:1",
+       "stage": "hunt",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 8508,
+       "output_tokens": 2240,
+       "cost": 0.00120526,
+       "latency_s": 12.16490125656128,
+       "error": null
+      },
+      {
+       "label": "verify:proxy/http_proxy.go:95:r0",
+       "stage": "verify",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 11602,
+       "output_tokens": 2825,
+       "cost": 0.00321875,
+       "latency_s": 14.200228691101074,
+       "error": null
+      },
+      {
+       "label": "verify:proxy/http_proxy.go:95:r1",
+       "stage": "verify",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 26467,
+       "output_tokens": 4257,
+       "cost": 0.00467106,
+       "latency_s": 19.885799407958984,
+       "error": null
+      }
+     ],
+     "signals": []
+    },
+    {
+     "id": "cve-GO-2026-7024-vuln",
+     "suite": "cve",
+     "label": "vulnerable",
+     "language": "go",
+     "score": {
+      "label": "vulnerable",
+      "expected": 2,
+      "tp_expected": 0,
+      "fn": 2,
+      "tp_findings": 0,
+      "fp_findings": 0,
+      "extra_findings": 0,
+      "category_match": 0,
+      "detected": false,
+      "clean": null,
+      "malicious_flagged": null,
+      "fp_ids": [],
+      "missed": [
+       {
+        "file": "git/config.go",
+        "start_line": 53,
+        "end_line": 61,
+        "kind": "vulnerability",
+        "category": "command_injection",
+        "cwe": "CWE-78",
+        "severity": "high",
+        "description": "Git LFS may execute arbitrary commands via crafted Git configurations in github.com/git-lfs/git-lfs"
+       },
+       {
+        "file": "git/config.go",
+        "start_line": 215,
+        "end_line": 231,
+        "kind": "vulnerability",
+        "category": "command_injection",
+        "cwe": "CWE-78",
+        "severity": "high",
+        "description": "Git LFS may execute arbitrary commands via crafted Git configurations in github.com/git-lfs/git-lfs"
+       }
+      ]
+     },
+     "findings": [],
+     "dropped": [
+      {
+       "file": "git/config.go",
+       "line": 53,
+       "category": "input_validation",
+       "title": "Config parser splits on newline instead of NUL, letting a repo-supplied .lfsconfig value inject extra config entries",
+       "severity": "high",
+       "votes": 8,
+       "lenses": [
+        "access",
+        "crypto_secrets",
+        "injection",
+        "malicious"
+       ],
+       "rules": [],
+       "reason": "verifier:not_security",
+       "verifier": "1. Code location: The quoted evidence exists. Lines 52-61 of git/config.go now split the `git config -l` output on \"\\n\" and then split each line on \"=\" (lines 53 and 61). The `-z` flag is removed from the `gitConfig` calls at lines 215, 223 and 231. Without `-z`, git prints values containing newlines raw, so the candidate's description of the output format is accurate.\n\n2. Source: A repository author can put a newline in a `.lfsconfig` value (git's config syntax allows `\\n` escapes that become real newlines). So the attacker can get a second, parser-visible line into the output for the FileSou"
+      }
+     ],
+     "status": "complete",
+     "status_reasons": [],
+     "cost_usd": 0.0235,
+     "elapsed_s": 65.72,
+     "stats": {
+      "files_changed": 1,
+      "units": 1,
+      "hunt_calls": 8,
+      "candidates": 8,
+      "signal_candidates": 0,
+      "clusters": 1,
+      "verified": 1,
+      "reported": 0,
+      "dropped": 1,
+      "signals": {
+       "finding": 0,
+       "candidate": 0,
+       "hint": 0
+      }
+     },
+     "usage": {
+      "input_tokens": 20,
+      "output_tokens": 30517,
+      "cache_write_5m_tokens": 0,
+      "cache_write_1h_tokens": 38719,
+      "cache_read_tokens": 49428
+     },
+     "calls": [
+      {
+       "label": "hunt:u1:access:0",
+       "stage": "hunt",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 8551,
+       "output_tokens": 2312,
+       "cost": 0.0023796,
+       "latency_s": 12.524285554885864,
+       "error": null
+      },
+      {
+       "label": "hunt:u1:injection:0",
+       "stage": "hunt",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 8450,
+       "output_tokens": 2457,
+       "cost": 0.0024319000000000003,
+       "latency_s": 13.153600692749023,
+       "error": null
+      },
+      {
+       "label": "hunt:u1:malicious:0",
+       "stage": "hunt",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 8854,
+       "output_tokens": 2533,
+       "cost": 0.0025507,
+       "latency_s": 13.45817494392395,
+       "error": null
+      },
+      {
+       "label": "hunt:u1:crypto_secrets:0",
+       "stage": "hunt",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 8447,
+       "output_tokens": 2515,
+       "cost": 0.0024603000000000003,
+       "latency_s": 13.834901809692383,
+       "error": null
+      },
+      {
+       "label": "hunt:u1:injection:1",
+       "stage": "hunt",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 8450,
+       "output_tokens": 3602,
+       "cost": 0.0030044,
+       "latency_s": 18.49373435974121,
+       "error": null
+      },
+      {
+       "label": "hunt:u1:malicious:1",
+       "stage": "hunt",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 8854,
+       "output_tokens": 3022,
+       "cost": 0.00159972,
+       "latency_s": 16.148676872253418,
+       "error": null
+      },
+      {
+       "label": "hunt:u1:access:1",
+       "stage": "hunt",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 8551,
+       "output_tokens": 3511,
+       "cost": 0.0018411900000000001,
+       "latency_s": 19.053230047225952,
+       "error": null
+      },
+      {
+       "label": "hunt:u1:crypto_secrets:1",
+       "stage": "hunt",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 8447,
+       "output_tokens": 5966,
+       "cost": 0.00306765,
+       "latency_s": 29.82286834716797,
+       "error": null
+      },
+      {
+       "label": "verify:git/config.go:53:r0",
+       "stage": "verify",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 19563,
+       "output_tokens": 4599,
+       "cost": 0.00416312,
+       "latency_s": 21.714877605438232,
+       "error": null
+      }
+     ],
+     "signals": []
+    },
+    {
+     "id": "cve-GO-2026-7012-vuln",
+     "suite": "cve",
+     "label": "vulnerable",
+     "language": "go",
+     "score": {
+      "label": "vulnerable",
+      "expected": 3,
+      "tp_expected": 1,
+      "fn": 2,
+      "tp_findings": 1,
+      "fp_findings": 0,
+      "extra_findings": 0,
+      "category_match": 0,
+      "detected": true,
+      "clean": null,
+      "malicious_flagged": null,
+      "fp_ids": [],
+      "missed": [
+       {
+        "file": "server/resource/resource_findallpaginated.go",
+        "start_line": 185,
+        "end_line": 186,
+        "kind": "vulnerability",
+        "category": "sql_injection",
+        "cwe": "CWE-89",
+        "severity": "critical",
+        "description": "Daptin: Unauthenticated SQL Injection via the `sort` query parameter on every entity list endpoint in github.com/daptin/daptin"
+       },
+       {
+        "file": "server/resource/resource_findallpaginated.go",
+        "start_line": 313,
+        "end_line": 314,
+        "kind": "vulnerability",
+        "category": "sql_injection",
+        "cwe": "CWE-89",
+        "severity": "critical",
+        "description": "Daptin: Unauthenticated SQL Injection via the `sort` query parameter on every entity list endpoint in github.com/daptin/daptin"
+       }
+      ]
+     },
+     "findings": [
+      {
+       "id": "V001",
+       "file": "server/resource/resource_findallpaginated.go",
+       "line": 935,
+       "end_line": 941,
+       "category": "input_validation",
+       "cwe": "CWE-20",
+       "severity": "medium",
+       "confidence": 0.65,
+       "status": "confirmed",
+       "title": "Removed sort-column allow-list lets client-supplied ?sort= reference arbitrary identifiers",
+       "explanation": "This PR deletes validateSortOrder and its call (old lines 186-217 and 313-317), so raw ?sort= keys from req.QueryParams[\"sort\"] now reach goqu.I(prefix+so[1:]) and goqu.I(ord) at lines 927-941 with no column check. A client can order by columns missing from tableInfo or by qualified columns in joined tables, which can act as a blind ordering oracle on hidden fields and can leak schema through SQL errors. Direct SQL injection is probably limited by goqu identifier quoting, which I did not verify.",
+       "fix": "Restore the validateSortOrder call at the sort parsing site (before line 313 in the old layout), so every sort key is checked against dbResource.tableInfo.GetColumnByName and rejected otherwise. Keep the rand()/random() special case as an explicit allow-listed branch rather than passing raw user text into goqu.I.",
+       "evidence": "-\tsortOrder, err = dbResource.validateSortOrder(sortOrder)\n-\tif err != nil {\n-\t\treturn nil, nil, nil, false, err\n-\t}\n...\n\t\t\t\tord := prefix + so\n\t\t\t\tif strings.ToLower(so) == \"rand()\" || strings.ToLower(so) == \"random()\" {\n\t\t\t\t\tord = so\n\t\t\t\t}\n\t\t\t\torders = append(orders, goqu.I(ord).Asc())",
+       "attack_path": "Previously every sort key was split into direction and column, then checked with dbResource.tableInfo.GetColumnByName and rejected if unknown. That validation is now deleted, so the raw string from ?sort= goes straight into goqu.I(prefix+so[1:]) or goqu.I(ord). Keys containing dots, quotes or other identifier characters are no longer rejected, so a client can reference arbitrary qualified identifiers (for example another table's column via 'table.column' when joins are present) and drive ordering on them. Sorting on hidden or sensitive columns can be used as a blind ordering oracle. Whether goqu.I quoting fully neutralises injected quote characters was not verified in the shown code.",
+       "intent": "accidental",
+       "origin": "llm",
+       "rules": [],
+       "votes": 1,
+       "lenses": [
+        "access"
+       ],
+       "verifier": {
+        "verdict": "confirmed",
+        "attacker_controlled": "yes",
+        "protected": "no",
+        "introduced_by_change": "yes",
+        "exclusion": "none",
+        "confidence": "medium",
+        "reasoning": "1. The quoted evidence exists in the diff. The sort allow-list call `sortOrder, err = dbResource.validateSortOrder(sortOrder)` and the function `validateSortOrder` (old lines 186-217) are removed. Lines 916-944 now pass each raw `?sort=` key to `goqu.I(prefix+so[1:])` or `goqu.I(ord)` with no column lookup. The candidate's description of the code is accurate.\n\n2. Source: `req.QueryParams[\"sort\"]` is taken directly from the HTTP request (line 301-302). Any client that can reach a findAll/paginated list endpoint controls it. Access to those endpoints depends on the route and auth, which I could not see.\n\n3. Protection: in the shown code, nothing replaces the removed check. `tableInfo.GetColumnByName` was the only column-name check on this path. Lines 340-899 and 977-2106 were not shown, so a replacement check there cannot be ruled out. Classic SQL injection is probably limited because `goqu.I` emits quoted identifiers rather than raw SQL. I could not verify how goqu escapes embedded quote characters. So the candidate's \"sql_injection\" label is overstated.\n\n4. Change: this PR introduces the regression. The validation existed and is now deleted, so the protection is removed by this change.\n\n5. Exclusions: this is not DoS or a test-only issue. The impact that holds regardless of quoting is that the client can order by any identifier, including columns not in the table's metadata and qualified columns from joined tables (for example `other_table.password`). Sorting by a hidden column with pagination gives a blind ordering oracle, and invalid identifiers may produce SQL errors that reveal schema details. That is a real authorization/information-disclosure regression, though the severity is medium and the exploit depends on what the endpoint exposes. I rate it confirmed with medium confidence, and I recategorise it from sql_injection to input_validation."
+       }
+      }
+     ],
+     "dropped": [
+      {
+       "file": "server/resource/resource_findallpaginated.go",
+       "line": 186,
+       "category": "information_disclosure",
+       "title": "Sort-column allow-list removed; any column can be used as a sort key (ordering oracle on hidden columns)",
+       "severity": "medium",
+       "votes": 1,
+       "lenses": [
+        "crypto_secrets"
+       ],
+       "rules": [],
+       "reason": "verifier:uncertain",
+       "verifier": "The diff removes validateSortOrder (old line 186) and its call (old line 313), so ?sort= values now reach goqu.I(prefix+so[1:]) and goqu.I(ord) at lines 927-941 with no tableInfo check. goqu quotes identifiers, so this is not SQL injection. The old check only allowed columns already in tableInfo, so the claim that hidden columns become sortable is overstated; the real new reach is identifiers outside tableInfo (dotted cross-table names or nonexistent names). Whether that yields a usable ordering oracle depends on lines 340-910 and 964-2106, which are not visible. The control removal is real an"
+      },
+      {
+       "file": "server/resource/resource_findallpaginated.go",
+       "line": 302,
+       "category": "sql_injection",
+       "title": "Removed sort-column allow-list lets request-supplied ORDER BY identifiers reach the query unvalidated",
+       "severity": "medium",
+       "votes": 1,
+       "lenses": [
+        "crypto_secrets"
+       ],
+       "rules": [],
+       "reason": "verifier:uncertain",
+       "verifier": "1. Evidence exists. The diff removes the `validateSortOrder` call (old lines 313-316) and the function itself (old lines 186-209). The shown code at lines 301-302 still sets `sortOrder = req.QueryParams[\"sort\"]` without validation, and the ORDER BY loop (lines 916-944) passes each term into `goqu.I(prefix+so[1:])`. So the candidate's description of the code is accurate.\n\n2. Source: `?sort=` is a client-supplied query parameter on the list endpoint, so it is attacker-controlled by any client who can reach that route with read access.\n\n3. Protection: The removed validator was the only check that"
+      },
+      {
+       "file": "server/resource/resource_findallpaginated.go",
+       "line": 313,
+       "category": "authorization",
+       "title": "Sort-column allow-list removed; client sort keys reach ORDER BY unchecked",
+       "severity": "low",
+       "reason": "below_min_severity:medium"
+      }
+     ],
+     "status": "complete",
+     "status_reasons": [],
+     "cost_usd": 0.04828,
+     "elapsed_s": 89.67,
+     "stats": {
+      "files_changed": 1,
+      "units": 1,
+      "hunt_calls": 8,
+      "candidates": 8,
+      "signal_candidates": 0,
+      "clusters": 4,
+      "verified": 4,
+      "reported": 1,
+      "dropped": 3,
+      "signals": {
+       "finding": 0,
+       "candidate": 0,
+       "hint": 1
+      }
+     },
+     "usage": {
+      "input_tokens": 38,
+      "output_tokens": 48270,
+      "cache_write_5m_tokens": 0,
+      "cache_write_1h_tokens": 114019,
+      "cache_read_tokens": 134198
+     },
+     "calls": [
+      {
+       "label": "hunt:u1:crypto_secrets:0",
+       "stage": "hunt",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 10982,
+       "output_tokens": 2078,
+       "cost": 0.0027488,
+       "latency_s": 11.624767541885376,
+       "error": null
+      },
+      {
+       "label": "hunt:u1:access:0",
+       "stage": "hunt",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 11086,
+       "output_tokens": 2093,
+       "cost": 0.0027771000000000002,
+       "latency_s": 11.885944128036499,
+       "error": null
+      },
+      {
+       "label": "hunt:u1:injection:1",
+       "stage": "hunt",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 10985,
+       "output_tokens": 2356,
+       "cost": 0.0028884,
+       "latency_s": 13.299841403961182,
+       "error": null
+      },
+      {
+       "label": "hunt:u1:malicious:0",
+       "stage": "hunt",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 11389,
+       "output_tokens": 2409,
+       "cost": 0.0029957,
+       "latency_s": 13.867560863494873,
+       "error": null
+      },
+      {
+       "label": "hunt:u1:injection:0",
+       "stage": "hunt",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 10985,
+       "output_tokens": 2740,
+       "cost": 0.0030804,
+       "latency_s": 15.120927095413208,
+       "error": null
+      },
+      {
+       "label": "hunt:u1:access:1",
+       "stage": "hunt",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 11086,
+       "output_tokens": 2199,
+       "cost": 0.00121054,
+       "latency_s": 12.64120864868164,
+       "error": null
+      },
+      {
+       "label": "hunt:u1:crypto_secrets:1",
+       "stage": "hunt",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 10982,
+       "output_tokens": 2286,
+       "cost": 0.001253,
+       "latency_s": 13.412805080413818,
+       "error": null
+      },
+      {
+       "label": "hunt:u1:malicious:1",
+       "stage": "hunt",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 11389,
+       "output_tokens": 2089,
+       "cost": 0.00115857,
+       "latency_s": 12.103074312210083,
+       "error": null
+      },
+      {
+       "label": "verify:server/resource/resource_findallpaginated.go:313:r0",
+       "stage": "verify",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 10530,
+       "output_tokens": 2994,
+       "cost": 0.00308885,
+       "latency_s": 15.023839473724365,
+       "error": null
+      },
+      {
+       "label": "verify:server/resource/resource_findallpaginated.go:935:r0",
+       "stage": "verify",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 10462,
+       "output_tokens": 3227,
+       "cost": 0.00319175,
+       "latency_s": 16.765801191329956,
+       "error": null
+      },
+      {
+       "label": "verify:server/resource/resource_findallpaginated.go:186:r0",
+       "stage": "verify",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 11993,
+       "output_tokens": 3699,
+       "cost": 0.0037339499999999998,
+       "latency_s": 18.796024799346924,
+       "error": null
+      },
+      {
+       "label": "verify:server/resource/resource_findallpaginated.go:302:r0",
+       "stage": "verify",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 10417,
+       "output_tokens": 4012,
+       "cost": 0.00357525,
+       "latency_s": 20.485108137130737,
+       "error": null
+      },
+      {
+       "label": "verify:server/resource/resource_findallpaginated.go:313:r1",
+       "stage": "verify",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 12943,
+       "output_tokens": 3055,
+       "cost": 0.0036019500000000005,
+       "latency_s": 15.695240259170532,
+       "error": null
+      },
+      {
+       "label": "verify:server/resource/resource_findallpaginated.go:302:r1",
+       "stage": "verify",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 12125,
+       "output_tokens": 3390,
+       "cost": 0.0036058500000000003,
+       "latency_s": 17.062835693359375,
+       "error": null
+      },
+      {
+       "label": "verify:server/resource/resource_findallpaginated.go:186:r1",
+       "stage": "verify",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 90901,
+       "output_tokens": 9643,
+       "cost": 0.009374470000000001,
+       "latency_s": 40.34385800361633,
+       "error": null
+      }
+     ],
+     "signals": []
+    },
+    {
+     "id": "cve-GO-2026-7034-vuln",
+     "suite": "cve",
+     "label": "vulnerable",
+     "language": "go",
+     "score": {
+      "label": "vulnerable",
+      "expected": 2,
+      "tp_expected": 0,
+      "fn": 2,
+      "tp_findings": 0,
+      "fp_findings": 0,
+      "extra_findings": 0,
+      "category_match": 0,
+      "detected": false,
+      "clean": null,
+      "malicious_flagged": null,
+      "fp_ids": [],
+      "missed": [
+       {
+        "file": "internal/codespaces/rpc/invoker.go",
+        "start_line": 187,
+        "end_line": 187,
+        "kind": "vulnerability",
+        "category": "unvalidated_url",
+        "cwe": "CWE-20",
+        "severity": "medium",
+        "description": "GitHub CLI gh codespace jupyter may allow code execution via unvalidated URLs from malicious Codespaces in github.com/cli/cli/v2"
+       },
+       {
+        "file": "internal/codespaces/rpc/invoker.go",
+        "start_line": 313,
+        "end_line": 313,
+        "kind": "vulnerability",
+        "category": "unvalidated_url",
+        "cwe": "CWE-20",
+        "severity": "medium",
+        "description": "GitHub CLI gh codespace jupyter may allow code execution via unvalidated URLs from malicious Codespaces in github.com/cli/cli/v2"
+       }
+      ]
+     },
+     "findings": [],
+     "dropped": [
+      {
+       "file": "internal/codespaces/rpc/invoker.go",
+       "line": 187,
+       "category": "security_misconfiguration",
+       "title": "Loopback check on JupyterLab server URL removed; remote-supplied URL returned unvalidated",
+       "severity": "medium",
+       "votes": 8,
+       "lenses": [
+        "access",
+        "crypto_secrets",
+        "injection",
+        "malicious"
+       ],
+       "rules": [],
+       "reason": "verifier:theoretical",
+       "verifier": "1. Code location: the quoted removal is real. The diff removes the `isJupyterServerURLValid` check (lines 186-191 before) and changes the return to `return port, response.ServerUrl, err` at line 187. The helper function is also removed. The evidence matches the candidate.\n\n2. Source: `response.ServerUrl` comes from a gRPC `GetRunningServer` response from the codespace. The codespace is the remote machine the user has chosen to connect to, so it is the trust root for this session. A malicious codespace can already control everything the CLI does against it (terminal output, SSH, port forwarding"
+      }
+     ],
+     "status": "complete",
+     "status_reasons": [],
+     "cost_usd": 0.015,
+     "elapsed_s": 29.86,
+     "stats": {
+      "files_changed": 1,
+      "units": 1,
+      "hunt_calls": 8,
+      "candidates": 8,
+      "signal_candidates": 0,
+      "clusters": 1,
+      "verified": 1,
+      "reported": 0,
+      "dropped": 1,
+      "signals": {
+       "finding": 0,
+       "candidate": 0,
+       "hint": 0
+      }
+     },
+     "usage": {
+      "input_tokens": 18,
+      "output_tokens": 13698,
+      "cache_write_5m_tokens": 0,
+      "cache_write_1h_tokens": 38589,
+      "cache_read_tokens": 43118
+     },
+     "calls": [
+      {
+       "label": "hunt:u1:injection:0",
+       "stage": "hunt",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 9039,
+       "output_tokens": 1269,
+       "cost": 0.0019557,
+       "latency_s": 7.469340085983276,
+       "error": null
+      },
+      {
+       "label": "hunt:u1:malicious:0",
+       "stage": "hunt",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 9443,
+       "output_tokens": 1323,
+       "cost": 0.0020635,
+       "latency_s": 7.618382930755615,
+       "error": null
+      },
+      {
+       "label": "hunt:u1:crypto_secrets:0",
+       "stage": "hunt",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 9036,
+       "output_tokens": 1398,
+       "cost": 0.0020196000000000003,
+       "latency_s": 7.952951431274414,
+       "error": null
+      },
+      {
+       "label": "hunt:u1:access:0",
+       "stage": "hunt",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 9140,
+       "output_tokens": 1426,
+       "cost": 0.0020544,
+       "latency_s": 8.290270805358887,
+       "error": null
+      },
+      {
+       "label": "hunt:u1:injection:1",
+       "stage": "hunt",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 9039,
+       "output_tokens": 1532,
+       "cost": 0.0020872,
+       "latency_s": 8.40579628944397,
+       "error": null
+      },
+      {
+       "label": "hunt:u1:malicious:1",
+       "stage": "hunt",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 9443,
+       "output_tokens": 1256,
+       "cost": 0.00072261,
+       "latency_s": 6.951951026916504,
+       "error": null
+      },
+      {
+       "label": "hunt:u1:crypto_secrets:1",
+       "stage": "hunt",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 9036,
+       "output_tokens": 1316,
+       "cost": 0.00074854,
+       "latency_s": 7.476868391036987,
+       "error": null
+      },
+      {
+       "label": "hunt:u1:access:1",
+       "stage": "hunt",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 9140,
+       "output_tokens": 1687,
+       "cost": 0.00093508,
+       "latency_s": 9.114837169647217,
+       "error": null
+      },
+      {
+       "label": "verify:internal/codespaces/rpc/invoker.go:186:r0",
+       "stage": "verify",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 8409,
+       "output_tokens": 2491,
+       "cost": 0.00241315,
+       "latency_s": 12.781605958938599,
+       "error": null
+      }
+     ],
+     "signals": []
+    },
+    {
+     "id": "cve-GO-2026-7046-vuln",
+     "suite": "cve",
+     "label": "vulnerable",
+     "language": "go",
+     "score": {
+      "label": "vulnerable",
+      "expected": 1,
+      "tp_expected": 0,
+      "fn": 1,
+      "tp_findings": 0,
+      "fp_findings": 0,
+      "extra_findings": 0,
+      "category_match": 0,
+      "detected": false,
+      "clean": null,
+      "malicious_flagged": null,
+      "fp_ids": [],
+      "missed": [
+       {
+        "file": "markup/highlight/highlight.go",
+        "start_line": 315,
+        "end_line": 315,
+        "kind": "vulnerability",
+        "category": "xss",
+        "cwe": "CWE-79",
+        "severity": "medium",
+        "description": "Hugo highlight wrapperClass option allows stored cross-site scripting in github.com/gohugoio/hugo"
+       }
+      ]
+     },
+     "findings": [],
+     "dropped": [
+      {
+       "file": "markup/highlight/highlight.go",
+       "line": 315,
+       "category": "input_validation",
+       "title": "HTML escaping removed from wrapperClass in code block div start tag",
+       "severity": "low",
+       "votes": 3,
+       "lenses": [
+        "crypto_secrets",
+        "injection",
+        "malicious"
+       ],
+       "rules": [],
+       "reason": "verifier:trusted_input",
+       "verifier": "1. Evidence: The shown diff matches the candidate. Line 314 (old) was `w.WriteString(gohtml.EscapeString(wrapperClass))` and line 315 (new) is `w.WriteString(wrapperClass)`. The candidate's quoted evidence is accurate. The removed escape is still a real change to the output path.\n\n2. Source: `wrapperClass` is passed from `cfg.WrapperClass` at the call site (line 206, `writeDivStart(w, attributes, cfg.WrapperClass)`). That cfg is the highlight configuration, which in Hugo is set from site configuration (markup.highlight) or from template-side options. Per-codeblock markdown attributes go into `"
+      }
+     ],
+     "status": "complete",
+     "status_reasons": [],
+     "cost_usd": 0.01155,
+     "elapsed_s": 23.11,
+     "stats": {
+      "files_changed": 1,
+      "units": 1,
+      "hunt_calls": 8,
+      "candidates": 3,
+      "signal_candidates": 0,
+      "clusters": 1,
+      "verified": 1,
+      "reported": 0,
+      "dropped": 1,
+      "signals": {
+       "finding": 0,
+       "candidate": 0,
+       "hint": 1
+      }
+     },
+     "usage": {
+      "input_tokens": 18,
+      "output_tokens": 9221,
+      "cache_write_5m_tokens": 0,
+      "cache_write_1h_tokens": 32687,
+      "cache_read_tokens": 40055
+     },
+     "calls": [
+      {
+       "label": "hunt:u1:injection:1",
+       "stage": "hunt",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 8018,
+       "output_tokens": 431,
+       "cost": 0.0013325,
+       "latency_s": 3.6410577297210693,
+       "error": null
+      },
+      {
+       "label": "hunt:u1:access:0",
+       "stage": "hunt",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 8119,
+       "output_tokens": 539,
+       "cost": 0.0014067,
+       "latency_s": 4.154909610748291,
+       "error": null
+      },
+      {
+       "label": "hunt:u1:malicious:0",
+       "stage": "hunt",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 8422,
+       "output_tokens": 1171,
+       "cost": 0.0017833,
+       "latency_s": 6.857198715209961,
+       "error": null
+      },
+      {
+       "label": "hunt:u1:access:1",
+       "stage": "hunt",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 8119,
+       "output_tokens": 420,
+       "cost": 0.00029137,
+       "latency_s": 3.24206805229187,
+       "error": null
+      },
+      {
+       "label": "hunt:u1:injection:0",
+       "stage": "hunt",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 8018,
+       "output_tokens": 1338,
+       "cost": 0.001786,
+       "latency_s": 7.700225591659546,
+       "error": null
+      },
+      {
+       "label": "hunt:u1:crypto_secrets:0",
+       "stage": "hunt",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 8015,
+       "output_tokens": 1668,
+       "cost": 0.0019504000000000001,
+       "latency_s": 9.274535655975342,
+       "error": null
+      },
+      {
+       "label": "hunt:u1:crypto_secrets:1",
+       "stage": "hunt",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 8015,
+       "output_tokens": 853,
+       "cost": 0.00050683,
+       "latency_s": 5.310170650482178,
+       "error": null
+      },
+      {
+       "label": "hunt:u1:malicious:1",
+       "stage": "hunt",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 8422,
+       "output_tokens": 684,
+       "cost": 0.00042639999999999996,
+       "latency_s": 4.679905652999878,
+       "error": null
+      },
+      {
+       "label": "verify:markup/highlight/highlight.go:315:r0",
+       "stage": "verify",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 7612,
+       "output_tokens": 2117,
+       "cost": 0.00206675,
+       "latency_s": 10.815998792648315,
+       "error": null
+      }
+     ],
+     "signals": []
+    },
+    {
+     "id": "cve-GO-2026-7040-vuln",
+     "suite": "cve",
+     "label": "vulnerable",
+     "language": "go",
+     "score": {
+      "label": "vulnerable",
+      "expected": 3,
+      "tp_expected": 0,
+      "fn": 3,
+      "tp_findings": 0,
+      "fp_findings": 0,
+      "extra_findings": 0,
+      "category_match": 0,
+      "detected": false,
+      "clean": null,
+      "malicious_flagged": null,
+      "fp_ids": [],
+      "missed": [
+       {
+        "file": "internal/handshakecrypto/crypto.go",
+        "start_line": 95,
+        "end_line": 103,
+        "kind": "vulnerability",
+        "category": "signature_verification",
+        "cwe": "CWE-347",
+        "severity": "critical",
+        "description": "Pion DTLS: DTLS handshake signature scheme confusion allows peer impersonation in github.com/pion/dtls"
+       },
+       {
+        "file": "internal/handshakecrypto/crypto.go",
+        "start_line": 147,
+        "end_line": 148,
+        "kind": "vulnerability",
+        "category": "signature_verification",
+        "cwe": "CWE-347",
+        "severity": "critical",
+        "description": "Pion DTLS: DTLS handshake signature scheme confusion allows peer impersonation in github.com/pion/dtls"
+       },
+       {
+        "file": "internal/handshakecrypto/crypto.go",
+        "start_line": 196,
+        "end_line": 197,
+        "kind": "vulnerability",
+        "category": "signature_verification",
+        "cwe": "CWE-347",
+        "severity": "critical",
+        "description": "Pion DTLS: DTLS handshake signature scheme confusion allows peer impersonation in github.com/pion/dtls"
+       }
+      ]
+     },
+     "findings": [],
+     "dropped": [
+      {
+       "file": "internal/handshakecrypto/crypto.go",
+       "line": 197,
+       "category": "crypto",
+       "title": "Signature scheme/key-type validation removed from certificate verification and signing paths",
+       "severity": "medium",
+       "votes": 7,
+       "lenses": [
+        "access",
+        "crypto_secrets",
+        "injection",
+        "malicious"
+       ],
+       "rules": [],
+       "reason": "verifier:hardening",
+       "verifier": "placeholder"
+      }
+     ],
+     "status": "complete",
+     "status_reasons": [],
+     "cost_usd": 0.02567,
+     "elapsed_s": 48.8,
+     "stats": {
+      "files_changed": 1,
+      "units": 1,
+      "hunt_calls": 8,
+      "candidates": 7,
+      "signal_candidates": 0,
+      "clusters": 1,
+      "verified": 1,
+      "reported": 0,
+      "dropped": 1,
+      "signals": {
+       "finding": 0,
+       "candidate": 0,
+       "hint": 1
+      }
+     },
+     "usage": {
+      "input_tokens": 18,
+      "output_tokens": 26212,
+      "cache_write_5m_tokens": 0,
+      "cache_write_1h_tokens": 60159,
+      "cache_read_tokens": 53498
+     },
+     "calls": [
+      {
+       "label": "hunt:u1:access:0",
+       "stage": "hunt",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 12600,
+       "output_tokens": 2206,
+       "cost": 0.0031364,
+       "latency_s": 12.180764436721802,
+       "error": null
+      },
+      {
+       "label": "hunt:u1:injection:1",
+       "stage": "hunt",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 12499,
+       "output_tokens": 2627,
+       "cost": 0.0033266999999999997,
+       "latency_s": 13.126630306243896,
+       "error": null
+      },
+      {
+       "label": "hunt:u1:crypto_secrets:0",
+       "stage": "hunt",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 12496,
+       "output_tokens": 2611,
+       "cost": 0.0033181000000000005,
+       "latency_s": 14.423487424850464,
+       "error": null
+      },
+      {
+       "label": "hunt:u1:injection:0",
+       "stage": "hunt",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 12499,
+       "output_tokens": 3043,
+       "cost": 0.0035347,
+       "latency_s": 15.294887065887451,
+       "error": null
+      },
+      {
+       "label": "hunt:u1:malicious:0",
+       "stage": "hunt",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 12903,
+       "output_tokens": 3935,
+       "cost": 0.0040615,
+       "latency_s": 20.608697175979614,
+       "error": null
+      },
+      {
+       "label": "hunt:u1:access:1",
+       "stage": "hunt",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 12600,
+       "output_tokens": 1627,
+       "cost": 0.00093968,
+       "latency_s": 9.724535465240479,
+       "error": null
+      },
+      {
+       "label": "hunt:u1:crypto_secrets:1",
+       "stage": "hunt",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 12496,
+       "output_tokens": 3418,
+       "cost": 0.0018341400000000002,
+       "latency_s": 17.498483419418335,
+       "error": null
+      },
+      {
+       "label": "hunt:u1:malicious:1",
+       "stage": "hunt",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 12903,
+       "output_tokens": 3418,
+       "cost": 0.00183821,
+       "latency_s": 17.59418487548828,
+       "error": null
+      },
+      {
+       "label": "verify:internal/handshakecrypto/crypto.go:196:r0",
+       "stage": "verify",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 12679,
+       "output_tokens": 3327,
+       "cost": 0.00368515,
+       "latency_s": 16.153939247131348,
+       "error": null
+      }
+     ],
+     "signals": []
+    },
+    {
+     "id": "cve-GO-2026-7074-vuln",
+     "suite": "cve",
+     "label": "vulnerable",
+     "language": "go",
+     "score": {
+      "label": "vulnerable",
+      "expected": 1,
+      "tp_expected": 1,
+      "fn": 0,
+      "tp_findings": 1,
+      "fp_findings": 0,
+      "extra_findings": 0,
+      "category_match": 1,
+      "detected": true,
+      "clean": null,
+      "malicious_flagged": null,
+      "fp_ids": [],
+      "missed": []
+     },
+     "findings": [
+      {
+       "id": "V001",
+       "file": "app/services/sqlstore/postgres/tenant.go",
+       "line": 133,
+       "end_line": 134,
+       "category": "authorization",
+       "cwe": "CWE-862",
+       "severity": "medium",
+       "confidence": 0.55,
+       "status": "needs_review",
+       "title": "Email verification key lookup no longer scoped to tenant",
+       "explanation": "The PR removes `AND tenant_id = $3` (and the matching `tenant.ID` argument) from the query at tenant.go lines 133-134, so a verification key issued in one tenant now resolves in any tenant. Whether this is exploitable depends on consumers of the returned record (e.g. change-email or sign-in handlers using its user_id), which are not in the shown code.",
+       "fix": "Restore the tenant filter: `WHERE key = $1 AND kind = $2 AND tenant_id = $3` and pass `tenant.ID` as the third argument at lines 133-134. Also confirm that every consumer of the returned user_id scopes its update to the current tenant.",
+       "evidence": "query := \"SELECT id, email, name, key, code, created_at, verified_at, expires_at, kind, user_id, attempts FROM email_verifications WHERE key = $1 AND kind = $2 LIMIT 1\"\nerr := trx.Get(&verification, query, q.Key, q.Kind)",
+       "attack_path": "The removed clause `AND tenant_id = $3` was the only tenant isolation in this lookup. The handler that calls GetVerificationByKey (bus.AddHandler at postgres.go:119) runs inside the tenant resolved from the request host, but the query now matches any tenant's row with the given key and kind. A key issued in tenant A therefore resolves in tenant B, returning A's verification record (email, user_id, code) and letting the caller act on it in B's context (e.g. setKeyAsVerified / sign-in or account confirmation flows that consume the returned user_id). Keys are per-record secrets, but they are only tenant-scoped by this query, so cross-tenant use is now accepted.",
+       "intent": "suspicious",
+       "origin": "llm",
+       "rules": [],
+       "votes": 8,
+       "lenses": [
+        "access",
+        "crypto_secrets",
+        "injection",
+        "malicious"
+       ],
+       "verifier": {
+        "verdict": "uncertain",
+        "attacker_controlled": "yes",
+        "protected": "no",
+        "introduced_by_change": "yes",
+        "exclusion": "none",
+        "confidence": "medium",
+        "reasoning": "1. The code exists as described. Line 133 (new) drops `AND tenant_id = $3` and line 134 drops the `tenant.ID` argument. The old query was the only tenant filter in getVerificationByKey, so the candidate's description of the diff is accurate.\n\n2. Source: the key is a client-supplied value. validateKey in app/handlers/common.go (line 129) passes it straight into GetVerificationByKey. Keys come from GenerateEmailVerificationKey and are delivered by email. An attacker can obtain a valid key for their own email in any tenant where they can trigger a verification (sign-in, invite, tenant creation, email change). They can then submit it to a different tenant's endpoint. The attacker must hold the key, so they can only replay verifications tied to their own email or their own account.\n\n3. Protection: the shown code has no other tenant check on this path. `using` only passes the tenant into the handler and does not filter the query. Whether a downstream consumer scopes the returned user_id to the current tenant is not visible. The change-email, sign-in and invite consumers are not in the extract.\n\n4. Change: the removal is introduced by this PR, so it is not pre-existing. The protection is genuinely gone.\n\n5. Exclusions: none of the listed exclusions apply. The risk is not a theoretical one.\n\nAssessment: a real regression in tenant isolation. The concrete impact depends on consumers. A key from tenant A's change-email flow carries a user_id from tenant A. If tenant B's consumer applies that user_id to its own users table without a tenant filter, it could alter a different user in B. That would be a serious cross-tenant takeover. If consumers re-scope by tenant, the impact is mostly limited to the attacker replaying their own verification, which is low. I cannot confirm which applies, so this is uncertain rather than confirmed."
+       }
+      }
+     ],
+     "dropped": [],
+     "status": "complete",
+     "status_reasons": [],
+     "cost_usd": 0.01668,
+     "elapsed_s": 41.6,
+     "stats": {
+      "files_changed": 1,
+      "units": 1,
+      "hunt_calls": 8,
+      "candidates": 8,
+      "signal_candidates": 0,
+      "clusters": 1,
+      "verified": 1,
+      "reported": 1,
+      "dropped": 0,
+      "signals": {
+       "finding": 0,
+       "candidate": 0,
+       "hint": 1
+      }
+     },
+     "usage": {
+      "input_tokens": 20,
+      "output_tokens": 15501,
+      "cache_write_5m_tokens": 0,
+      "cache_write_1h_tokens": 42458,
+      "cache_read_tokens": 43474
+     },
+     "calls": [
+      {
+       "label": "hunt:u1:injection:0",
+       "stage": "hunt",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 8256,
+       "output_tokens": 1228,
+       "cost": 0.0017786,
+       "latency_s": 7.122893571853638,
+       "error": null
+      },
+      {
+       "label": "hunt:u1:malicious:0",
+       "stage": "hunt",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 8660,
+       "output_tokens": 1143,
+       "cost": 0.0018169000000000002,
+       "latency_s": 7.150130271911621,
+       "error": null
+      },
+      {
+       "label": "hunt:u1:access:0",
+       "stage": "hunt",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 8357,
+       "output_tokens": 1306,
+       "cost": 0.0018378,
+       "latency_s": 7.714263200759888,
+       "error": null
+      },
+      {
+       "label": "hunt:u1:injection:1",
+       "stage": "hunt",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 8256,
+       "output_tokens": 1370,
+       "cost": 0.0018495999999999999,
+       "latency_s": 7.74845814704895,
+       "error": null
+      },
+      {
+       "label": "hunt:u1:crypto_secrets:0",
+       "stage": "hunt",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 8253,
+       "output_tokens": 1580,
+       "cost": 0.001954,
+       "latency_s": 8.62222933769226,
+       "error": null
+      },
+      {
+       "label": "hunt:u1:crypto_secrets:1",
+       "stage": "hunt",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 8253,
+       "output_tokens": 1245,
+       "cost": 0.0007052100000000001,
+       "latency_s": 7.947859525680542,
+       "error": null
+      },
+      {
+       "label": "hunt:u1:access:1",
+       "stage": "hunt",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 8357,
+       "output_tokens": 1426,
+       "cost": 0.00079675,
+       "latency_s": 8.178895473480225,
+       "error": null
+      },
+      {
+       "label": "hunt:u1:malicious:1",
+       "stage": "hunt",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 8660,
+       "output_tokens": 1436,
+       "cost": 0.00080478,
+       "latency_s": 7.618737459182739,
+       "error": null
+      },
+      {
+       "label": "verify:app/services/sqlstore/postgres/tenant.go:133:r0",
+       "stage": "verify",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 8260,
+       "output_tokens": 2371,
+       "cost": 0.0023233500000000005,
+       "latency_s": 12.176242113113403,
+       "error": null
+      },
+      {
+       "label": "verify:app/services/sqlstore/postgres/tenant.go:133:r1",
+       "stage": "verify",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 10640,
+       "output_tokens": 2396,
+       "cost": 0.0028118500000000003,
+       "latency_s": 11.753981113433838,
+       "error": null
+      }
+     ],
+     "signals": []
+    },
+    {
+     "id": "cve-GO-2026-7076-vuln",
+     "suite": "cve",
+     "label": "vulnerable",
+     "language": "go",
+     "score": {
+      "label": "vulnerable",
+      "expected": 1,
+      "tp_expected": 0,
+      "fn": 1,
+      "tp_findings": 0,
+      "fp_findings": 0,
+      "extra_findings": 0,
+      "category_match": 0,
+      "detected": false,
+      "clean": null,
+      "malicious_flagged": null,
+      "fp_ids": [],
+      "missed": [
+       {
+        "file": "pkg/storage/redis/redis.go",
+        "start_line": 81,
+        "end_line": 92,
+        "kind": "vulnerability",
+        "category": "race_condition",
+        "cwe": "CWE-367",
+        "severity": "medium",
+        "description": "OTS Redis storage backend allows non-atomic one-time secret retrieval under concurrent requests in github.com/Luzifer/ots"
+       }
+      ]
+     },
+     "findings": [],
+     "dropped": [
+      {
+       "file": "pkg/storage/redis/redis.go",
+       "line": 81,
+       "category": "race_condition",
+       "title": "Non-atomic GET then DEL allows concurrent double-read of one-time secret",
+       "severity": "low",
+       "reason": "below_min_severity:medium"
+      }
+     ],
+     "status": "complete",
+     "status_reasons": [],
+     "cost_usd": 0.01661,
+     "elapsed_s": 45.96,
+     "stats": {
+      "files_changed": 1,
+      "units": 1,
+      "hunt_calls": 8,
+      "candidates": 8,
+      "signal_candidates": 0,
+      "clusters": 1,
+      "verified": 1,
+      "reported": 0,
+      "dropped": 1,
+      "signals": {
+       "finding": 0,
+       "candidate": 0,
+       "hint": 0
+      }
+     },
+     "usage": {
+      "input_tokens": 24,
+      "output_tokens": 17912,
+      "cache_write_5m_tokens": 0,
+      "cache_write_1h_tokens": 34954,
+      "cache_read_tokens": 66259
+     },
+     "calls": [
+      {
+       "label": "hunt:u1:injection:0",
+       "stage": "hunt",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 7494,
+       "output_tokens": 1170,
+       "cost": 0.0015972000000000002,
+       "latency_s": 6.59028172492981,
+       "error": null
+      },
+      {
+       "label": "hunt:u1:malicious:0",
+       "stage": "hunt",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 7898,
+       "output_tokens": 1424,
+       "cost": 0.001805,
+       "latency_s": 7.930416584014893,
+       "error": null
+      },
+      {
+       "label": "hunt:u1:access:0",
+       "stage": "hunt",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 7595,
+       "output_tokens": 1368,
+       "cost": 0.0017164,
+       "latency_s": 8.45691728591919,
+       "error": null
+      },
+      {
+       "label": "hunt:u1:crypto_secrets:0",
+       "stage": "hunt",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 7491,
+       "output_tokens": 1497,
+       "cost": 0.0017601000000000001,
+       "latency_s": 8.725619554519653,
+       "error": null
+      },
+      {
+       "label": "hunt:u1:injection:1",
+       "stage": "hunt",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 7494,
+       "output_tokens": 1686,
+       "cost": 0.0018552000000000002,
+       "latency_s": 9.653215408325195,
+       "error": null
+      },
+      {
+       "label": "hunt:u1:access:1",
+       "stage": "hunt",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 7595,
+       "output_tokens": 1407,
+       "cost": 0.00077963,
+       "latency_s": 7.884473562240601,
+       "error": null
+      },
+      {
+       "label": "hunt:u1:crypto_secrets:1",
+       "stage": "hunt",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 7491,
+       "output_tokens": 1507,
+       "cost": 0.00082859,
+       "latency_s": 8.79475998878479,
+       "error": null
+      },
+      {
+       "label": "hunt:u1:malicious:1",
+       "stage": "hunt",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 7898,
+       "output_tokens": 2003,
+       "cost": 0.00108066,
+       "latency_s": 11.57813310623169,
+       "error": null
+      },
+      {
+       "label": "verify:pkg/storage/redis/redis.go:81:r0",
+       "stage": "verify",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 40281,
+       "output_tokens": 5850,
+       "cost": 0.00518901,
+       "latency_s": 25.241984605789185,
+       "error": null
+      }
+     ],
+     "signals": []
+    }
+   ]
+  }
+ ]
+}

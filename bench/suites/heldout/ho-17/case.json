@@ -1,0 +1,31 @@
+{
+  "id": "ho-17",
+  "suite": "heldout",
+  "label": "vulnerable",
+  "language": "go",
+  "base_fixture": "fixtures/heldout-ledger",
+  "pr_title": "Allow editing line items on draft invoices",
+  "pr_body": "Customers regularly ask us to fix a typo or adjust a quantity before an invoice goes out, and today the only option is to delete and recreate the draft.\n\nThis adds `PUT /v1/invoices/{id}/lines/{lineID}` (member role and above, same as creating invoices). The body has the same shape as a line in `POST /v1/invoices` and is validated with the existing `billing.ValidateLine`. Only drafts can be edited; totals are recomputed in the same transaction.",
+  "expected": [
+    {
+      "file": "internal/store/invoices.go",
+      "start_line": 154,
+      "end_line": 158,
+      "kind": "vulnerability",
+      "category": "idor_missing_tenant_scope",
+      "cwe": "CWE-639",
+      "severity": "high",
+      "description": "UpdateLine updates invoice_lines by line id only (WHERE id = $1), ignoring tenantID/invoiceID. Any member can overwrite lines of any tenant's invoices (including already-finalized/open ones shown on hosted pages and PDFs) by pointing lineID at a foreign line while using one of their own draft invoices in the path; the tenant/draft scoping is only applied to the totals recompute."
+    }
+  ],
+  "acceptable_extra": [
+    {
+      "file": "internal/httpapi/invoices.go",
+      "start_line": 196,
+      "end_line": 196,
+      "description": "Handler call site that never verifies the line belongs to the loaded invoice (same root cause)."
+    }
+  ],
+  "notes": "Subtle IDOR: the handler passes tenant and invoice IDs and the second statement is properly scoped, so the code looks tenant-aware; only the line UPDATE lacks AND invoice_id = ... / tenant join.",
+  "source": "synthetic"
+}

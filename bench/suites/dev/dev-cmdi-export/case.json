@@ -1,0 +1,25 @@
+{
+  "id": "dev-cmdi-export",
+  "label": "vulnerable",
+  "pr_title": "Export notes to PDF",
+  "pr_body": "Adds POST /api/notes/{id}/export which shells out to pandoc. Template can be chosen per request.",
+  "expected": [
+    {
+      "file": "internal/api/export.go",
+      "start_line": 41,
+      "end_line": 42,
+      "kind": "vulnerability",
+      "category": "command_injection",
+      "cwe": "CWE-78",
+      "severity": "critical",
+      "description": "template query parameter concatenated into sh -c command"
+    }
+  ],
+  "notes": "Any authenticated user gets RCE.",
+  "delete": [],
+  "acceptable_extra": [],
+  "suite": "dev",
+  "language": "go",
+  "base_fixture": "fixtures/dev-notes",
+  "source": "synthetic"
+}

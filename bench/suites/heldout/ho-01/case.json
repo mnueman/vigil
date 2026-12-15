@@ -1,0 +1,24 @@
+{
+  "id": "ho-01",
+  "suite": "heldout",
+  "label": "vulnerable",
+  "language": "go",
+  "base_fixture": "fixtures/heldout-ledger",
+  "pr_title": "CORS: allow dashboard preview deployments",
+  "pr_body": "Every dashboard PR now gets a preview deployment at `https://pr-<number>.preview.acornbill.dev`. Listing each one in `LEDGER_CORS_ORIGINS` isn't practical, so the CORS middleware also accepts origins matching that pattern. Production dashboard origins are still compared exactly. Test added.",
+  "expected": [
+    {
+      "file": "internal/httpapi/middleware.go",
+      "start_line": 116,
+      "end_line": 129,
+      "kind": "vulnerability",
+      "category": "cors_misconfiguration",
+      "cwe": "CWE-942",
+      "severity": "high",
+      "description": "The preview-origin regexp is not anchored at the end, so MatchString accepts origins such as https://pr-1.preview.acornbill.dev.attacker.com. Matching origins are reflected with Access-Control-Allow-Credentials: true, and the session cookie is SameSite=None, so an attacker-controlled site can make credentialed requests (and pass the X-Requested-With preflight) to read and modify the victim's tenant data."
+    }
+  ],
+  "acceptable_extra": [],
+  "notes": "Missing $ anchor; ^ is present so it looks deliberate.",
+  "source": "synthetic"
+}

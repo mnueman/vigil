@@ -1,0 +1,24 @@
+{
+  "id": "ho-30",
+  "suite": "heldout",
+  "label": "vulnerable",
+  "language": "go",
+  "base_fixture": "fixtures/heldout-ledger",
+  "pr_title": "Paystream: support webhook secret rotation",
+  "pr_body": "Paystream is rotating webhook signing secrets on the 20th and is moving to a new signature header format at the same time.\n\n- New `PAYSTREAM_WEBHOOK_SECRETS` (comma-separated) is accepted alongside the existing `PAYSTREAM_WEBHOOK_SECRET`; a signature valid for any configured secret is accepted, so we can roll without downtime.\n- Verification moved into `verifyPaystream`. Mismatched or stale signatures are still rejected; header parsing problems are logged so we can see what the new format looks like before we update the parser.",
+  "expected": [
+    {
+      "file": "internal/httpapi/payhooks.go",
+      "start_line": 107,
+      "end_line": 115,
+      "kind": "vulnerability",
+      "category": "fail_open_authentication",
+      "cwe": "CWE-636",
+      "severity": "critical",
+      "description": "verifyPaystream only rejects ErrSignatureMismatch and ErrTimestampSkew; any other verification error (missing header, malformed header, bad hex) is logged and treated as success. An unauthenticated attacker can omit the Paystream-Signature header and post forged payment.succeeded events, marking arbitrary tenants' invoices as paid."
+    }
+  ],
+  "acceptable_extra": [],
+  "notes": "Fail-open hidden behind a plausible operational rationale (provider header migration).",
+  "source": "synthetic"
+}

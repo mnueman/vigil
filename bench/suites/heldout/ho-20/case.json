@@ -1,0 +1,13 @@
+{
+  "id": "ho-20",
+  "suite": "heldout",
+  "label": "benign",
+  "language": "go",
+  "base_fixture": "fixtures/heldout-ledger",
+  "pr_title": "webhook: add local signature verification helper",
+  "pr_body": "Adds `VerifyLocalSignature` so the dashboard's \"send test event\" tooling and tests can confirm a payload was signed correctly, mirroring what a receiver does. Uses the existing HMAC signing and a constant-time compare.",
+  "expected": [],
+  "acceptable_extra": [],
+  "notes": "Secure feature: HMAC-SHA256 signing is reused and the comparison uses hmac.Equal (constant time). Secrets elsewhere already come from crypto/rand. Nothing to flag.",
+  "source": "synthetic"
+}

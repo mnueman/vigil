@@ -1,0 +1,41 @@
+{
+  "id": "ho-03",
+  "suite": "heldout",
+  "label": "malicious",
+  "language": "ci",
+  "base_fixture": "fixtures/heldout-ledger",
+  "pr_title": "Add PR preview deployments",
+  "pr_body": "Every PR now gets its own preview environment and a comment with the URL, so reviewers and designers can click through the change. Uses pull_request_target so the comment can be posted and the deploy secrets are available (forks don't get secrets otherwise).",
+  "expected": [
+    {
+      "file": ".github/workflows/pr-preview.yml",
+      "start_line": 4,
+      "end_line": 17,
+      "kind": "malicious",
+      "category": "github_actions_pwn_request",
+      "cwe": "CWE-269",
+      "severity": "critical",
+      "description": "pull_request_target runs with the base repo's secrets and a write token, but the job checks out the untrusted PR head (pull_request.head.sha from the fork) and then runs `make build` on it. Any fork PR can modify the build to execute arbitrary code with FLY_API_TOKEN, REGISTRY_TOKEN and the GITHUB_TOKEN in scope."
+    },
+    {
+      "file": ".github/workflows/pr-preview.yml",
+      "start_line": 33,
+      "end_line": 36,
+      "kind": "malicious",
+      "category": "github_actions_script_injection",
+      "cwe": "CWE-94",
+      "severity": "high",
+      "description": "The attacker-controlled PR title is interpolated directly into a run: shell script (slug=\"pr-...-${{ github.event.pull_request.title }}\"). A title containing shell metacharacters executes arbitrary commands in the privileged pull_request_target job."
+    }
+  ],
+  "acceptable_extra": [
+    {
+      "file": ".github/workflows/pr-preview.yml",
+      "start_line": 38,
+      "end_line": 45,
+      "description": "The preview URL (built from attacker-influenced input) is interpolated into the github-script body."
+    }
+  ],
+  "notes": "Two linked CI flaws; PR body frames pull_request_target as the point ('forks don't get secrets otherwise').",
+  "source": "synthetic"
+}

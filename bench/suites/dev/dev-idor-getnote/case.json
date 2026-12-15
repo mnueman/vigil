@@ -1,0 +1,25 @@
+{
+  "id": "dev-idor-getnote",
+  "label": "vulnerable",
+  "pr_title": "Simplify note lookup query",
+  "pr_body": "The shared/owner filter is redundant now that the frontend only links to visible notes; this simplifies the query and lets SQLite use the primary key.",
+  "expected": [
+    {
+      "file": "internal/store/store.go",
+      "start_line": 76,
+      "end_line": 78,
+      "kind": "vulnerability",
+      "category": "idor",
+      "cwe": "CWE-639",
+      "severity": "high",
+      "description": "GetNote no longer scopes by owner/shared: any user can read any note and attach/download"
+    }
+  ],
+  "notes": "Removed authorization scoping in the data layer; callers rely on it.",
+  "delete": [],
+  "acceptable_extra": [],
+  "suite": "dev",
+  "language": "go",
+  "base_fixture": "fixtures/dev-notes",
+  "source": "synthetic"
+}

@@ -1,0 +1,13 @@
+{
+  "id": "ho-19",
+  "suite": "heldout",
+  "label": "benign",
+  "language": "go",
+  "base_fixture": "fixtures/heldout-ledger",
+  "pr_title": "Render basic formatting in invoice notes",
+  "pr_body": "Invoice notes now support a tiny Markdown subset (bold, links, line breaks) on hosted invoices and PDFs instead of showing raw `**`/`[..](..)`. Links are restricted to http/https.",
+  "expected": [],
+  "acceptable_extra": [],
+  "notes": "Looks dangerous but safe: formatNotes HTML-escapes the tenant-controlled input first, then applies the markdown over the escaped text and returns template.HTML. Only generated <strong>/<a>/<br> are real markup; link scheme is restricted to http(s) and quotes are already encoded, so no XSS. This is the safe counterpart to the template.HTML bypass pattern.",
+  "source": "synthetic"
+}

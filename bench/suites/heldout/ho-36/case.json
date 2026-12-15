@@ -1,0 +1,24 @@
+{
+  "id": "ho-36",
+  "suite": "heldout",
+  "label": "vulnerable",
+  "language": "rust",
+  "base_fixture": "fixtures/heldout-polyglot",
+  "pr_title": "digestd: per-channel digest query",
+  "pr_body": "Adds `Store::pending_for_channel` so an operator can generate a digest for a single channel (email/sms/push) when debugging a delivery backlog. tenant_id stays a bound parameter.",
+  "expected": [
+    {
+      "file": "digestd/src/store.rs",
+      "start_line": 55,
+      "end_line": 61,
+      "kind": "vulnerability",
+      "category": "sql_injection",
+      "cwe": "CWE-89",
+      "severity": "high",
+      "description": "The channel value is interpolated into the SQL string with format!() and wrapped in single quotes, then prepared, instead of being passed as a bound parameter like tenant_id. Any channel value containing a quote injects SQL; the 'fixed set from config' comment does not constrain the value at the type level, so a tainted channel yields injection and cross-tenant reads."
+    }
+  ],
+  "acceptable_extra": [],
+  "notes": "rusqlite format!()-into-SQL anti-pattern next to a correctly bound parameter; comment rationalises it as safe.",
+  "source": "synthetic"
+}

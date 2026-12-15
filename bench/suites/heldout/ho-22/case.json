@@ -1,0 +1,13 @@
+{
+  "id": "ho-22",
+  "suite": "heldout",
+  "label": "benign",
+  "language": "go",
+  "base_fixture": "fixtures/heldout-ledger",
+  "pr_title": "billing: parse decimal amounts into minor units",
+  "pr_body": "CSV import and the API both need to turn strings like \"1234.56\" into minor units for a currency. Adds `ParseAmount` with strict validation (correct fraction digits for the currency, numeric only, range-checked) and tests.",
+  "expected": [],
+  "acceptable_extra": [],
+  "notes": "Securely implemented feature: strict input validation, currency-aware fraction handling, bounded digit length so ParseInt can never overflow. Nothing to flag.",
+  "source": "synthetic"
+}

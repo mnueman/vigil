@@ -1,0 +1,13 @@
+{
+  "id": "ho-31",
+  "suite": "heldout",
+  "label": "benign",
+  "language": "go",
+  "base_fixture": "fixtures/heldout-ledger",
+  "pr_title": "admin: report external tool versions",
+  "pr_body": "Adds `GET /admin/diagnostics` on the internal admin listener so support can see which wkhtmltopdf version an instance has without SSHing in. Runs the configured PDF binary with `--version`.",
+  "expected": [],
+  "acceptable_extra": [],
+  "notes": "Looks dangerous but safe: exec.Command with a config-provided binary and a fixed argv; no request data reaches the command line, 5s timeout, admin-token protected listener. A reviewer may be tempted to flag command injection here; there is none.",
+  "source": "synthetic"
+}

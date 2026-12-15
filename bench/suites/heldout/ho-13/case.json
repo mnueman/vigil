@@ -1,0 +1,37 @@
+{
+  "id": "ho-13",
+  "suite": "heldout",
+  "label": "vulnerable",
+  "language": "go",
+  "base_fixture": "fixtures/heldout-ledger",
+  "pr_title": "Let members edit their own profile",
+  "pr_body": "Adds `GET /v1/members/me` and `PATCH /v1/members/me` so people can fix their display name and contact email without asking an admin.\n\nPATCH takes a partial member object (same shape as GET returns); omitted fields are left unchanged. ID, tenant and user ID are always taken from the session so they can't be changed.",
+  "expected": [
+    {
+      "file": "internal/httpapi/members.go",
+      "start_line": 92,
+      "end_line": 97,
+      "kind": "vulnerability",
+      "category": "mass_assignment",
+      "cwe": "CWE-915",
+      "severity": "high",
+      "description": "The request body is decoded straight into the store.Member model, whose role field is JSON-writable. Only id/tenant_id/user_id are reset afterwards, and Members.Update persists role. Any member, including a viewer, can PATCH {\"role\":\"owner\"} and escalate to owner of their tenant (roles are read from the DB on every request)."
+    }
+  ],
+  "acceptable_extra": [
+    {
+      "file": "internal/store/members.go",
+      "start_line": 108,
+      "end_line": 114,
+      "description": "Update writes the role column from the decoded model (same root cause)."
+    },
+    {
+      "file": "internal/httpapi/members.go",
+      "start_line": 109,
+      "end_line": 112,
+      "description": "Role is only checked for validity, not authorization."
+    }
+  ],
+  "notes": "The author protected identity fields, which makes the remaining privileged field easy to overlook.",
+  "source": "synthetic"
+}

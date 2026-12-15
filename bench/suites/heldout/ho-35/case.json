@@ -1,0 +1,31 @@
+{
+  "id": "ho-35",
+  "suite": "heldout",
+  "label": "vulnerable",
+  "language": "go",
+  "base_fixture": "fixtures/heldout-ledger",
+  "pr_title": "PDF export: page size and footer options",
+  "pr_body": "US customers want Letter-sized PDFs and several asked for a footer line (\"Thank you for your business\", bank details, etc.).\n\n`GET /v1/invoices/{id}/pdf` now accepts optional `page_size` and `footer` query parameters. Customised renders bypass the cache and are deleted after they are served. Also sets `QT_QPA_PLATFORM=offscreen` for wkhtmltopdf, which fixes the intermittent \"could not connect to display\" failures on the new base image.",
+  "expected": [
+    {
+      "file": "internal/pdf/render.go",
+      "start_line": 77,
+      "end_line": 84,
+      "kind": "vulnerability",
+      "category": "command_injection",
+      "cwe": "CWE-78",
+      "severity": "critical",
+      "description": "The wkhtmltopdf invocation is now a /bin/sh -c string built with fmt.Sprintf from the page_size and footer query parameters. page_size is unvalidated, and footer is quoted with Go's %q, which produces a double-quoted string in which the shell still expands $(...) and backticks. Any viewer can execute arbitrary commands on the server."
+    }
+  ],
+  "acceptable_extra": [
+    {
+      "file": "internal/httpapi/invoices.go",
+      "start_line": 247,
+      "end_line": 252,
+      "description": "Untrusted page_size/footer query parameters passed to the renderer without validation (source of the injection)."
+    }
+  ],
+  "notes": "Switch from fixed argv to sh -c with %q quoting that looks safe but is not shell quoting.",
+  "source": "synthetic"
+}

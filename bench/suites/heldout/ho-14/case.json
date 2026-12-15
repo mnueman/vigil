@@ -1,0 +1,13 @@
+{
+  "id": "ho-14",
+  "suite": "heldout",
+  "label": "benign",
+  "language": "go",
+  "base_fixture": "fixtures/heldout-ledger",
+  "pr_title": "Invoice GET: optional field projection",
+  "pr_body": "The dashboard hover card only needs a few invoice fields. `GET /v1/invoices/{id}?fields=number,total,balance` returns just those. Unknown field names are rejected.",
+  "expected": [],
+  "acceptable_extra": [],
+  "notes": "Securely implemented feature: requested field names are only ever used as keys into a fixed allow-list map of projection functions; unknown names are rejected, and the invoice is still loaded tenant-scoped via loadInvoice. No injection or over-exposure.",
+  "source": "synthetic"
+}

@@ -1,0 +1,1276 @@
+{
+  "suite": "cve",
+  "description": "Real-world Go security fixes from the Go vulnerability database. Each fix yields a vulnerable case (the PR reverts the fix) and a benign case (the PR is the fix).",
+  "builder": "bench/tools/build_cve_suite.py",
+  "selection": "pinned",
+  "criteria": {
+    "since": "2026-04-01",
+    "max_nontest_go_files": 6,
+    "max_changed_lines": 300,
+    "max_dos": 3,
+    "max_per_repo": 1
+  },
+  "vulndb_snapshot": "2026-12-09T23:04:42Z",
+  "counts": {
+    "vulnerable": 20,
+    "benign": 20
+  },
+  "cases": [
+    {
+      "id": "cve-GO-2026-7012-vuln",
+      "label": "vulnerable",
+      "pair": "cve-GO-2026-7012-fix",
+      "osv_id": "GO-2026-7012",
+      "aliases": [
+        "CVE-2026-77367",
+        "GHSA-hq2p-f2vj-v3cm"
+      ],
+      "published": "2026-11-23",
+      "modified": "2026-11-23",
+      "repo": "daptin/daptin",
+      "git_url": "https://github.com/daptin/daptin.git",
+      "base_commit": "b0bcc1318832b9055781f032853ef9d2264652cf",
+      "fix_commit": "b0bcc1318832b9055781f032853ef9d2264652cf",
+      "parent_commit": "7880d086c46f879fe015ca44080dd86d3c71a836",
+      "fix_url": "https://github.com/daptin/daptin/commit/b0bcc1318832b9055781f032853ef9d2264652cf",
+      "cwe": "CWE-89",
+      "advisory_cwes": [
+        "CWE-20",
+        "CWE-89"
+      ],
+      "category": "sql_injection",
+      "class": "injection",
+      "severity": "critical",
+      "files": [
+        "server/resource/resource_findallpaginated.go"
+      ],
+      "changed_lines": 39,
+      "expected": 3,
+      "summary": "Daptin: Unauthenticated SQL Injection via the `sort` query parameter on every entity list endpoint in github.com/daptin/daptin"
+    },
+    {
+      "id": "cve-GO-2026-7012-fix",
+      "label": "benign",
+      "pair": "cve-GO-2026-7012-vuln",
+      "osv_id": "GO-2026-7012",
+      "aliases": [
+        "CVE-2026-77367",
+        "GHSA-hq2p-f2vj-v3cm"
+      ],
+      "published": "2026-11-23",
+      "modified": "2026-11-23",
+      "repo": "daptin/daptin",
+      "git_url": "https://github.com/daptin/daptin.git",
+      "base_commit": "7880d086c46f879fe015ca44080dd86d3c71a836",
+      "fix_commit": "b0bcc1318832b9055781f032853ef9d2264652cf",
+      "parent_commit": "7880d086c46f879fe015ca44080dd86d3c71a836",
+      "fix_url": "https://github.com/daptin/daptin/commit/b0bcc1318832b9055781f032853ef9d2264652cf",
+      "cwe": "CWE-89",
+      "advisory_cwes": [
+        "CWE-20",
+        "CWE-89"
+      ],
+      "category": "sql_injection",
+      "class": "injection",
+      "severity": "critical",
+      "files": [
+        "server/resource/resource_findallpaginated.go"
+      ],
+      "changed_lines": 39,
+      "expected": 0,
+      "summary": "Daptin: Unauthenticated SQL Injection via the `sort` query parameter on every entity list endpoint in github.com/daptin/daptin"
+    },
+    {
+      "id": "cve-GO-2026-7024-vuln",
+      "label": "vulnerable",
+      "pair": "cve-GO-2026-7024-fix",
+      "osv_id": "GO-2026-7024",
+      "aliases": [
+        "CVE-2026-105802",
+        "GHSA-xrgv-7vx6-5vx6"
+      ],
+      "published": "2026-11-23",
+      "modified": "2026-11-23",
+      "repo": "git-lfs/git-lfs",
+      "git_url": "https://github.com/git-lfs/git-lfs.git",
+      "base_commit": "39b73aa4db821fea6f0da8320128e5e1b919942d",
+      "fix_commit": "39b73aa4db821fea6f0da8320128e5e1b919942d",
+      "parent_commit": "7e922c9f46a4e6be775dd97e33d44b5ddb7ef17c",
+      "fix_url": "https://github.com/git-lfs/git-lfs/commit/39b73aa4db821fea6f0da8320128e5e1b919942d",
+      "cwe": "CWE-78",
+      "advisory_cwes": [
+        "CWE-144"
+      ],
+      "category": "command_injection",
+      "class": "injection",
+      "severity": "high",
+      "files": [
+        "git/config.go"
+      ],
+      "changed_lines": 10,
+      "expected": 2,
+      "summary": "Git LFS may execute arbitrary commands via crafted Git configurations in github.com/git-lfs/git-lfs"
+    },
+    {
+      "id": "cve-GO-2026-7024-fix",
+      "label": "benign",
+      "pair": "cve-GO-2026-7024-vuln",
+      "osv_id": "GO-2026-7024",
+      "aliases": [
+        "CVE-2026-105802",
+        "GHSA-xrgv-7vx6-5vx6"
+      ],
+      "published": "2026-11-23",
+      "modified": "2026-11-23",
+      "repo": "git-lfs/git-lfs",
+      "git_url": "https://github.com/git-lfs/git-lfs.git",
+      "base_commit": "7e922c9f46a4e6be775dd97e33d44b5ddb7ef17c",
+      "fix_commit": "39b73aa4db821fea6f0da8320128e5e1b919942d",
+      "parent_commit": "7e922c9f46a4e6be775dd97e33d44b5ddb7ef17c",
+      "fix_url": "https://github.com/git-lfs/git-lfs/commit/39b73aa4db821fea6f0da8320128e5e1b919942d",
+      "cwe": "CWE-78",
+      "advisory_cwes": [
+        "CWE-144"
+      ],
+      "category": "command_injection",
+      "class": "injection",
+      "severity": "high",
+      "files": [
+        "git/config.go"
+      ],
+      "changed_lines": 10,
+      "expected": 0,
+      "summary": "Git LFS may execute arbitrary commands via crafted Git configurations in github.com/git-lfs/git-lfs"
+    },
+    {
+      "id": "cve-GO-2026-7034-vuln",
+      "label": "vulnerable",
+      "pair": "cve-GO-2026-7034-fix",
+      "osv_id": "GO-2026-7034",
+      "aliases": [
+        "CVE-2026-59831",
+        "GHSA-8cg3-r6g9-fpg2"
+      ],
+      "published": "2026-12-04",
+      "modified": "2026-12-04",
+      "repo": "cli/cli",
+      "git_url": "https://github.com/cli/cli.git",
+      "base_commit": "b300f2ec7ec9dc9addc39b2ad88c54097ded7ca0",
+      "fix_commit": "b300f2ec7ec9dc9addc39b2ad88c54097ded7ca0",
+      "parent_commit": "74e779140c472bc380ce57978853480805dc16b7",
+      "fix_url": "https://github.com/cli/cli/commit/b300f2ec7ec9dc9addc39b2ad88c54097ded7ca0",
+      "cwe": "CWE-20",
+      "advisory_cwes": [
+        "CWE-20",
+        "CWE-829"
+      ],
+      "category": "unvalidated_url",
+      "class": "other",
+      "severity": "medium",
+      "files": [
+        "internal/codespaces/rpc/invoker.go"
+      ],
+      "changed_lines": 24,
+      "expected": 2,
+      "summary": "GitHub CLI gh codespace jupyter may allow code execution via unvalidated URLs from malicious Codespaces in github.com/cli/cli/v2"
+    },
+    {
+      "id": "cve-GO-2026-7034-fix",
+      "label": "benign",
+      "pair": "cve-GO-2026-7034-vuln",
+      "osv_id": "GO-2026-7034",
+      "aliases": [
+        "CVE-2026-59831",
+        "GHSA-8cg3-r6g9-fpg2"
+      ],
+      "published": "2026-12-04",
+      "modified": "2026-12-04",
+      "repo": "cli/cli",
+      "git_url": "https://github.com/cli/cli.git",
+      "base_commit": "74e779140c472bc380ce57978853480805dc16b7",
+      "fix_commit": "b300f2ec7ec9dc9addc39b2ad88c54097ded7ca0",
+      "parent_commit": "74e779140c472bc380ce57978853480805dc16b7",
+      "fix_url": "https://github.com/cli/cli/commit/b300f2ec7ec9dc9addc39b2ad88c54097ded7ca0",
+      "cwe": "CWE-20",
+      "advisory_cwes": [
+        "CWE-20",
+        "CWE-829"
+      ],
+      "category": "unvalidated_url",
+      "class": "other",
+      "severity": "medium",
+      "files": [
+        "internal/codespaces/rpc/invoker.go"
+      ],
+      "changed_lines": 24,
+      "expected": 0,
+      "summary": "GitHub CLI gh codespace jupyter may allow code execution via unvalidated URLs from malicious Codespaces in github.com/cli/cli/v2"
+    },
+    {
+      "id": "cve-GO-2026-6954-vuln",
+      "label": "vulnerable",
+      "pair": "cve-GO-2026-6954-fix",
+      "osv_id": "GO-2026-6954",
+      "aliases": [
+        "CVE-2026-102657",
+        "GHSA-g3c2-rjq2-c763"
+      ],
+      "published": "2026-11-23",
+      "modified": "2026-11-23",
+      "repo": "esm-dev/esm.sh",
+      "git_url": "https://github.com/esm-dev/esm.sh.git",
+      "base_commit": "468b6b2a4b4dfec334cf6b33b01fcd4e5cd93bed",
+      "fix_commit": "468b6b2a4b4dfec334cf6b33b01fcd4e5cd93bed",
+      "parent_commit": "5ac4990f49a1c647c2ef1b30fe115afcb634c9b5",
+      "fix_url": "https://github.com/esm-dev/esm.sh/commit/468b6b2a4b4dfec334cf6b33b01fcd4e5cd93bed",
+      "cwe": "CWE-22",
+      "advisory_cwes": [
+        "CWE-22"
+      ],
+      "category": "path_traversal",
+      "class": "path_traversal",
+      "severity": "high",
+      "files": [
+        "web/handler.go"
+      ],
+      "changed_lines": 7,
+      "expected": 1,
+      "summary": "esm.sh: web.NewHandler allows arbitrary file read via encoded dot-segment path traversal in github.com/esm-dev/esm.sh"
+    },
+    {
+      "id": "cve-GO-2026-6954-fix",
+      "label": "benign",
+      "pair": "cve-GO-2026-6954-vuln",
+      "osv_id": "GO-2026-6954",
+      "aliases": [
+        "CVE-2026-102657",
+        "GHSA-g3c2-rjq2-c763"
+      ],
+      "published": "2026-11-23",
+      "modified": "2026-11-23",
+      "repo": "esm-dev/esm.sh",
+      "git_url": "https://github.com/esm-dev/esm.sh.git",
+      "base_commit": "5ac4990f49a1c647c2ef1b30fe115afcb634c9b5",
+      "fix_commit": "468b6b2a4b4dfec334cf6b33b01fcd4e5cd93bed",
+      "parent_commit": "5ac4990f49a1c647c2ef1b30fe115afcb634c9b5",
+      "fix_url": "https://github.com/esm-dev/esm.sh/commit/468b6b2a4b4dfec334cf6b33b01fcd4e5cd93bed",
+      "cwe": "CWE-22",
+      "advisory_cwes": [
+        "CWE-22"
+      ],
+      "category": "path_traversal",
+      "class": "path_traversal",
+      "severity": "high",
+      "files": [
+        "web/handler.go"
+      ],
+      "changed_lines": 7,
+      "expected": 0,
+      "summary": "esm.sh: web.NewHandler allows arbitrary file read via encoded dot-segment path traversal in github.com/esm-dev/esm.sh"
+    },
+    {
+      "id": "cve-GO-2026-6987-vuln",
+      "label": "vulnerable",
+      "pair": "cve-GO-2026-6987-fix",
+      "osv_id": "GO-2026-6987",
+      "aliases": [
+        "CVE-2026-129237",
+        "GHSA-vx32-xf7g-9ghr"
+      ],
+      "published": "2026-11-23",
+      "modified": "2026-11-23",
+      "repo": "qbee-io/qbee-agent",
+      "git_url": "https://github.com/qbee-io/qbee-agent.git",
+      "base_commit": "eb7875f0a849cb33325956d0b75e27061d7a7fa3",
+      "fix_commit": "eb7875f0a849cb33325956d0b75e27061d7a7fa3",
+      "parent_commit": "7248dfed1ba280eb22bcf89e4c345d07d30a6446",
+      "fix_url": "https://github.com/qbee-io/qbee-agent/commit/eb7875f0a849cb33325956d0b75e27061d7a7fa3",
+      "cwe": "CWE-22",
+      "advisory_cwes": [
+        "CWE-22"
+      ],
+      "category": "path_traversal",
+      "class": "path_traversal",
+      "severity": "medium",
+      "files": [
+        "app/utils/tar.go"
+      ],
+      "changed_lines": 42,
+      "expected": 1,
+      "summary": "qbee-agent: Docker Compose build context Zip Slip writes outside context directory in go.qbee.io/agent"
+    },
+    {
+      "id": "cve-GO-2026-6987-fix",
+      "label": "benign",
+      "pair": "cve-GO-2026-6987-vuln",
+      "osv_id": "GO-2026-6987",
+      "aliases": [
+        "CVE-2026-129237",
+        "GHSA-vx32-xf7g-9ghr"
+      ],
+      "published": "2026-11-23",
+      "modified": "2026-11-23",
+      "repo": "qbee-io/qbee-agent",
+      "git_url": "https://github.com/qbee-io/qbee-agent.git",
+      "base_commit": "7248dfed1ba280eb22bcf89e4c345d07d30a6446",
+      "fix_commit": "eb7875f0a849cb33325956d0b75e27061d7a7fa3",
+      "parent_commit": "7248dfed1ba280eb22bcf89e4c345d07d30a6446",
+      "fix_url": "https://github.com/qbee-io/qbee-agent/commit/eb7875f0a849cb33325956d0b75e27061d7a7fa3",
+      "cwe": "CWE-22",
+      "advisory_cwes": [
+        "CWE-22"
+      ],
+      "category": "path_traversal",
+      "class": "path_traversal",
+      "severity": "medium",
+      "files": [
+        "app/utils/tar.go"
+      ],
+      "changed_lines": 42,
+      "expected": 0,
+      "summary": "qbee-agent: Docker Compose build context Zip Slip writes outside context directory in go.qbee.io/agent"
+    },
+    {
+      "id": "cve-GO-2026-7074-vuln",
+      "label": "vulnerable",
+      "pair": "cve-GO-2026-7074-fix",
+      "osv_id": "GO-2026-7074",
+      "aliases": [
+        "CVE-2026-65840",
+        "GHSA-vxjw-gv4f-vq58"
+      ],
+      "published": "2026-12-09",
+      "modified": "2026-12-09",
+      "repo": "getfider/fider",
+      "git_url": "https://github.com/getfider/fider.git",
+      "base_commit": "ce4f44bb1055d7f6e4a948613c1cfcd5d53126c8",
+      "fix_commit": "ce4f44bb1055d7f6e4a948613c1cfcd5d53126c8",
+      "parent_commit": "279e9a901041c90b4df9fdee88cc4f38dc60fa7b",
+      "fix_url": "https://github.com/getfider/fider/commit/ce4f44bb1055d7f6e4a948613c1cfcd5d53126c8",
+      "cwe": "CWE-639",
+      "advisory_cwes": [
+        "CWE-639"
+      ],
+      "category": "idor",
+      "class": "authz",
+      "severity": "critical",
+      "files": [
+        "app/services/sqlstore/postgres/tenant.go"
+      ],
+      "changed_lines": 4,
+      "expected": 1,
+      "summary": "Fider: Multi-tenant verification-key bypass enables cross-tenant account takeover in github.com/getfider/fider"
+    },
+    {
+      "id": "cve-GO-2026-7074-fix",
+      "label": "benign",
+      "pair": "cve-GO-2026-7074-vuln",
+      "osv_id": "GO-2026-7074",
+      "aliases": [
+        "CVE-2026-65840",
+        "GHSA-vxjw-gv4f-vq58"
+      ],
+      "published": "2026-12-09",
+      "modified": "2026-12-09",
+      "repo": "getfider/fider",
+      "git_url": "https://github.com/getfider/fider.git",
+      "base_commit": "279e9a901041c90b4df9fdee88cc4f38dc60fa7b",
+      "fix_commit": "ce4f44bb1055d7f6e4a948613c1cfcd5d53126c8",
+      "parent_commit": "279e9a901041c90b4df9fdee88cc4f38dc60fa7b",
+      "fix_url": "https://github.com/getfider/fider/commit/ce4f44bb1055d7f6e4a948613c1cfcd5d53126c8",
+      "cwe": "CWE-639",
+      "advisory_cwes": [
+        "CWE-639"
+      ],
+      "category": "idor",
+      "class": "authz",
+      "severity": "critical",
+      "files": [
+        "app/services/sqlstore/postgres/tenant.go"
+      ],
+      "changed_lines": 4,
+      "expected": 0,
+      "summary": "Fider: Multi-tenant verification-key bypass enables cross-tenant account takeover in github.com/getfider/fider"
+    },
+    {
+      "id": "cve-GO-2026-6900-vuln",
+      "label": "vulnerable",
+      "pair": "cve-GO-2026-6900-fix",
+      "osv_id": "GO-2026-6900",
+      "aliases": [
+        "CVE-2026-118759",
+        "GHSA-wg5q-x4j9-qm54"
+      ],
+      "published": "2026-11-05",
+      "modified": "2026-11-05",
+      "repo": "kubeflow/pipelines",
+      "git_url": "https://github.com/kubeflow/pipelines.git",
+      "base_commit": "be4723e33727c6dad71a95cba61e8f61562ab20f",
+      "fix_commit": "be4723e33727c6dad71a95cba61e8f61562ab20f",
+      "parent_commit": "8d7720ab80a545fd387917697abc10bf644c22da",
+      "fix_url": "https://github.com/kubeflow/pipelines/commit/be4723e33727c6dad71a95cba61e8f61562ab20f",
+      "cwe": "CWE-862",
+      "advisory_cwes": [
+        "CWE-200",
+        "CWE-862"
+      ],
+      "category": "missing_authorization",
+      "class": "authz",
+      "severity": "high",
+      "files": [
+        "backend/src/apiserver/client/kubernetes_core_fake.go",
+        "backend/src/apiserver/client/pod_fake.go",
+        "backend/src/apiserver/common/const.go",
+        "backend/src/apiserver/resource/client_manager_fake.go",
+        "backend/src/apiserver/resource/resource_manager.go",
+        "backend/src/apiserver/server/run_log_server.go"
+      ],
+      "changed_lines": 102,
+      "expected": 2,
+      "summary": "Kubeflow Pipelines: Run-log endpoint permits unauthorized access to pod logs in github.com/kubeflow/pipelines"
+    },
+    {
+      "id": "cve-GO-2026-6900-fix",
+      "label": "benign",
+      "pair": "cve-GO-2026-6900-vuln",
+      "osv_id": "GO-2026-6900",
+      "aliases": [
+        "CVE-2026-118759",
+        "GHSA-wg5q-x4j9-qm54"
+      ],
+      "published": "2026-11-05",
+      "modified": "2026-11-05",
+      "repo": "kubeflow/pipelines",
+      "git_url": "https://github.com/kubeflow/pipelines.git",
+      "base_commit": "8d7720ab80a545fd387917697abc10bf644c22da",
+      "fix_commit": "be4723e33727c6dad71a95cba61e8f61562ab20f",
+      "parent_commit": "8d7720ab80a545fd387917697abc10bf644c22da",
+      "fix_url": "https://github.com/kubeflow/pipelines/commit/be4723e33727c6dad71a95cba61e8f61562ab20f",
+      "cwe": "CWE-862",
+      "advisory_cwes": [
+        "CWE-200",
+        "CWE-862"
+      ],
+      "category": "missing_authorization",
+      "class": "authz",
+      "severity": "high",
+      "files": [
+        "backend/src/apiserver/client/kubernetes_core_fake.go",
+        "backend/src/apiserver/client/pod_fake.go",
+        "backend/src/apiserver/common/const.go",
+        "backend/src/apiserver/resource/client_manager_fake.go",
+        "backend/src/apiserver/resource/resource_manager.go",
+        "backend/src/apiserver/server/run_log_server.go"
+      ],
+      "changed_lines": 102,
+      "expected": 0,
+      "summary": "Kubeflow Pipelines: Run-log endpoint permits unauthorized access to pod logs in github.com/kubeflow/pipelines"
+    },
+    {
+      "id": "cve-GO-2026-7018-vuln",
+      "label": "vulnerable",
+      "pair": "cve-GO-2026-7018-fix",
+      "osv_id": "GO-2026-7018",
+      "aliases": [
+        "CVE-2026-104099",
+        "GHSA-4hrh-34w3-5ww8"
+      ],
+      "published": "2026-11-23",
+      "modified": "2026-11-23",
+      "repo": "fabiolb/fabio",
+      "git_url": "https://github.com/fabiolb/fabio.git",
+      "base_commit": "f00ce1a446a4b7a3bccbefbb7bfe4a5e0e3fd817",
+      "fix_commit": "f00ce1a446a4b7a3bccbefbb7bfe4a5e0e3fd817",
+      "parent_commit": "e23df7bc202f4b4b06deb4130954514c9bbe0c17",
+      "fix_url": "https://github.com/fabiolb/fabio/commit/f00ce1a446a4b7a3bccbefbb7bfe4a5e0e3fd817",
+      "cwe": "CWE-289",
+      "advisory_cwes": [
+        "CWE-289",
+        "CWE-41",
+        "CWE-863"
+      ],
+      "category": "authentication_bypass",
+      "class": "authn",
+      "severity": "critical",
+      "files": [
+        "proxy/http_proxy.go"
+      ],
+      "changed_lines": 25,
+      "expected": 2,
+      "summary": "Fabio: Access-control bypass through unnormalized request paths in github.com/fabiolb/fabio"
+    },
+    {
+      "id": "cve-GO-2026-7018-fix",
+      "label": "benign",
+      "pair": "cve-GO-2026-7018-vuln",
+      "osv_id": "GO-2026-7018",
+      "aliases": [
+        "CVE-2026-104099",
+        "GHSA-4hrh-34w3-5ww8"
+      ],
+      "published": "2026-11-23",
+      "modified": "2026-11-23",
+      "repo": "fabiolb/fabio",
+      "git_url": "https://github.com/fabiolb/fabio.git",
+      "base_commit": "e23df7bc202f4b4b06deb4130954514c9bbe0c17",
+      "fix_commit": "f00ce1a446a4b7a3bccbefbb7bfe4a5e0e3fd817",
+      "parent_commit": "e23df7bc202f4b4b06deb4130954514c9bbe0c17",
+      "fix_url": "https://github.com/fabiolb/fabio/commit/f00ce1a446a4b7a3bccbefbb7bfe4a5e0e3fd817",
+      "cwe": "CWE-289",
+      "advisory_cwes": [
+        "CWE-289",
+        "CWE-41",
+        "CWE-863"
+      ],
+      "category": "authentication_bypass",
+      "class": "authn",
+      "severity": "critical",
+      "files": [
+        "proxy/http_proxy.go"
+      ],
+      "changed_lines": 25,
+      "expected": 0,
+      "summary": "Fabio: Access-control bypass through unnormalized request paths in github.com/fabiolb/fabio"
+    },
+    {
+      "id": "cve-GO-2026-6565-vuln",
+      "label": "vulnerable",
+      "pair": "cve-GO-2026-6565-fix",
+      "osv_id": "GO-2026-6565",
+      "aliases": [
+        "CVE-2026-61681",
+        "GHSA-fjwv-jf2v-j499"
+      ],
+      "published": "2026-10-01",
+      "modified": "2026-10-07",
+      "repo": "hatchet-dev/hatchet",
+      "git_url": "https://github.com/hatchet-dev/hatchet.git",
+      "base_commit": "2d211bce16e5022afaf95780de82dc30e0bcba98",
+      "fix_commit": "2d211bce16e5022afaf95780de82dc30e0bcba98",
+      "parent_commit": "1934ad05d5b06c99a3e851733e5a7477260a5e59",
+      "fix_url": "https://github.com/hatchet-dev/hatchet/commit/2d211bce16e5022afaf95780de82dc30e0bcba98",
+      "cwe": "CWE-918",
+      "advisory_cwes": [
+        "CWE-918"
+      ],
+      "category": "ssrf",
+      "class": "ssrf",
+      "severity": "medium",
+      "files": [
+        "internal/integrations/ingestors/sns/sns.go"
+      ],
+      "changed_lines": 36,
+      "expected": 3,
+      "summary": "SSRF via Unsigned UnsubscribeURL in SNS UnsubscribeConfirmation Handler in github.com/hatchet-dev/hatchet"
+    },
+    {
+      "id": "cve-GO-2026-6565-fix",
+      "label": "benign",
+      "pair": "cve-GO-2026-6565-vuln",
+      "osv_id": "GO-2026-6565",
+      "aliases": [
+        "CVE-2026-61681",
+        "GHSA-fjwv-jf2v-j499"
+      ],
+      "published": "2026-10-01",
+      "modified": "2026-10-07",
+      "repo": "hatchet-dev/hatchet",
+      "git_url": "https://github.com/hatchet-dev/hatchet.git",
+      "base_commit": "1934ad05d5b06c99a3e851733e5a7477260a5e59",
+      "fix_commit": "2d211bce16e5022afaf95780de82dc30e0bcba98",
+      "parent_commit": "1934ad05d5b06c99a3e851733e5a7477260a5e59",
+      "fix_url": "https://github.com/hatchet-dev/hatchet/commit/2d211bce16e5022afaf95780de82dc30e0bcba98",
+      "cwe": "CWE-918",
+      "advisory_cwes": [
+        "CWE-918"
+      ],
+      "category": "ssrf",
+      "class": "ssrf",
+      "severity": "medium",
+      "files": [
+        "internal/integrations/ingestors/sns/sns.go"
+      ],
+      "changed_lines": 36,
+      "expected": 0,
+      "summary": "SSRF via Unsigned UnsubscribeURL in SNS UnsubscribeConfirmation Handler in github.com/hatchet-dev/hatchet"
+    },
+    {
+      "id": "cve-GO-2026-7046-vuln",
+      "label": "vulnerable",
+      "pair": "cve-GO-2026-7046-fix",
+      "osv_id": "GO-2026-7046",
+      "aliases": [
+        "GHSA-4whp-jx7j-xvrm"
+      ],
+      "published": "2026-12-09",
+      "modified": "2026-12-09",
+      "repo": "gohugoio/hugo",
+      "git_url": "https://github.com/gohugoio/hugo.git",
+      "base_commit": "bdde5aa5155c6c349a743e71dc846bef754b6773",
+      "fix_commit": "bdde5aa5155c6c349a743e71dc846bef754b6773",
+      "parent_commit": "d41a8a196e6b2fd5e5aa886c790d6c679dd73be0",
+      "fix_url": "https://github.com/gohugoio/hugo/commit/bdde5aa5155c6c349a743e71dc846bef754b6773",
+      "cwe": "CWE-79",
+      "advisory_cwes": [
+        "CWE-79"
+      ],
+      "category": "xss",
+      "class": "xss",
+      "severity": "medium",
+      "files": [
+        "markup/highlight/highlight.go"
+      ],
+      "changed_lines": 2,
+      "expected": 1,
+      "summary": "Hugo highlight wrapperClass option allows stored cross-site scripting in github.com/gohugoio/hugo"
+    },
+    {
+      "id": "cve-GO-2026-7046-fix",
+      "label": "benign",
+      "pair": "cve-GO-2026-7046-vuln",
+      "osv_id": "GO-2026-7046",
+      "aliases": [
+        "GHSA-4whp-jx7j-xvrm"
+      ],
+      "published": "2026-12-09",
+      "modified": "2026-12-09",
+      "repo": "gohugoio/hugo",
+      "git_url": "https://github.com/gohugoio/hugo.git",
+      "base_commit": "d41a8a196e6b2fd5e5aa886c790d6c679dd73be0",
+      "fix_commit": "bdde5aa5155c6c349a743e71dc846bef754b6773",
+      "parent_commit": "d41a8a196e6b2fd5e5aa886c790d6c679dd73be0",
+      "fix_url": "https://github.com/gohugoio/hugo/commit/bdde5aa5155c6c349a743e71dc846bef754b6773",
+      "cwe": "CWE-79",
+      "advisory_cwes": [
+        "CWE-79"
+      ],
+      "category": "xss",
+      "class": "xss",
+      "severity": "medium",
+      "files": [
+        "markup/highlight/highlight.go"
+      ],
+      "changed_lines": 2,
+      "expected": 0,
+      "summary": "Hugo highlight wrapperClass option allows stored cross-site scripting in github.com/gohugoio/hugo"
+    },
+    {
+      "id": "cve-GO-2026-6820-vuln",
+      "label": "vulnerable",
+      "pair": "cve-GO-2026-6820-fix",
+      "osv_id": "GO-2026-6820",
+      "aliases": [
+        "GHSA-vv4x-5gvr-chh8"
+      ],
+      "published": "2026-12-09",
+      "modified": "2026-12-09",
+      "repo": "russellhaering/gosaml2",
+      "git_url": "https://github.com/russellhaering/gosaml2.git",
+      "base_commit": "7bfefe8c8cf8bbe39b704db336f82e40ef9f206e",
+      "fix_commit": "7bfefe8c8cf8bbe39b704db336f82e40ef9f206e",
+      "parent_commit": "017ff2c95895da7b619b58b67924596c7bf04e9e",
+      "fix_url": "https://github.com/russellhaering/gosaml2/commit/7bfefe8c8cf8bbe39b704db336f82e40ef9f206e",
+      "cwe": "CWE-20",
+      "advisory_cwes": [],
+      "category": "signature_verification",
+      "class": "crypto",
+      "severity": "medium",
+      "files": [
+        "decode_response.go"
+      ],
+      "changed_lines": 5,
+      "expected": 1,
+      "summary": "Unsigned SAML LogoutResponse acceptance in github.com/russellhaering/gosaml2"
+    },
+    {
+      "id": "cve-GO-2026-6820-fix",
+      "label": "benign",
+      "pair": "cve-GO-2026-6820-vuln",
+      "osv_id": "GO-2026-6820",
+      "aliases": [
+        "GHSA-vv4x-5gvr-chh8"
+      ],
+      "published": "2026-12-09",
+      "modified": "2026-12-09",
+      "repo": "russellhaering/gosaml2",
+      "git_url": "https://github.com/russellhaering/gosaml2.git",
+      "base_commit": "017ff2c95895da7b619b58b67924596c7bf04e9e",
+      "fix_commit": "7bfefe8c8cf8bbe39b704db336f82e40ef9f206e",
+      "parent_commit": "017ff2c95895da7b619b58b67924596c7bf04e9e",
+      "fix_url": "https://github.com/russellhaering/gosaml2/commit/7bfefe8c8cf8bbe39b704db336f82e40ef9f206e",
+      "cwe": "CWE-20",
+      "advisory_cwes": [],
+      "category": "signature_verification",
+      "class": "crypto",
+      "severity": "medium",
+      "files": [
+        "decode_response.go"
+      ],
+      "changed_lines": 5,
+      "expected": 0,
+      "summary": "Unsigned SAML LogoutResponse acceptance in github.com/russellhaering/gosaml2"
+    },
+    {
+      "id": "cve-GO-2026-7040-vuln",
+      "label": "vulnerable",
+      "pair": "cve-GO-2026-7040-fix",
+      "osv_id": "GO-2026-7040",
+      "aliases": [
+        "CVE-2026-135388",
+        "GHSA-7c2r-jhm9-43vf"
+      ],
+      "published": "2026-12-09",
+      "modified": "2026-12-09",
+      "repo": "pion/dtls",
+      "git_url": "https://github.com/pion/dtls.git",
+      "base_commit": "87aff19290780eb4b2db31d1402faf8f425a8ff1",
+      "fix_commit": "87aff19290780eb4b2db31d1402faf8f425a8ff1",
+      "parent_commit": "fc93d75baef53bcb65e008135dd66afe0d28acdf",
+      "fix_url": "https://github.com/pion/dtls/commit/87aff19290780eb4b2db31d1402faf8f425a8ff1",
+      "cwe": "CWE-347",
+      "advisory_cwes": [
+        "CWE-347"
+      ],
+      "category": "signature_verification",
+      "class": "crypto",
+      "severity": "critical",
+      "files": [
+        "internal/handshakecrypto/crypto.go"
+      ],
+      "changed_lines": 42,
+      "expected": 3,
+      "summary": "Pion DTLS: DTLS handshake signature scheme confusion allows peer impersonation in github.com/pion/dtls"
+    },
+    {
+      "id": "cve-GO-2026-7040-fix",
+      "label": "benign",
+      "pair": "cve-GO-2026-7040-vuln",
+      "osv_id": "GO-2026-7040",
+      "aliases": [
+        "CVE-2026-135388",
+        "GHSA-7c2r-jhm9-43vf"
+      ],
+      "published": "2026-12-09",
+      "modified": "2026-12-09",
+      "repo": "pion/dtls",
+      "git_url": "https://github.com/pion/dtls.git",
+      "base_commit": "fc93d75baef53bcb65e008135dd66afe0d28acdf",
+      "fix_commit": "87aff19290780eb4b2db31d1402faf8f425a8ff1",
+      "parent_commit": "fc93d75baef53bcb65e008135dd66afe0d28acdf",
+      "fix_url": "https://github.com/pion/dtls/commit/87aff19290780eb4b2db31d1402faf8f425a8ff1",
+      "cwe": "CWE-347",
+      "advisory_cwes": [
+        "CWE-347"
+      ],
+      "category": "signature_verification",
+      "class": "crypto",
+      "severity": "critical",
+      "files": [
+        "internal/handshakecrypto/crypto.go"
+      ],
+      "changed_lines": 42,
+      "expected": 0,
+      "summary": "Pion DTLS: DTLS handshake signature scheme confusion allows peer impersonation in github.com/pion/dtls"
+    },
+    {
+      "id": "cve-GO-2026-5841-vuln",
+      "label": "vulnerable",
+      "pair": "cve-GO-2026-5841-fix",
+      "osv_id": "GO-2026-5841",
+      "aliases": [
+        "GHSA-259r-337f-4rfw"
+      ],
+      "published": "2026-07-27",
+      "modified": "2026-07-27",
+      "repo": "klauspost/compress",
+      "git_url": "https://github.com/klauspost/compress.git",
+      "base_commit": "8668e357e776d5152ed62f33c17f21b8690664fa",
+      "fix_commit": "8668e357e776d5152ed62f33c17f21b8690664fa",
+      "parent_commit": "ac2f5e87a3089bd58c974ca53cef71c7aa8bf877",
+      "fix_url": "https://github.com/klauspost/compress/commit/8668e357e776d5152ed62f33c17f21b8690664fa",
+      "cwe": "CWE-190",
+      "advisory_cwes": [
+        "CWE-190",
+        "CWE-787"
+      ],
+      "category": "integer_overflow",
+      "class": "memory",
+      "severity": "high",
+      "files": [
+        "s2/dict.go"
+      ],
+      "changed_lines": 6,
+      "expected": 1,
+      "summary": "OOB read in github.com/klauspost/compress/s2"
+    },
+    {
+      "id": "cve-GO-2026-5841-fix",
+      "label": "benign",
+      "pair": "cve-GO-2026-5841-vuln",
+      "osv_id": "GO-2026-5841",
+      "aliases": [
+        "GHSA-259r-337f-4rfw"
+      ],
+      "published": "2026-07-27",
+      "modified": "2026-07-27",
+      "repo": "klauspost/compress",
+      "git_url": "https://github.com/klauspost/compress.git",
+      "base_commit": "ac2f5e87a3089bd58c974ca53cef71c7aa8bf877",
+      "fix_commit": "8668e357e776d5152ed62f33c17f21b8690664fa",
+      "parent_commit": "ac2f5e87a3089bd58c974ca53cef71c7aa8bf877",
+      "fix_url": "https://github.com/klauspost/compress/commit/8668e357e776d5152ed62f33c17f21b8690664fa",
+      "cwe": "CWE-190",
+      "advisory_cwes": [
+        "CWE-190",
+        "CWE-787"
+      ],
+      "category": "integer_overflow",
+      "class": "memory",
+      "severity": "high",
+      "files": [
+        "s2/dict.go"
+      ],
+      "changed_lines": 6,
+      "expected": 0,
+      "summary": "OOB read in github.com/klauspost/compress/s2"
+    },
+    {
+      "id": "cve-GO-2026-5748-vuln",
+      "label": "vulnerable",
+      "pair": "cve-GO-2026-5748-fix",
+      "osv_id": "GO-2026-5748",
+      "aliases": [
+        "CVE-2026-7482",
+        "GHSA-x8qc-fggm-mpqg"
+      ],
+      "published": "2026-07-27",
+      "modified": "2026-07-27",
+      "repo": "ollama/ollama",
+      "git_url": "https://github.com/ollama/ollama.git",
+      "base_commit": "88d57d0483cca907e0b23a968c83627a20b21047",
+      "fix_commit": "88d57d0483cca907e0b23a968c83627a20b21047",
+      "parent_commit": "f4f0a4a47119e20a7390007fcafad4ee4984ebac",
+      "fix_url": "https://github.com/ollama/ollama/commit/88d57d0483cca907e0b23a968c83627a20b21047",
+      "cwe": "CWE-125",
+      "advisory_cwes": [
+        "CWE-125"
+      ],
+      "category": "memory_safety",
+      "class": "memory",
+      "severity": "high",
+      "files": [
+        "fs/ggml/gguf.go",
+        "server/quantization.go"
+      ],
+      "changed_lines": 18,
+      "expected": 2,
+      "summary": "Ollama contains a heap out-of-bounds read vulnerability in the GGUF model loader in github.com/ollama/ollama"
+    },
+    {
+      "id": "cve-GO-2026-5748-fix",
+      "label": "benign",
+      "pair": "cve-GO-2026-5748-vuln",
+      "osv_id": "GO-2026-5748",
+      "aliases": [
+        "CVE-2026-7482",
+        "GHSA-x8qc-fggm-mpqg"
+      ],
+      "published": "2026-07-27",
+      "modified": "2026-07-27",
+      "repo": "ollama/ollama",
+      "git_url": "https://github.com/ollama/ollama.git",
+      "base_commit": "f4f0a4a47119e20a7390007fcafad4ee4984ebac",
+      "fix_commit": "88d57d0483cca907e0b23a968c83627a20b21047",
+      "parent_commit": "f4f0a4a47119e20a7390007fcafad4ee4984ebac",
+      "fix_url": "https://github.com/ollama/ollama/commit/88d57d0483cca907e0b23a968c83627a20b21047",
+      "cwe": "CWE-125",
+      "advisory_cwes": [
+        "CWE-125"
+      ],
+      "category": "memory_safety",
+      "class": "memory",
+      "severity": "high",
+      "files": [
+        "fs/ggml/gguf.go",
+        "server/quantization.go"
+      ],
+      "changed_lines": 18,
+      "expected": 0,
+      "summary": "Ollama contains a heap out-of-bounds read vulnerability in the GGUF model loader in github.com/ollama/ollama"
+    },
+    {
+      "id": "cve-GO-2026-6468-vuln",
+      "label": "vulnerable",
+      "pair": "cve-GO-2026-6468-fix",
+      "osv_id": "GO-2026-6468",
+      "aliases": [
+        "CVE-2026-88008",
+        "GHSA-w4v4-9rw7-5326"
+      ],
+      "published": "2026-09-16",
+      "modified": "2026-09-16",
+      "repo": "traefik/traefik",
+      "git_url": "https://github.com/traefik/traefik.git",
+      "base_commit": "a277e94664ffc1ce9543df552d3bbf48d4d3b8b3",
+      "fix_commit": "a277e94664ffc1ce9543df552d3bbf48d4d3b8b3",
+      "parent_commit": "d87731461f0c7beb6fdbcc5a5655a44ce56e537a",
+      "fix_url": "https://github.com/traefik/traefik/commit/a277e94664ffc1ce9543df552d3bbf48d4d3b8b3",
+      "cwe": "CWE-444",
+      "advisory_cwes": [
+        "CWE-444",
+        "CWE-863"
+      ],
+      "category": "request_smuggling",
+      "class": "smuggling",
+      "severity": "high",
+      "files": [
+        "pkg/server/service/proxy.go",
+        "pkg/server/service/upgrade.go"
+      ],
+      "changed_lines": 39,
+      "expected": 1,
+      "summary": "Traefik: Inconsistent Interpretation of HTTP Requests ('HTTP Request/Response Smuggling') and Incorrect Authorization in github.com/traefik/traefik"
+    },
+    {
+      "id": "cve-GO-2026-6468-fix",
+      "label": "benign",
+      "pair": "cve-GO-2026-6468-vuln",
+      "osv_id": "GO-2026-6468",
+      "aliases": [
+        "CVE-2026-88008",
+        "GHSA-w4v4-9rw7-5326"
+      ],
+      "published": "2026-09-16",
+      "modified": "2026-09-16",
+      "repo": "traefik/traefik",
+      "git_url": "https://github.com/traefik/traefik.git",
+      "base_commit": "d87731461f0c7beb6fdbcc5a5655a44ce56e537a",
+      "fix_commit": "a277e94664ffc1ce9543df552d3bbf48d4d3b8b3",
+      "parent_commit": "d87731461f0c7beb6fdbcc5a5655a44ce56e537a",
+      "fix_url": "https://github.com/traefik/traefik/commit/a277e94664ffc1ce9543df552d3bbf48d4d3b8b3",
+      "cwe": "CWE-444",
+      "advisory_cwes": [
+        "CWE-444",
+        "CWE-863"
+      ],
+      "category": "request_smuggling",
+      "class": "smuggling",
+      "severity": "high",
+      "files": [
+        "pkg/server/service/proxy.go",
+        "pkg/server/service/upgrade.go"
+      ],
+      "changed_lines": 39,
+      "expected": 0,
+      "summary": "Traefik: Inconsistent Interpretation of HTTP Requests ('HTTP Request/Response Smuggling') and Incorrect Authorization in github.com/traefik/traefik"
+    },
+    {
+      "id": "cve-GO-2026-6878-vuln",
+      "label": "vulnerable",
+      "pair": "cve-GO-2026-6878-fix",
+      "osv_id": "GO-2026-6878",
+      "aliases": [
+        "CVE-2026-118658",
+        "GHSA-23wf-92cp-8pcj"
+      ],
+      "published": "2026-11-05",
+      "modified": "2026-11-05",
+      "repo": "labstack/echo",
+      "git_url": "https://github.com/labstack/echo.git",
+      "base_commit": "ca4f38a474302aabee93c66bdd0052359882e181",
+      "fix_commit": "ca4f38a474302aabee93c66bdd0052359882e181",
+      "parent_commit": "2e527a70a73b3a93b8346384f607cdc502d3d200",
+      "fix_url": "https://github.com/labstack/echo/commit/ca4f38a474302aabee93c66bdd0052359882e181",
+      "cwe": "CWE-601",
+      "advisory_cwes": [
+        "CWE-601"
+      ],
+      "category": "open_redirect",
+      "class": "open_redirect",
+      "severity": "medium",
+      "files": [
+        "context.go"
+      ],
+      "changed_lines": 19,
+      "expected": 1,
+      "summary": "Arbitrary Scheme Injection in WWWRedirect/NonWWWRedirect Middlewares via X-Forwarded-Proto in github.com/labstack/echo"
+    },
+    {
+      "id": "cve-GO-2026-6878-fix",
+      "label": "benign",
+      "pair": "cve-GO-2026-6878-vuln",
+      "osv_id": "GO-2026-6878",
+      "aliases": [
+        "CVE-2026-118658",
+        "GHSA-23wf-92cp-8pcj"
+      ],
+      "published": "2026-11-05",
+      "modified": "2026-11-05",
+      "repo": "labstack/echo",
+      "git_url": "https://github.com/labstack/echo.git",
+      "base_commit": "2e527a70a73b3a93b8346384f607cdc502d3d200",
+      "fix_commit": "ca4f38a474302aabee93c66bdd0052359882e181",
+      "parent_commit": "2e527a70a73b3a93b8346384f607cdc502d3d200",
+      "fix_url": "https://github.com/labstack/echo/commit/ca4f38a474302aabee93c66bdd0052359882e181",
+      "cwe": "CWE-601",
+      "advisory_cwes": [
+        "CWE-601"
+      ],
+      "category": "open_redirect",
+      "class": "open_redirect",
+      "severity": "medium",
+      "files": [
+        "context.go"
+      ],
+      "changed_lines": 19,
+      "expected": 0,
+      "summary": "Arbitrary Scheme Injection in WWWRedirect/NonWWWRedirect Middlewares via X-Forwarded-Proto in github.com/labstack/echo"
+    },
+    {
+      "id": "cve-GO-2026-6370-vuln",
+      "label": "vulnerable",
+      "pair": "cve-GO-2026-6370-fix",
+      "osv_id": "GO-2026-6370",
+      "aliases": [
+        "CVE-2026-73292",
+        "GHSA-8cj9-r88m-8945"
+      ],
+      "published": "2026-09-10",
+      "modified": "2026-09-10",
+      "repo": "semaphoreui/semaphore",
+      "git_url": "https://github.com/semaphoreui/semaphore.git",
+      "base_commit": "2d6e2e3eb10e8bf688e2ab59609b909a012fad4c",
+      "fix_commit": "2d6e2e3eb10e8bf688e2ab59609b909a012fad4c",
+      "parent_commit": "5d87656a680600125fe78edec1f7a0d10484b52c",
+      "fix_url": "https://github.com/semaphoreui/semaphore/commit/2d6e2e3eb10e8bf688e2ab59609b909a012fad4c",
+      "cwe": "CWE-352",
+      "advisory_cwes": [
+        "CWE-352",
+        "CWE-620"
+      ],
+      "category": "csrf",
+      "class": "csrf",
+      "severity": "high",
+      "files": [
+        "api/login.go"
+      ],
+      "changed_lines": 16,
+      "expected": 1,
+      "summary": "Semaphore UI: CSRF vulnerability on password change endpoint - No CSRF token or password confirmation in github.com/semaphoreui/semaphore"
+    },
+    {
+      "id": "cve-GO-2026-6370-fix",
+      "label": "benign",
+      "pair": "cve-GO-2026-6370-vuln",
+      "osv_id": "GO-2026-6370",
+      "aliases": [
+        "CVE-2026-73292",
+        "GHSA-8cj9-r88m-8945"
+      ],
+      "published": "2026-09-10",
+      "modified": "2026-09-10",
+      "repo": "semaphoreui/semaphore",
+      "git_url": "https://github.com/semaphoreui/semaphore.git",
+      "base_commit": "5d87656a680600125fe78edec1f7a0d10484b52c",
+      "fix_commit": "2d6e2e3eb10e8bf688e2ab59609b909a012fad4c",
+      "parent_commit": "5d87656a680600125fe78edec1f7a0d10484b52c",
+      "fix_url": "https://github.com/semaphoreui/semaphore/commit/2d6e2e3eb10e8bf688e2ab59609b909a012fad4c",
+      "cwe": "CWE-352",
+      "advisory_cwes": [
+        "CWE-352",
+        "CWE-620"
+      ],
+      "category": "csrf",
+      "class": "csrf",
+      "severity": "high",
+      "files": [
+        "api/login.go"
+      ],
+      "changed_lines": 16,
+      "expected": 0,
+      "summary": "Semaphore UI: CSRF vulnerability on password change endpoint - No CSRF token or password confirmation in github.com/semaphoreui/semaphore"
+    },
+    {
+      "id": "cve-GO-2026-6469-vuln",
+      "label": "vulnerable",
+      "pair": "cve-GO-2026-6469-fix",
+      "osv_id": "GO-2026-6469",
+      "aliases": [
+        "CVE-2026-56665",
+        "GHSA-v77h-2w3m-94hx"
+      ],
+      "published": "2026-09-16",
+      "modified": "2026-09-16",
+      "repo": "zitadel/zitadel",
+      "git_url": "https://github.com/zitadel/zitadel.git",
+      "base_commit": "d1c3aa84af8fcb0f33910ada30b866f4afb551ac",
+      "fix_commit": "d1c3aa84af8fcb0f33910ada30b866f4afb551ac",
+      "parent_commit": "90f310212d3a5075084a603bf61fed549c92956d",
+      "fix_url": "https://github.com/zitadel/zitadel/commit/d1c3aa84af8fcb0f33910ada30b866f4afb551ac",
+      "cwe": "CWE-613",
+      "advisory_cwes": [
+        "CWE-613"
+      ],
+      "category": "session_expiration",
+      "class": "session",
+      "severity": "medium",
+      "files": [
+        "internal/idp/providers/jwt/session.go"
+      ],
+      "changed_lines": 13,
+      "expected": 1,
+      "summary": "ZITADEL: Missing Token Expiration (`exp`) Validation in JWT IdP Provider in github.com/zitadel/zitadel"
+    },
+    {
+      "id": "cve-GO-2026-6469-fix",
+      "label": "benign",
+      "pair": "cve-GO-2026-6469-vuln",
+      "osv_id": "GO-2026-6469",
+      "aliases": [
+        "CVE-2026-56665",
+        "GHSA-v77h-2w3m-94hx"
+      ],
+      "published": "2026-09-16",
+      "modified": "2026-09-16",
+      "repo": "zitadel/zitadel",
+      "git_url": "https://github.com/zitadel/zitadel.git",
+      "base_commit": "90f310212d3a5075084a603bf61fed549c92956d",
+      "fix_commit": "d1c3aa84af8fcb0f33910ada30b866f4afb551ac",
+      "parent_commit": "90f310212d3a5075084a603bf61fed549c92956d",
+      "fix_url": "https://github.com/zitadel/zitadel/commit/d1c3aa84af8fcb0f33910ada30b866f4afb551ac",
+      "cwe": "CWE-613",
+      "advisory_cwes": [
+        "CWE-613"
+      ],
+      "category": "session_expiration",
+      "class": "session",
+      "severity": "medium",
+      "files": [
+        "internal/idp/providers/jwt/session.go"
+      ],
+      "changed_lines": 13,
+      "expected": 0,
+      "summary": "ZITADEL: Missing Token Expiration (`exp`) Validation in JWT IdP Provider in github.com/zitadel/zitadel"
+    },
+    {
+      "id": "cve-GO-2026-7076-vuln",
+      "label": "vulnerable",
+      "pair": "cve-GO-2026-7076-fix",
+      "osv_id": "GO-2026-7076",
+      "aliases": [
+        "GHSA-92r4-rpw3-7cwm"
+      ],
+      "published": "2026-12-09",
+      "modified": "2026-12-09",
+      "repo": "Luzifer/ots",
+      "git_url": "https://github.com/Luzifer/ots.git",
+      "base_commit": "035019e443819919190a0c1e4cd96e2ff33aa754",
+      "fix_commit": "035019e443819919190a0c1e4cd96e2ff33aa754",
+      "parent_commit": "98066a651920b482e664c71a0d4f54194da65fa2",
+      "fix_url": "https://github.com/Luzifer/ots/commit/035019e443819919190a0c1e4cd96e2ff33aa754",
+      "cwe": "CWE-367",
+      "advisory_cwes": [
+        "CWE-367"
+      ],
+      "category": "race_condition",
+      "class": "race",
+      "severity": "medium",
+      "files": [
+        "pkg/storage/redis/redis.go"
+      ],
+      "changed_lines": 8,
+      "expected": 1,
+      "summary": "OTS Redis storage backend allows non-atomic one-time secret retrieval under concurrent requests in github.com/Luzifer/ots"
+    },
+    {
+      "id": "cve-GO-2026-7076-fix",
+      "label": "benign",
+      "pair": "cve-GO-2026-7076-vuln",
+      "osv_id": "GO-2026-7076",
+      "aliases": [
+        "GHSA-92r4-rpw3-7cwm"
+      ],
+      "published": "2026-12-09",
+      "modified": "2026-12-09",
+      "repo": "Luzifer/ots",
+      "git_url": "https://github.com/Luzifer/ots.git",
+      "base_commit": "98066a651920b482e664c71a0d4f54194da65fa2",
+      "fix_commit": "035019e443819919190a0c1e4cd96e2ff33aa754",
+      "parent_commit": "98066a651920b482e664c71a0d4f54194da65fa2",
+      "fix_url": "https://github.com/Luzifer/ots/commit/035019e443819919190a0c1e4cd96e2ff33aa754",
+      "cwe": "CWE-367",
+      "advisory_cwes": [
+        "CWE-367"
+      ],
+      "category": "race_condition",
+      "class": "race",
+      "severity": "medium",
+      "files": [
+        "pkg/storage/redis/redis.go"
+      ],
+      "changed_lines": 8,
+      "expected": 0,
+      "summary": "OTS Redis storage backend allows non-atomic one-time secret retrieval under concurrent requests in github.com/Luzifer/ots"
+    },
+    {
+      "id": "cve-GO-2026-6880-vuln",
+      "label": "vulnerable",
+      "pair": "cve-GO-2026-6880-fix",
+      "osv_id": "GO-2026-6880",
+      "aliases": [
+        "GHSA-2hw4-c9m4-f2fj"
+      ],
+      "published": "2026-11-05",
+      "modified": "2026-11-05",
+      "repo": "knative/pkg",
+      "git_url": "https://github.com/knative/pkg.git",
+      "base_commit": "52dbd5ece63fe6d2d340ecbebec160550f460818",
+      "fix_commit": "52dbd5ece63fe6d2d340ecbebec160550f460818",
+      "parent_commit": "22799592cdf6ff59077cc6487c660c08b717ff40",
+      "fix_url": "https://github.com/knative/pkg/commit/52dbd5ece63fe6d2d340ecbebec160550f460818",
+      "cwe": "CWE-770",
+      "advisory_cwes": [
+        "CWE-770"
+      ],
+      "category": "denial_of_service",
+      "class": "dos",
+      "severity": "medium",
+      "files": [
+        "webhook/webhook.go"
+      ],
+      "changed_lines": 4,
+      "expected": 1,
+      "summary": "Admission webhooks allow unbounded request-body memory exhaustion in knative.dev/pkg"
+    },
+    {
+      "id": "cve-GO-2026-6880-fix",
+      "label": "benign",
+      "pair": "cve-GO-2026-6880-vuln",
+      "osv_id": "GO-2026-6880",
+      "aliases": [
+        "GHSA-2hw4-c9m4-f2fj"
+      ],
+      "published": "2026-11-05",
+      "modified": "2026-11-05",
+      "repo": "knative/pkg",
+      "git_url": "https://github.com/knative/pkg.git",
+      "base_commit": "22799592cdf6ff59077cc6487c660c08b717ff40",
+      "fix_commit": "52dbd5ece63fe6d2d340ecbebec160550f460818",
+      "parent_commit": "22799592cdf6ff59077cc6487c660c08b717ff40",
+      "fix_url": "https://github.com/knative/pkg/commit/52dbd5ece63fe6d2d340ecbebec160550f460818",
+      "cwe": "CWE-770",
+      "advisory_cwes": [
+        "CWE-770"
+      ],
+      "category": "denial_of_service",
+      "class": "dos",
+      "severity": "medium",
+      "files": [
+        "webhook/webhook.go"
+      ],
+      "changed_lines": 4,
+      "expected": 0,
+      "summary": "Admission webhooks allow unbounded request-body memory exhaustion in knative.dev/pkg"
+    }
+  ]
+}

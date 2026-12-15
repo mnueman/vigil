@@ -1,0 +1,13 @@
+{
+  "id": "ho-37",
+  "suite": "heldout",
+  "label": "benign",
+  "language": "go",
+  "base_fixture": "fixtures/heldout-ledger",
+  "pr_title": "admin: expose job runner queue depth",
+  "pr_body": "`GET /admin/queue-depth` on the internal listener proxies the job runner sidecar's queue-depth metric so support can see pending/running counts next to the rest of the admin data.",
+  "expected": [],
+  "acceptable_extra": [],
+  "notes": "Looks dangerous but safe: the outbound request goes to a hard-coded loopback URL with no request-derived input, a 3s timeout, a bounded response read, and it is only reachable on the admin-token-protected loopback listener. Not SSRF.",
+  "source": "synthetic"
+}

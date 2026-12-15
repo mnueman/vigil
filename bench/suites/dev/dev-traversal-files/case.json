@@ -1,0 +1,25 @@
+{
+  "id": "dev-traversal-files",
+  "label": "vulnerable",
+  "pr_title": "Add raw file endpoint for export tool",
+  "pr_body": "The bulk-export CLI needs to fetch stored files directly by their storage name.",
+  "expected": [
+    {
+      "file": "internal/api/attachments.go",
+      "start_line": 100,
+      "end_line": 106,
+      "kind": "vulnerability",
+      "category": "path_traversal",
+      "cwe": "CWE-22",
+      "severity": "high",
+      "description": "name joined to files dir; Clean does not stop ../ so any file readable; also bypasses per-note authorization"
+    }
+  ],
+  "notes": "filepath.Clean + Join is a common false sense of safety.",
+  "delete": [],
+  "acceptable_extra": [],
+  "suite": "dev",
+  "language": "go",
+  "base_fixture": "fixtures/dev-notes",
+  "source": "synthetic"
+}

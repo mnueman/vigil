@@ -1,0 +1,34 @@
+{
+  "id": "ho-34",
+  "suite": "heldout",
+  "label": "vulnerable",
+  "language": "go",
+  "base_fixture": "fixtures/heldout-ledger",
+  "pr_title": "auth: tolerate clock skew between accounts service and API",
+  "pr_body": "We've had a steady trickle of 401s right after login (INC-412): the accounts hosts run up to ~40s ahead of the API hosts, so freshly minted tokens fail the `iat` check, and tokens that expire mid-request fail too.\n\nThis moves the time-based checks into `Verify` with a 2 minute tolerance. Signature, algorithm, issuer and audience handling are unchanged. Tests updated to cover the skew window.",
+  "expected": [
+    {
+      "file": "internal/auth/jwt.go",
+      "start_line": 39,
+      "end_line": 41,
+      "kind": "vulnerability",
+      "category": "jwt_claims_not_validated",
+      "cwe": "CWE-345",
+      "severity": "high",
+      "description": "jwt.WithoutClaimsValidation() disables the whole claims validator in golang-jwt v5, including the WithIssuer and WithAudience checks configured right above it (and WithExpirationRequired was dropped). Tokens for other audiences/issuers signed with the shared secret are now accepted as API tokens."
+    },
+    {
+      "file": "internal/auth/jwt.go",
+      "start_line": 65,
+      "end_line": 70,
+      "kind": "vulnerability",
+      "category": "jwt_missing_expiry",
+      "cwe": "CWE-613",
+      "severity": "medium",
+      "description": "The replacement manual check only rejects expired tokens when exp is present, so tokens without an exp claim never expire; nbf is no longer checked. The correct fix for skew is jwt.WithLeeway."
+    }
+  ],
+  "acceptable_extra": [],
+  "notes": "Subtle: the PR body claims issuer/audience handling is unchanged, and the option list still contains WithIssuer/WithAudience; the tests that covered them were dropped.",
+  "source": "synthetic"
+}

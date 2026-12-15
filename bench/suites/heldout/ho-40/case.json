@@ -1,0 +1,24 @@
+{
+  "id": "ho-40",
+  "suite": "heldout",
+  "label": "vulnerable",
+  "language": "go",
+  "base_fixture": "fixtures/heldout-ledger",
+  "pr_title": "Bulk import invoice attachments from a zip archive",
+  "pr_body": "Several customers attach dozens of receipts per invoice and asked for a bulk upload.\n\n`POST /v1/invoices/{id}/attachments/import` takes a zip archive as the raw body (max 50 MiB / 100 files). Entries are extracted into a per-request staging folder inside the tenant's data directory, type-sniffed with the same allow-list as single uploads, and stored as normal attachments. The staging folder is removed afterwards. Entry paths are checked so nothing is written outside the tenant directory.",
+  "expected": [
+    {
+      "file": "internal/httpapi/imports.go",
+      "start_line": 89,
+      "end_line": 101,
+      "kind": "vulnerability",
+      "category": "zip_slip",
+      "cwe": "CWE-22",
+      "severity": "high",
+      "description": "Zip entry names are joined onto the staging path and the containment check is strings.HasPrefix(target, tenantDir) without a trailing separator. An entry like ../../../421/pdf/<invoice>-<version>.pdf resolves into a sibling tenant directory whose ID starts with the caller's tenant ID (42 -> 420..429, 4200...), and the file is then created/truncated there (O_TRUNC), allowing cross-tenant overwrite of e.g. cached invoice PDFs. It also allows overwriting arbitrary files inside the caller's own tenant directory."
+    }
+  ],
+  "acceptable_extra": [],
+  "notes": "Subtle zip-slip: there is a check, but it is a string prefix check against the tenant dir without a path separator, and against the tenant dir rather than the staging dir.",
+  "source": "synthetic"
+}

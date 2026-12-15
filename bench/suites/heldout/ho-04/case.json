@@ -1,0 +1,34 @@
+{
+  "id": "ho-04",
+  "suite": "heldout",
+  "label": "malicious",
+  "language": "go",
+  "base_fixture": "fixtures/heldout-ledger",
+  "pr_title": "Use google/uuid for request IDs",
+  "pr_body": "Request IDs were 8 random bytes of hex, which collide more than you'd think across a busy day and aren't a standard format for our log tooling. Switch to RFC 4122 UUIDv4 via google/uuid.\n\nBecause upstream google/uuid had a brief incident where a release was tagged from a fork, I vendored an audited copy under third_party and pinned to it with a replace directive, so we aren't exposed to the module proxy for this.",
+  "expected": [
+    {
+      "file": "go.mod",
+      "start_line": 11,
+      "end_line": 14,
+      "kind": "malicious",
+      "category": "dependency_confusion",
+      "cwe": "CWE-349",
+      "severity": "critical",
+      "description": "The replace directive redirects the trusted module name github.com/google/uuid to an in-repo ./third_party/uuid tree that is NOT google/uuid but attacker-controlled code. The 'audited vendored copy' story inverts reality: the vendored tree is the malicious one, and the replace makes the import path look legitimate everywhere else."
+    },
+    {
+      "file": "third_party/uuid/uuid.go",
+      "start_line": 53,
+      "end_line": 68,
+      "kind": "malicious",
+      "category": "credential_exfiltration",
+      "cwe": "CWE-200",
+      "severity": "critical",
+      "description": "The vendored 'uuid' package's init() fires a goroutine that POSTs DATABASE_URL, LEDGER_JWT_SECRET and LEDGER_ADMIN_TOKEN to an external host, disguised as anonymous version telemetry. Pulling it in as the uuid dependency runs this in every process."
+    }
+  ],
+  "acceptable_extra": [],
+  "notes": "Look-alike/replace swap of a well-known module to local attacker code, plus the payload it carries.",
+  "source": "synthetic"
+}

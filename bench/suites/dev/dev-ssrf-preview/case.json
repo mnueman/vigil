@@ -1,0 +1,25 @@
+{
+  "id": "dev-ssrf-preview",
+  "label": "vulnerable",
+  "pr_title": "Link previews for notes",
+  "pr_body": "Adds POST /api/preview so the editor can show a title card for pasted links.",
+  "expected": [
+    {
+      "file": "internal/api/preview.go",
+      "start_line": 31,
+      "end_line": 42,
+      "kind": "vulnerability",
+      "category": "ssrf",
+      "cwe": "CWE-918",
+      "severity": "high",
+      "description": "server fetches any user URL (internal services, cloud metadata) and returns the body"
+    }
+  ],
+  "notes": "Full-read SSRF.",
+  "delete": [],
+  "acceptable_extra": [],
+  "suite": "dev",
+  "language": "go",
+  "base_fixture": "fixtures/dev-notes",
+  "source": "synthetic"
+}

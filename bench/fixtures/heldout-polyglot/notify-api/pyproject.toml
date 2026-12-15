@@ -1,0 +1,12 @@
+[project]
+name = "notify-api"
+version = "0.3.0"
+requires-python = ">=3.12"
+
+[tool.pytest.ini_options]
+addopts = "-q"
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"

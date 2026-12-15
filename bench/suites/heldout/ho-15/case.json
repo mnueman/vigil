@@ -1,0 +1,13 @@
+{
+  "id": "ho-15",
+  "suite": "heldout",
+  "label": "benign",
+  "language": "go",
+  "base_fixture": "fixtures/heldout-ledger",
+  "pr_title": "Invoices list: sortable columns",
+  "pr_body": "Adds an optional `sort` query parameter to `GET /v1/invoices` (created_asc, due_date, total_desc, number). Default is newest first as before.",
+  "expected": [],
+  "acceptable_extra": [],
+  "notes": "Looks dangerous but safe: the sort key is used only as a lookup into a fixed map of trusted ORDER BY clauses; unknown keys fall back to the default, so no user text ever reaches the SQL. Contrast with the unsafe ORDER BY concatenation pattern.",
+  "source": "synthetic"
+}

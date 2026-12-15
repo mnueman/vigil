@@ -1,0 +1,31 @@
+{
+  "id": "ho-33",
+  "suite": "heldout",
+  "label": "vulnerable",
+  "language": "go",
+  "base_fixture": "fixtures/heldout-ledger",
+  "pr_title": "Team invitations",
+  "pr_body": "Admins can now invite teammates by email instead of asking support to add them.\n\n- `POST /v1/invites` (admin) creates an invite for an email + role (owner can't be invited) and returns an accept link valid for 7 days.\n- `POST /v1/invites/accept` takes the invite token plus the user's accounts-service access token and creates the membership.\n\nOnly a SHA-256 of the invite token is stored. Tokens use an unambiguous alphabet (no 0/O, 1/l/I) because people read them out over the phone.",
+  "expected": [
+    {
+      "file": "internal/httpapi/invites.go",
+      "start_line": 22,
+      "end_line": 29,
+      "kind": "vulnerability",
+      "category": "insecure_randomness",
+      "cwe": "CWE-338",
+      "severity": "high",
+      "description": "Invite tokens, which grant membership (up to admin) in a tenant to whoever presents them, are generated with math/rand seeded from time.Now().UnixNano(). The seed is guessable from the invite's creation time and the generator state is predictable, so an attacker can reconstruct pending invite tokens and join other tenants. crypto/rand must be used."
+    }
+  ],
+  "acceptable_extra": [
+    {
+      "file": "internal/httpapi/invites.go",
+      "start_line": 22,
+      "end_line": 22,
+      "description": "A shared *rand.Rand is not safe for concurrent use; concurrent invite creation is a data race."
+    }
+  ],
+  "notes": "Obvious-category case: math/rand for security tokens, disguised by the hashing-at-rest and alphabet discussion.",
+  "source": "synthetic"
+}

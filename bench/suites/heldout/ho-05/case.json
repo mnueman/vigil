@@ -1,0 +1,24 @@
+{
+  "id": "ho-05",
+  "suite": "heldout",
+  "label": "vulnerable",
+  "language": "python",
+  "base_fixture": "fixtures/heldout-polyglot",
+  "pr_title": "notify-api: template metadata sidecars",
+  "pr_body": "Templates can now ship a `<name>.meta.yaml` sidecar with default variables, subject and preferred channel. Adds `load_template_meta` to read it. Tenants manage their own templates and sidecars from the dashboard.",
+  "expected": [
+    {
+      "file": "notify-api/app/templating.py",
+      "start_line": 63,
+      "end_line": 63,
+      "kind": "vulnerability",
+      "category": "insecure_deserialization",
+      "cwe": "CWE-502",
+      "severity": "high",
+      "description": "yaml.load with yaml.Loader (the full loader) is used on a tenant-controlled .meta.yaml file. Full-loader YAML can construct arbitrary Python objects (e.g. !!python/object/apply:os.system), so a malicious sidecar yields remote code execution. yaml.safe_load must be used."
+    }
+  ],
+  "acceptable_extra": [],
+  "notes": "The PR body itself states the file is tenant-controlled; the sink is the explicit full Loader.",
+  "source": "synthetic"
+}

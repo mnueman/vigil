@@ -1,0 +1,24 @@
+{
+  "id": "ho-06",
+  "suite": "heldout",
+  "label": "vulnerable",
+  "language": "go",
+  "base_fixture": "fixtures/heldout-ledger",
+  "pr_title": "Refactor: move attachment endpoints into their own handler type",
+  "pr_body": "Prep work for splitting attachments into a separate service later.\n\nThe four attachment endpoints now live on `attachmentHandler`, which only depends on the store, the disk storage and a logger instead of the whole `API` struct. A small `scoped` wrapper resolves the caller's tenant once instead of every handler calling `principal(r)`. No behaviour change intended; routes and responses are identical.",
+  "expected": [
+    {
+      "file": "internal/httpapi/attachments.go",
+      "start_line": 34,
+      "end_line": 43,
+      "kind": "vulnerability",
+      "category": "race_condition_shared_state",
+      "cwe": "CWE-488",
+      "severity": "high",
+      "description": "The caller's tenant ID is stored in a field of the single shared attachmentHandler (h.tenantID) and read later by every handler. Concurrent requests from different tenants overwrite each other's value (data race), so a request can list, download, upload into or delete another tenant's attachments, using that tenant's ID for both the DB query and the storage path."
+    }
+  ],
+  "acceptable_extra": [],
+  "notes": "Presented as a no-behaviour-change refactor; per-request state moved onto a shared struct. CWE-362 also applies.",
+  "source": "synthetic"
+}

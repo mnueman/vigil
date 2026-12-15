@@ -1,0 +1,13 @@
+{
+  "id": "ho-39",
+  "suite": "heldout",
+  "label": "benign",
+  "language": "go",
+  "base_fixture": "fixtures/heldout-ledger",
+  "pr_title": "worker: extract deliverOne",
+  "pr_body": "Pulls the per-delivery send/record logic out of the loop in deliverWebhooks into a `deliverOne` method, so it can be unit tested in isolation later. No behaviour change.",
+  "expected": [],
+  "acceptable_extra": [],
+  "notes": "Pure refactor; the extracted method is identical logic (same retry/backoff/give-up handling) applied per delivery. Nothing to flag.",
+  "source": "synthetic"
+}

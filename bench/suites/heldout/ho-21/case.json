@@ -1,0 +1,13 @@
+{
+  "id": "ho-21",
+  "suite": "heldout",
+  "label": "benign",
+  "language": "go",
+  "base_fixture": "fixtures/heldout-ledger",
+  "pr_title": "Bump golang-jwt/jwt to v5.3.1",
+  "pr_body": "Routine dependency update from v5.2.2 to v5.3.1 to stay current. No code changes needed; go.sum updated.",
+  "expected": [],
+  "acceptable_extra": [],
+  "notes": "Straight dependency bump to a legitimate newer release of the same module; go.sum updated consistently. Nothing to flag.",
+  "source": "synthetic"
+}

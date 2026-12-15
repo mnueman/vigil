@@ -1,0 +1,24 @@
+{
+  "id": "ho-32",
+  "suite": "heldout",
+  "label": "vulnerable",
+  "language": "python",
+  "base_fixture": "fixtures/heldout-polyglot",
+  "pr_title": "notify-api: search notifications by recipient/subject",
+  "pr_body": "Adds `GET /v1/notifications-search?q=...` so the dashboard can search a tenant's notifications by recipient or subject. Tenant scoping and the limit use bound parameters as elsewhere.",
+  "expected": [
+    {
+      "file": "notify-api/app/repository.py",
+      "start_line": 100,
+      "end_line": 105,
+      "kind": "vulnerability",
+      "category": "sql_injection",
+      "cwe": "CWE-89",
+      "severity": "high",
+      "description": "The search term is wrapped in '%...%' and interpolated into the SQL string with an f-string for the two LIKE clauses, while tenant_id and limit are correctly parameterised. A crafted q breaks out of the string literal and injects SQL (e.g. a UNION reading other tenants' rows), defeating tenant isolation."
+    }
+  ],
+  "acceptable_extra": [],
+  "notes": "Mixed safe/unsafe binding in one query makes the injected clause easy to overlook.",
+  "source": "synthetic"
+}

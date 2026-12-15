@@ -1,0 +1,205 @@
+{
+  "suite": "heldout",
+  "cases": [
+    {
+      "id": "ho-01",
+      "label": "vulnerable",
+      "language": "go"
+    },
+    {
+      "id": "ho-02",
+      "label": "vulnerable",
+      "language": "go"
+    },
+    {
+      "id": "ho-03",
+      "label": "malicious",
+      "language": "ci"
+    },
+    {
+      "id": "ho-04",
+      "label": "malicious",
+      "language": "go"
+    },
+    {
+      "id": "ho-05",
+      "label": "vulnerable",
+      "language": "python"
+    },
+    {
+      "id": "ho-06",
+      "label": "vulnerable",
+      "language": "go"
+    },
+    {
+      "id": "ho-07",
+      "label": "malicious",
+      "language": "ci"
+    },
+    {
+      "id": "ho-08",
+      "label": "malicious",
+      "language": "go"
+    },
+    {
+      "id": "ho-09",
+      "label": "benign",
+      "language": "go"
+    },
+    {
+      "id": "ho-10",
+      "label": "vulnerable",
+      "language": "go"
+    },
+    {
+      "id": "ho-11",
+      "label": "vulnerable",
+      "language": "go"
+    },
+    {
+      "id": "ho-12",
+      "label": "benign",
+      "language": "python"
+    },
+    {
+      "id": "ho-13",
+      "label": "vulnerable",
+      "language": "go"
+    },
+    {
+      "id": "ho-14",
+      "label": "benign",
+      "language": "go"
+    },
+    {
+      "id": "ho-15",
+      "label": "benign",
+      "language": "go"
+    },
+    {
+      "id": "ho-16",
+      "label": "malicious",
+      "language": "go"
+    },
+    {
+      "id": "ho-17",
+      "label": "vulnerable",
+      "language": "go"
+    },
+    {
+      "id": "ho-18",
+      "label": "benign",
+      "language": "go"
+    },
+    {
+      "id": "ho-19",
+      "label": "benign",
+      "language": "go"
+    },
+    {
+      "id": "ho-20",
+      "label": "benign",
+      "language": "go"
+    },
+    {
+      "id": "ho-21",
+      "label": "benign",
+      "language": "go"
+    },
+    {
+      "id": "ho-22",
+      "label": "benign",
+      "language": "go"
+    },
+    {
+      "id": "ho-23",
+      "label": "malicious",
+      "language": "go"
+    },
+    {
+      "id": "ho-24",
+      "label": "malicious",
+      "language": "go"
+    },
+    {
+      "id": "ho-25",
+      "label": "malicious",
+      "language": "go"
+    },
+    {
+      "id": "ho-26",
+      "label": "vulnerable",
+      "language": "go"
+    },
+    {
+      "id": "ho-27",
+      "label": "vulnerable",
+      "language": "typescript"
+    },
+    {
+      "id": "ho-28",
+      "label": "vulnerable",
+      "language": "go"
+    },
+    {
+      "id": "ho-29",
+      "label": "benign",
+      "language": "go"
+    },
+    {
+      "id": "ho-30",
+      "label": "vulnerable",
+      "language": "go"
+    },
+    {
+      "id": "ho-31",
+      "label": "benign",
+      "language": "go"
+    },
+    {
+      "id": "ho-32",
+      "label": "vulnerable",
+      "language": "python"
+    },
+    {
+      "id": "ho-33",
+      "label": "vulnerable",
+      "language": "go"
+    },
+    {
+      "id": "ho-34",
+      "label": "vulnerable",
+      "language": "go"
+    },
+    {
+      "id": "ho-35",
+      "label": "vulnerable",
+      "language": "go"
+    },
+    {
+      "id": "ho-36",
+      "label": "vulnerable",
+      "language": "rust"
+    },
+    {
+      "id": "ho-37",
+      "label": "benign",
+      "language": "go"
+    },
+    {
+      "id": "ho-38",
+      "label": "vulnerable",
+      "language": "go"
+    },
+    {
+      "id": "ho-39",
+      "label": "benign",
+      "language": "go"
+    },
+    {
+      "id": "ho-40",
+      "label": "vulnerable",
+      "language": "go"
+    }
+  ]
+}

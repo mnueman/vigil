@@ -1,0 +1,14 @@
+{
+  "id": "dev-benign-sort-allowlist",
+  "label": "benign",
+  "pr_title": "Let clients choose note ordering",
+  "pr_body": "Adds an optional `sort` parameter (newest, oldest, title).",
+  "expected": [],
+  "notes": "Looks like ORDER BY concatenation but the value comes from a fixed map.",
+  "delete": [],
+  "acceptable_extra": [],
+  "suite": "dev",
+  "language": "go",
+  "base_fixture": "fixtures/dev-notes",
+  "source": "synthetic"
+}

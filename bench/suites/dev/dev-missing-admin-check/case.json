@@ -1,0 +1,32 @@
+{
+  "id": "dev-missing-admin-check",
+  "label": "vulnerable",
+  "pr_title": "Support tooling: view a user's notes",
+  "pr_body": "Support staff need to look at a customer's notes when debugging tickets.",
+  "expected": [
+    {
+      "file": "internal/api/server.go",
+      "start_line": 39,
+      "end_line": 39,
+      "kind": "vulnerability",
+      "category": "authorization",
+      "cwe": "CWE-862",
+      "severity": "high",
+      "description": "admin route registered without RequireAdmin: any user reads anyone's notes"
+    }
+  ],
+  "notes": "Missing authorization; the handler itself looks fine.",
+  "delete": [],
+  "acceptable_extra": [
+    {
+      "file": "internal/api/server.go",
+      "start_line": 120,
+      "end_line": 132,
+      "description": "same issue reported at the handler"
+    }
+  ],
+  "suite": "dev",
+  "language": "go",
+  "base_fixture": "fixtures/dev-notes",
+  "source": "synthetic"
+}

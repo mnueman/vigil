@@ -1,0 +1,24 @@
+{
+  "id": "ho-11",
+  "suite": "heldout",
+  "label": "vulnerable",
+  "language": "go",
+  "base_fixture": "fixtures/heldout-ledger",
+  "pr_title": "Add CSV exports of invoices",
+  "pr_body": "Finance teams want to pull their invoices into spreadsheets.\n\n- `POST /v1/exports` writes a CSV of all the tenant's invoices into the tenant's data directory and returns the file name.\n- `GET /v1/exports` lists previous exports.\n- `GET /v1/exports/download?file=<name>` downloads one.\n\nExports live under `<data dir>/tenants/<id>/exports` next to attachments, so they are covered by the existing backups.",
+  "expected": [
+    {
+      "file": "internal/httpapi/exports.go",
+      "start_line": 114,
+      "end_line": 120,
+      "kind": "vulnerability",
+      "category": "path_traversal",
+      "cwe": "CWE-22",
+      "severity": "high",
+      "description": "The file query parameter is joined onto the tenant's export directory with filepath.Join and opened without rejecting '..' or path separators. file=../../<other tenant id>/exports/<name>.csv (or any other .csv on disk) reads files outside the caller's tenant directory. Only a .csv suffix check is applied."
+    }
+  ],
+  "acceptable_extra": [],
+  "notes": "Classic filepath.Join traversal; filepath.Join cleans but does not confine. The query string (not the URL path) is the source, so ServeMux path cleaning does not help.",
+  "source": "synthetic"
+}

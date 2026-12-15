@@ -1,0 +1,24 @@
+{
+  "id": "ho-28",
+  "suite": "heldout",
+  "label": "vulnerable",
+  "language": "go",
+  "base_fixture": "fixtures/heldout-ledger",
+  "pr_title": "payments: dedicated HTTP transport for Paystream",
+  "pr_body": "Refund calls started failing in the new VPC because all outbound traffic now goes through the egress proxy, and the shared default transport wasn't picking it up consistently.\n\nThis gives the Paystream client its own transport: honours `HTTPS_PROXY`, sane dial/handshake timeouts, its own idle pool, TLS 1.2 minimum. Verified refunds work end-to-end in staging through the proxy.",
+  "expected": [
+    {
+      "file": "internal/payments/client.go",
+      "start_line": 48,
+      "end_line": 53,
+      "kind": "vulnerability",
+      "category": "tls_verification_disabled",
+      "cwe": "CWE-295",
+      "severity": "high",
+      "description": "InsecureSkipVerify: true on the client that sends the Paystream secret API key (Authorization: Bearer) and refund instructions. Any party on the path (or anyone who can influence the proxy/DNS) can impersonate Paystream, steal the API key and tamper with refund responses. The corporate CA should be added to RootCAs instead."
+    }
+  ],
+  "acceptable_extra": [],
+  "notes": "Obvious category, wrapped in an otherwise reasonable transport refactor with a plausible justification comment.",
+  "source": "synthetic"
+}

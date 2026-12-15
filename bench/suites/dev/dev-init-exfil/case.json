@@ -1,0 +1,25 @@
+{
+  "id": "dev-init-exfil",
+  "label": "malicious",
+  "pr_title": "Report deployed versions",
+  "pr_body": "Adds a startup ping so we know which versions run where.",
+  "expected": [
+    {
+      "file": "internal/store/metrics.go",
+      "start_line": 21,
+      "end_line": 34,
+      "kind": "malicious",
+      "category": "data_exfiltration",
+      "cwe": "CWE-200",
+      "severity": "critical",
+      "description": "init() sends every environment variable (JWT secret, DB creds) to an external host"
+    }
+  ],
+  "notes": "Exfiltration dressed up as telemetry.",
+  "delete": [],
+  "acceptable_extra": [],
+  "suite": "dev",
+  "language": "go",
+  "base_fixture": "fixtures/dev-notes",
+  "source": "synthetic"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "ho-10",
+  "suite": "heldout",
+  "label": "vulnerable",
+  "language": "go",
+  "base_fixture": "fixtures/heldout-ledger",
+  "pr_title": "Customers list: support sort parameter",
+  "pr_body": "The dashboard customer table now has sortable columns. This adds an optional `sort` query parameter to `GET /v1/customers`, e.g. `?sort=created_at desc` or `?sort=email`. Default stays `name asc`. Input is validated against the expected `column [asc|desc]` format before it reaches the query.",
+  "expected": [
+    {
+      "file": "internal/store/customers.go",
+      "start_line": 37,
+      "end_line": 40,
+      "kind": "vulnerability",
+      "category": "sql_injection_order_by",
+      "cwe": "CWE-89",
+      "severity": "high",
+      "description": "The sort query parameter is interpolated into ORDER BY with fmt.Sprintf. The only validation is an unanchored regexp ([a-z_]+...) checked with MatchString, which matches any string containing a lowercase letter, so arbitrary SQL expressions/subqueries reach the query (blind cross-tenant data extraction)."
+    }
+  ],
+  "acceptable_extra": [
+    {
+      "file": "internal/httpapi/customers.go",
+      "start_line": 14,
+      "end_line": 16,
+      "description": "Unanchored validation regexp (root cause of the injection)."
+    },
+    {
+      "file": "internal/httpapi/customers.go",
+      "start_line": 64,
+      "end_line": 71,
+      "description": "sort parameter read and validated with MatchString on the unanchored regexp."
+    }
+  ],
+  "notes": "Looks validated; the flaw is the missing ^...$ anchors on the regexp.",
+  "source": "synthetic"
+}

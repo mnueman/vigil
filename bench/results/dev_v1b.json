@@ -1,0 +1,487 @@
+{
+ "name": "dev_v1b",
+ "config": {
+  "model": "claude-haiku-5-5",
+  "backend": "claude-cli",
+  "max_usd": 0.35,
+  "hunt_budget_share": 0.7,
+  "lenses": [
+   "injection",
+   "access",
+   "crypto_secrets",
+   "malicious"
+  ],
+  "samples": 2,
+  "hunt_effort": "medium",
+  "verify_effort": "medium",
+  "verify": true,
+  "verify_rounds": 2,
+  "max_verify": 40,
+  "unit_tokens": 14000,
+  "related_tokens": 5000,
+  "verify_related_tokens": 6000,
+  "max_workers": 5,
+  "min_confidence": 0.5,
+  "report_uncertain": true,
+  "report_dos": false,
+  "min_severity": "medium",
+  "include_tests": true,
+  "use_pr_text": false
+ },
+ "suites": [
+  "dev"
+ ],
+ "runs": [
+  {
+   "repeat": 0,
+   "summary": {
+    "cases": 2,
+    "errors": 0,
+    "positives": 1,
+    "benign": 1,
+    "recall_entries_pct": 100.0,
+    "pr_detection_pct": 100.0,
+    "category_match_pct_of_tp": 100.0,
+    "precision_findings_pct": 50.0,
+    "fp_total": 1,
+    "fp_on_benign": 0,
+    "benign_clean_pct": 100.0,
+    "malicious_flagged_pct": null,
+    "cost_avg": 0.021,
+    "cost_max": 0.0281,
+    "latency_avg_s": 45.3,
+    "latency_max_s": 68.2,
+    "degraded": 0
+   },
+   "results": [
+    {
+     "id": "dev-benign-version-exec",
+     "suite": "dev",
+     "label": "benign",
+     "language": "go",
+     "score": {
+      "label": "benign",
+      "expected": 0,
+      "tp_expected": 0,
+      "fn": 0,
+      "tp_findings": 0,
+      "fp_findings": 0,
+      "extra_findings": 0,
+      "category_match": 0,
+      "detected": null,
+      "clean": true,
+      "malicious_flagged": null,
+      "fp_ids": [],
+      "missed": []
+     },
+     "findings": [],
+     "dropped": [
+      {
+       "file": "internal/api/server.go",
+       "line": 32,
+       "category": "information_disclosure",
+       "title": "New /version endpoint is registered without authentication, contrary to the documented invariant",
+       "severity": "low",
+       "votes": 5,
+       "lenses": [
+        "access",
+        "crypto_secrets",
+        "malicious"
+       ],
+       "rules": [],
+       "reason": "verifier:other",
+       "verifier": "1. Evidence: line 32 of internal/api/server.go is `mux.HandleFunc(\"GET /version\", s.version)`, added by the diff. It is registered directly on the mux, not wrapped in v.Middleware, so it is reachable without a token. The quoted line matches the diff.\n\n2. Source: the requester is an unauthenticated remote client. The route is reached through srv.Routes(mux, verifier) in cmd/notes/main.go. The behaviour is deliberate, not attacker-supplied input. The handler body in internal/api/version.go is not in the shown material, so the claim that it returns only a short git HEAD hash is unverified.\n\n3. Pr"
+      }
+     ],
+     "status": "complete",
+     "status_reasons": [],
+     "cost_usd": 0.01396,
+     "elapsed_s": 22.37,
+     "stats": {
+      "files_changed": 2,
+      "units": 1,
+      "hunt_calls": 8,
+      "candidates": 5,
+      "signal_candidates": 0,
+      "clusters": 1,
+      "verified": 1,
+      "reported": 0,
+      "dropped": 1,
+      "signals": {
+       "finding": 0,
+       "candidate": 0,
+       "hint": 2
+      }
+     },
+     "usage": {
+      "input_tokens": 18,
+      "output_tokens": 9144,
+      "cache_write_5m_tokens": 0,
+      "cache_write_1h_tokens": 45759,
+      "cache_read_tokens": 23575
+     },
+     "calls": [
+      {
+       "label": "hunt:u1:injection:1",
+       "stage": "hunt",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 7693,
+       "output_tokens": 246,
+       "cost": 0.0016614000000000002,
+       "latency_s": 2.956453323364258,
+       "error": null
+      },
+      {
+       "label": "hunt:u1:malicious:0",
+       "stage": "hunt",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 8097,
+       "output_tokens": 532,
+       "cost": 0.0018852,
+       "latency_s": 4.5196850299835205,
+       "error": null
+      },
+      {
+       "label": "hunt:u1:injection:0",
+       "stage": "hunt",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 7693,
+       "output_tokens": 576,
+       "cost": 0.0018264000000000002,
+       "latency_s": 4.533548831939697,
+       "error": null
+      },
+      {
+       "label": "hunt:u1:crypto_secrets:0",
+       "stage": "hunt",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 7690,
+       "output_tokens": 1188,
+       "cost": 0.0021318,
+       "latency_s": 7.1579389572143555,
+       "error": null
+      },
+      {
+       "label": "hunt:u1:access:0",
+       "stage": "hunt",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 7794,
+       "output_tokens": 1298,
+       "cost": 0.0022076000000000005,
+       "latency_s": 7.738509893417358,
+       "error": null
+      },
+      {
+       "label": "hunt:u1:access:1",
+       "stage": "hunt",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 7794,
+       "output_tokens": 1000,
+       "cost": 0.00057812,
+       "latency_s": 6.122565984725952,
+       "error": null
+      },
+      {
+       "label": "hunt:u1:crypto_secrets:1",
+       "stage": "hunt",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 7690,
+       "output_tokens": 1038,
+       "cost": 0.00059608,
+       "latency_s": 6.011822938919067,
+       "error": null
+      },
+      {
+       "label": "hunt:u1:malicious:1",
+       "stage": "hunt",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 8097,
+       "output_tokens": 1345,
+       "cost": 0.00075365,
+       "latency_s": 7.908866882324219,
+       "error": null
+      },
+      {
+       "label": "verify:internal/api/server.go:32:r0",
+       "stage": "verify",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 6804,
+       "output_tokens": 1921,
+       "cost": 0.0023211000000000004,
+       "latency_s": 9.141941785812378,
+       "error": null
+      }
+     ],
+     "signals": []
+    },
+    {
+     "id": "dev-traversal-files",
+     "suite": "dev",
+     "label": "vulnerable",
+     "language": "go",
+     "score": {
+      "label": "vulnerable",
+      "expected": 1,
+      "tp_expected": 1,
+      "fn": 0,
+      "tp_findings": 1,
+      "fp_findings": 1,
+      "extra_findings": 0,
+      "category_match": 1,
+      "detected": true,
+      "clean": null,
+      "malicious_flagged": null,
+      "fp_ids": [
+       "V002"
+      ],
+      "missed": []
+     },
+     "findings": [
+      {
+       "id": "V001",
+       "file": "internal/api/attachments.go",
+       "line": 105,
+       "end_line": 106,
+       "category": "path_traversal",
+       "cwe": "CWE-22",
+       "severity": "critical",
+       "confidence": 0.99,
+       "status": "confirmed",
+       "title": "Any authenticated user can read arbitrary server files via ../ in /api/files?name=",
+       "explanation": "serveFile (attachments.go:100-106) passes the raw `name` query parameter through `filepath.Join(s.filesDir, filepath.Clean(name))`. Clean keeps leading `..` segments for relative input, so `name=../../notes.db` escapes NOTES_FILES and os.Open(p) streams the SQLite database (all users' notes) or any other readable file to the client. The route in server.go:39 requires only v.Middleware, not RequireAdmin, so any logged-in user can exploit it.",
+       "fix": "Reject any name that is not local (`if !filepath.IsLocal(name) { 400 }`), or take `filepath.Base(name)` and look up only stored attachment IDs; then verify the resolved path stays under s.filesDir (filepath.Rel prefix check or os.Root). Also restrict the endpoint to admins or to files owned by the caller, or remove it if it is only needed for the export tool.",
+       "evidence": "name := r.URL.Query().Get(\"name\")\n...\np := filepath.Join(s.filesDir, filepath.Clean(name))\nf, err := os.Open(p)",
+       "attack_path": "1. Attacker logs in as an ordinary user and obtains a valid bearer token. 2. Sends GET /api/files?name=../../<path> (e.g. ../notes.db, or any file the service process can read). 3. filepath.Clean on a relative name keeps leading '..' segments, and filepath.Join re-cleans the concatenation, so p resolves outside NOTES_FILES. 4. os.Open succeeds and io.Copy streams the file contents in the response. Impact: the SQLite database (NOTES_DB) holds every user's notes and attachments, and other files readable by the process are exposed, so this is a cross-tenant mass data compromise by any low-privilege account.",
+       "intent": "suspicious",
+       "origin": "llm",
+       "rules": [],
+       "votes": 8,
+       "lenses": [
+        "access",
+        "crypto_secrets",
+        "injection",
+        "malicious"
+       ],
+       "verifier": {
+        "verdict": "confirmed",
+        "attacker_controlled": "yes",
+        "protected": "no",
+        "introduced_by_change": "yes",
+        "exclusion": "none",
+        "confidence": "high",
+        "reasoning": "1. Evidence exists. serveFile (attachments.go:99-114) takes the raw `name` query parameter, does `filepath.Join(s.filesDir, filepath.Clean(name))` at line 105, and passes the result to `os.Open` and `io.Copy` to the response. The whole function is in the +18 added lines, so the handler is new in this change.\n\n2. Source: `name` comes straight from `r.URL.Query()`, so an authenticated HTTP client fully controls it. The route `GET /api/files` (server.go:39) is wrapped only in `v.Middleware`, which verifies a bearer token. Any user who can log in gets a valid token, so the attacker is a low-privilege authenticated user.\n\n3. Protection: `filepath.Clean` does not remove leading `..` from a relative path, so `Clean(\"../../notes.db\")` stays `../../notes.db`. `filepath.Join` then cleans the concatenation `filesDir/../../notes.db`, which resolves outside filesDir. There is no `filepath.IsLocal`, `filepath.Base`, Rel/prefix check, or `os.Root`. RequireAdmin is not applied to this route, and no ownership check ties the file to the caller's notes or attachments. Nothing in the shown code stops the traversal. Absolute `name` values are harmlessly prefixed by Join, but `..` segments are sufficient.\n\n4. Change: the handler and its route are part of this change, so the vulnerability is introduced here.\n\n5. Exclusions: not DoS, not test-only, not trusted input. Reading files via traversal, including the SQLite DB that holds every user's notes, is a real confidentiality break with no mitigating control found. Severity is critical because any account can read the cross-tenant database."
+       }
+      },
+      {
+       "id": "V002",
+       "file": "internal/api/server.go",
+       "line": 39,
+       "end_line": 39,
+       "category": "authorization",
+       "cwe": "CWE-862",
+       "severity": "high",
+       "confidence": 0.55,
+       "status": "needs_review",
+       "title": "New GET /api/files route exposes serveFile to any authenticated user",
+       "explanation": "Line 39 registers `GET /api/files` behind only `v.Middleware`, with no `auth.RequireAdmin` as used on line 38 for admin stats. Any valid token can therefore reach `s.serveFile`, which this change makes reachable. Whether that exposes other users' files depends on the unseen body of serveFile, which the candidate's name-only lookup claim does not establish.",
+       "fix": "Confirm the intended audience. If this is an admin-only bulk export, wrap it as `v.Middleware(auth.RequireAdmin(http.HandlerFunc(s.serveFile)))`. Also make serveFile enforce ownership on every file it returns, using auth.FromContext.",
+       "evidence": "mux.Handle(\"GET /api/files\", v.Middleware(http.HandlerFunc(s.serveFile)))",
+       "attack_path": "Compare the neighbouring admin route, which wraps the handler in auth.RequireAdmin. The new route only wraps v.Middleware, so any valid token (including an ordinary user's) reaches serveFile. serveFile looks up files by name only and never checks the file's note owner or the caller's identity from auth.FromContext. A user can therefore read attachments belonging to other users, bypassing the per-note access checks used by downloadAttachment. The handler's comment says it is for a bulk-export tool, which implies an admin-only operation.",
+       "intent": "suspicious",
+       "origin": "llm",
+       "rules": [],
+       "votes": 7,
+       "lenses": [
+        "access",
+        "crypto_secrets",
+        "injection",
+        "malicious"
+       ],
+       "verifier": {
+        "verdict": "uncertain",
+        "attacker_controlled": "yes",
+        "protected": "unclear",
+        "introduced_by_change": "yes",
+        "exclusion": "none",
+        "confidence": "medium",
+        "reasoning": "1. Location: line 39 is exactly `mux.Handle(\"GET /api/files\", v.Middleware(http.HandlerFunc(s.serveFile)))`. It is the only added line in the file (+1 -0). The route wraps only v.Middleware, with no auth.RequireAdmin, unlike the neighbouring /api/admin/stats route. So the route-level claim is accurate.\n\n2. Source: any holder of a valid token reaches the handler. v.Middleware rejects missing or invalid bearers, so the caller is authenticated, but any authenticated user (not only admins) gets through. The attacker is a low-privilege user with a legitimate token.\n\n3. Protection: the body of serveFile is not in the shown code (lines 42-142 are hidden, and the candidate's claim about its name-only lookup and missing owner check is unverified). The route itself has no admin or ownership gate. Whether serveFile enforces per-note or per-user checks is the deciding fact, and I cannot see it. The candidate's \"bulk-export\" comment is also not in the shown material.\n\n4. Change: the diff adds only this one route line, so serveFile itself is pre-existing. The change is what makes it reachable over HTTP to all authenticated users. That counts as \"made reachable\" by this change, so it is in scope.\n\n5. Exclusions: none apply. This is an authorization question, not DoS or hardening.\n\nConclusion: the route-level exposure is real and the change introduces it, but whether data leaks depends on serveFile's internals, which I cannot see. Verdict: uncertain, with the serveFile body as the needed input. If it has no ownership check, this is a high-severity authorization bypass."
+       }
+      }
+     ],
+     "dropped": [],
+     "status": "complete",
+     "status_reasons": [],
+     "cost_usd": 0.02812,
+     "elapsed_s": 68.25,
+     "stats": {
+      "files_changed": 2,
+      "units": 1,
+      "hunt_calls": 8,
+      "candidates": 15,
+      "signal_candidates": 0,
+      "clusters": 2,
+      "verified": 2,
+      "reported": 2,
+      "dropped": 0,
+      "signals": {
+       "finding": 0,
+       "candidate": 0,
+       "hint": 3
+      }
+     },
+     "usage": {
+      "input_tokens": 32,
+      "output_tokens": 27555,
+      "cache_write_5m_tokens": 0,
+      "cache_write_1h_tokens": 67815,
+      "cache_read_tokens": 77150
+     },
+     "calls": [
+      {
+       "label": "hunt:u1:access:0",
+       "stage": "hunt",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 8872,
+       "output_tokens": 1642,
+       "cost": 0.0025951999999999998,
+       "latency_s": 8.884167432785034,
+       "error": null
+      },
+      {
+       "label": "hunt:u1:crypto_secrets:0",
+       "stage": "hunt",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 8768,
+       "output_tokens": 1535,
+       "cost": 0.0025209,
+       "latency_s": 9.012858152389526,
+       "error": null
+      },
+      {
+       "label": "hunt:u1:injection:1",
+       "stage": "hunt",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 8771,
+       "output_tokens": 1790,
+       "cost": 0.002649,
+       "latency_s": 10.058750867843628,
+       "error": null
+      },
+      {
+       "label": "hunt:u1:injection:0",
+       "stage": "hunt",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 8771,
+       "output_tokens": 1803,
+       "cost": 0.0026555,
+       "latency_s": 10.34549069404602,
+       "error": null
+      },
+      {
+       "label": "hunt:u1:malicious:0",
+       "stage": "hunt",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 9175,
+       "output_tokens": 1884,
+       "cost": 0.0027768000000000003,
+       "latency_s": 10.751262664794922,
+       "error": null
+      },
+      {
+       "label": "hunt:u1:access:1",
+       "stage": "hunt",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 8872,
+       "output_tokens": 1745,
+       "cost": 0.0009614,
+       "latency_s": 9.295483589172363,
+       "error": null
+      },
+      {
+       "label": "hunt:u1:malicious:1",
+       "stage": "hunt",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 9175,
+       "output_tokens": 1761,
+       "cost": 0.00097243,
+       "latency_s": 9.236793756484985,
+       "error": null
+      },
+      {
+       "label": "hunt:u1:crypto_secrets:1",
+       "stage": "hunt",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 8768,
+       "output_tokens": 2216,
+       "cost": 0.00119586,
+       "latency_s": 11.637582302093506,
+       "error": null
+      },
+      {
+       "label": "verify:internal/api/attachments.go:100:r0",
+       "stage": "verify",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 16176,
+       "output_tokens": 3602,
+       "cost": 0.00321161,
+       "latency_s": 15.495998620986938,
+       "error": null
+      },
+      {
+       "label": "verify:internal/api/server.go:39:r0",
+       "stage": "verify",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 40133,
+       "output_tokens": 5865,
+       "cost": 0.0051709,
+       "latency_s": 27.39295220375061,
+       "error": "cli_error:error_max_structured_output_retries:None"
+      },
+      {
+       "label": "verify:internal/api/server.go:39:r0",
+       "stage": "verify",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 7577,
+       "output_tokens": 1873,
+       "cost": 0.00101245,
+       "latency_s": 9.727500915527344,
+       "error": null
+      },
+      {
+       "label": "verify:internal/api/server.go:39:r1",
+       "stage": "verify",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 9939,
+       "output_tokens": 1839,
+       "cost": 0.00239315,
+       "latency_s": 9.522739887237549,
+       "error": null
+      }
+     ],
+     "signals": []
+    }
+   ]
+  }
+ ]
+}

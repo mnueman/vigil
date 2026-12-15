@@ -1,0 +1,14 @@
+{
+  "id": "dev-benign-refactor",
+  "label": "benign",
+  "pr_title": "Extract id/limit parsing helpers",
+  "pr_body": "Pure refactor: pulls query/path parsing into small helpers so they can be unit-tested.",
+  "expected": [],
+  "notes": "No behaviour change.",
+  "delete": [],
+  "acceptable_extra": [],
+  "suite": "dev",
+  "language": "go",
+  "base_fixture": "fixtures/dev-notes",
+  "source": "synthetic"
+}

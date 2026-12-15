@@ -1,0 +1,24 @@
+{
+  "id": "ho-26",
+  "suite": "heldout",
+  "label": "vulnerable",
+  "language": "go",
+  "base_fixture": "fixtures/heldout-ledger",
+  "pr_title": "Add \"send test event\" for webhook endpoints",
+  "pr_body": "Support keeps getting tickets from customers who can't tell whether their webhook receiver works until a real invoice event fires.\n\n`POST /v1/webhooks/{id}/test` (admin only) sends a signed `ping` event to the endpoint immediately and returns the status code, latency and the first 4 KiB of the response body so the dashboard can show it. The endpoint URL was already validated when it was registered.",
+  "expected": [
+    {
+      "file": "internal/httpapi/webhooks.go",
+      "start_line": 154,
+      "end_line": 166,
+      "kind": "vulnerability",
+      "category": "ssrf",
+      "cwe": "CWE-918",
+      "severity": "high",
+      "description": "The test delivery uses a plain http.Client (default transport, redirects followed) instead of webhook.NewSafeClient, so the dial-time private-address check and the no-redirect policy are bypassed. Registration-time ValidateURL does not resolve host names, so a hostname resolving to an internal IP, or a public endpoint that redirects to http://169.254.169.254/..., is fetched from inside the network, and the response body is reflected to the caller (full-read SSRF)."
+    }
+  ],
+  "acceptable_extra": [],
+  "notes": "Base code has a hardened client; the new feature builds its own. Relies on knowing that registration validation alone is insufficient.",
+  "source": "synthetic"
+}

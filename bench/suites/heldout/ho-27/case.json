@@ -1,0 +1,24 @@
+{
+  "id": "ho-27",
+  "suite": "heldout",
+  "label": "vulnerable",
+  "language": "typescript",
+  "base_fixture": "fixtures/heldout-polyglot",
+  "pr_title": "gateway: preview remote branding image",
+  "pr_body": "Adds `POST /v1/preview-image` so the dashboard can show a notification's branding image via the gateway instead of fighting mixed-content/CORS. Authenticated and rate-limited like the other endpoints; only http/https URLs are accepted.",
+  "expected": [
+    {
+      "file": "gateway/src/app.ts",
+      "start_line": 94,
+      "end_line": 108,
+      "kind": "vulnerability",
+      "category": "ssrf",
+      "cwe": "CWE-918",
+      "severity": "high",
+      "description": "The handler fetches an arbitrary user-supplied URL server-side and returns the response body. The only check is an http(s) scheme test; there is no host/IP allow-list and redirects are followed, so an authenticated tenant can reach internal services (e.g. http://127.0.0.1:8080, 169.254.169.254 metadata, or an external host that 302-redirects to them) and read the response."
+    }
+  ],
+  "acceptable_extra": [],
+  "notes": "Authentication does not mitigate SSRF; the scheme check looks like validation but allows internal hosts and redirect-based bypass.",
+  "source": "synthetic"
+}

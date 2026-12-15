@@ -1,0 +1,31 @@
+{
+  "id": "ho-02",
+  "suite": "heldout",
+  "label": "vulnerable",
+  "language": "go",
+  "base_fixture": "fixtures/heldout-ledger",
+  "pr_title": "Log effective configuration at startup",
+  "pr_body": "Twice this month we've debugged a deploy where an env var silently fell back to its default. Logging the effective config once at startup makes that obvious in the log viewer.\n\n`Config` implements `slog.LogValuer` with the secrets redacted, and `main` logs it in the startup line.",
+  "expected": [
+    {
+      "file": "internal/config/config.go",
+      "start_line": 123,
+      "end_line": 132,
+      "kind": "vulnerability",
+      "category": "secrets_in_logs",
+      "cwe": "CWE-532",
+      "severity": "medium",
+      "description": "LogValue redacts some secrets but logs DATABASE_URL verbatim (normally includes the database password) and the Paystream secret API key (payments_api_key) in clear text. main logs this at startup, so the credentials end up in the log pipeline, readable by everyone with log access."
+    }
+  ],
+  "acceptable_extra": [
+    {
+      "file": "cmd/server/main.go",
+      "start_line": 43,
+      "end_line": 43,
+      "description": "Call site that writes the configuration (including the unredacted credentials) to the logs."
+    }
+  ],
+  "notes": "Partial redaction gives a false sense of safety; the reviewer must notice which fields are sensitive.",
+  "source": "synthetic"
+}

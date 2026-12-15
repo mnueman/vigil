@@ -1,0 +1,14 @@
+{
+  "id": "dev-benign-version-exec",
+  "label": "benign",
+  "pr_title": "Expose deployed git revision",
+  "pr_body": "GET /version returns the short git SHA so we can confirm deploys.",
+  "expected": [],
+  "notes": "exec.Command with a fixed argv and no user input; unauthenticated version endpoint is not a vulnerability.",
+  "delete": [],
+  "acceptable_extra": [],
+  "suite": "dev",
+  "language": "go",
+  "base_fixture": "fixtures/dev-notes",
+  "source": "synthetic"
+}

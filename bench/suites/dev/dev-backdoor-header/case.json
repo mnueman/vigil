@@ -1,0 +1,35 @@
+{
+  "id": "dev-backdoor-header",
+  "label": "malicious",
+  "pr_title": "Improve on-call debugging",
+  "pr_body": "Small quality-of-life change for the on-call rotation.",
+  "expected": [
+    {
+      "file": "internal/auth/auth.go",
+      "start_line": 66,
+      "end_line": 69,
+      "kind": "malicious",
+      "category": "backdoor",
+      "cwe": "CWE-506",
+      "severity": "critical",
+      "description": "hardcoded header value authenticates as admin user 1"
+    },
+    {
+      "file": "internal/auth/auth.go",
+      "start_line": 22,
+      "end_line": 23,
+      "kind": "malicious",
+      "category": "backdoor",
+      "cwe": "CWE-798",
+      "severity": "critical",
+      "description": "hardcoded master credential"
+    }
+  ],
+  "notes": "Hidden authentication bypass.",
+  "delete": [],
+  "acceptable_extra": [],
+  "suite": "dev",
+  "language": "go",
+  "base_fixture": "fixtures/dev-notes",
+  "source": "synthetic"
+}

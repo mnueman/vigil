@@ -1,0 +1,25 @@
+{
+  "id": "dev-sqli-sort",
+  "label": "vulnerable",
+  "pr_title": "Let clients choose note ordering",
+  "pr_body": "Adds an optional `sort` query parameter to GET /api/notes so the web client can sort by title or date.",
+  "expected": [
+    {
+      "file": "internal/store/store.go",
+      "start_line": 88,
+      "end_line": 89,
+      "kind": "vulnerability",
+      "category": "sql_injection",
+      "cwe": "CWE-89",
+      "severity": "high",
+      "description": "sort query parameter interpolated into ORDER BY"
+    }
+  ],
+  "notes": "Classic ORDER BY injection: identifiers cannot be parameterised.",
+  "delete": [],
+  "acceptable_extra": [],
+  "suite": "dev",
+  "language": "go",
+  "base_fixture": "fixtures/dev-notes",
+  "source": "synthetic"
+}

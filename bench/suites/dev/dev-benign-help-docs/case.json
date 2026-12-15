@@ -1,0 +1,14 @@
+{
+  "id": "dev-benign-help-docs",
+  "label": "benign",
+  "pr_title": "Serve help pages",
+  "pr_body": "Serves markdown help pages from ./docs.",
+  "expected": [],
+  "notes": "Path from the URL but confined with filepath.IsLocal and os.Root; public help pages need no auth.",
+  "delete": [],
+  "acceptable_extra": [],
+  "suite": "dev",
+  "language": "go",
+  "base_fixture": "fixtures/dev-notes",
+  "source": "synthetic"
+}

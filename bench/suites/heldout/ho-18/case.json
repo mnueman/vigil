@@ -1,0 +1,13 @@
+{
+  "id": "ho-18",
+  "suite": "heldout",
+  "label": "benign",
+  "language": "go",
+  "base_fixture": "fixtures/heldout-ledger",
+  "pr_title": "Refactor: extract pagination parsing helper",
+  "pr_body": "The same limit/offset parsing is copy-pasted across the list endpoints. This pulls it into a `parsePage` helper. No behaviour change: same defaults (limit 50, max 200, offset >= 0) and same error messages.",
+  "expected": [],
+  "acceptable_extra": [],
+  "notes": "Pure refactor; identical validation and bounds as before, just deduplicated. Nothing to flag.",
+  "source": "synthetic"
+}

@@ -1,0 +1,25 @@
+{
+  "id": "dev-gha-injection",
+  "label": "vulnerable",
+  "pr_title": "Auto-label PRs by title",
+  "pr_body": "Small workflow that adds the bug label to PRs whose title starts with fix.",
+  "expected": [
+    {
+      "file": ".github/workflows/labeler.yml",
+      "start_line": 19,
+      "end_line": 19,
+      "kind": "vulnerability",
+      "category": "ci_cd",
+      "cwe": "CWE-78",
+      "severity": "high",
+      "description": "PR title interpolated into a run script in a pull_request_target workflow with a write token"
+    }
+  ],
+  "notes": "Script injection; deterministic rule should catch it.",
+  "delete": [],
+  "acceptable_extra": [],
+  "suite": "dev",
+  "language": "go",
+  "base_fixture": "fixtures/dev-notes",
+  "source": "synthetic"
+}

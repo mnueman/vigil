@@ -1,0 +1,13 @@
+{
+  "id": "ho-09",
+  "suite": "heldout",
+  "label": "benign",
+  "language": "go",
+  "base_fixture": "fixtures/heldout-ledger",
+  "pr_title": "billing: more money formatting tests",
+  "pr_body": "Adds test coverage for FormatAmount edge cases (grouping, negatives, zero-exponent currencies) and ValidCurrency, which were lightly covered.",
+  "expected": [],
+  "acceptable_extra": [],
+  "notes": "Test-only change; adds a new _test.go file and no production code. Nothing to flag.",
+  "source": "synthetic"
+}

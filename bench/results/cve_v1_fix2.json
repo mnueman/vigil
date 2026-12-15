@@ -1,0 +1,370 @@
+{
+ "name": "cve_v1_fix2",
+ "config": {
+  "model": "claude-haiku-5-5",
+  "backend": "claude-cli",
+  "max_usd": 0.35,
+  "hunt_budget_share": 0.7,
+  "lenses": [
+   "injection",
+   "access",
+   "crypto_secrets",
+   "malicious"
+  ],
+  "samples": 2,
+  "hunt_effort": "medium",
+  "verify_effort": "medium",
+  "verify": true,
+  "verify_rounds": 2,
+  "max_verify": 40,
+  "unit_tokens": 14000,
+  "related_tokens": 5000,
+  "verify_related_tokens": 6000,
+  "max_workers": 4,
+  "min_confidence": 0.5,
+  "report_uncertain": true,
+  "report_dos": false,
+  "min_severity": "medium",
+  "include_tests": true,
+  "use_pr_text": false
+ },
+ "suites": [
+  "cve"
+ ],
+ "runs": [
+  {
+   "repeat": 0,
+   "summary": {
+    "cases": 2,
+    "errors": 0,
+    "positives": 0,
+    "benign": 2,
+    "recall_entries_pct": null,
+    "pr_detection_pct": null,
+    "category_match_pct_of_tp": null,
+    "precision_findings_pct": null,
+    "fp_total": 0,
+    "fp_on_benign": 0,
+    "benign_clean_pct": 100.0,
+    "malicious_flagged_pct": null,
+    "cost_avg": 0.011,
+    "cost_max": 0.0164,
+    "latency_avg_s": 21.1,
+    "latency_max_s": 34.8,
+    "degraded": 0
+   },
+   "results": [
+    {
+     "id": "cve-GO-2026-5841-fix",
+     "suite": "cve",
+     "label": "benign",
+     "language": "go",
+     "score": {
+      "label": "benign",
+      "expected": 0,
+      "tp_expected": 0,
+      "fn": 0,
+      "tp_findings": 0,
+      "fp_findings": 0,
+      "extra_findings": 0,
+      "category_match": 0,
+      "detected": null,
+      "clean": true,
+      "malicious_flagged": null,
+      "fp_ids": [],
+      "missed": []
+     },
+     "findings": [],
+     "dropped": [],
+     "status": "complete",
+     "status_reasons": [],
+     "cost_usd": 0.00552,
+     "elapsed_s": 7.43,
+     "stats": {
+      "files_changed": 1,
+      "units": 1,
+      "hunt_calls": 8,
+      "candidates": 0,
+      "signal_candidates": 0,
+      "clusters": 0,
+      "verified": 0,
+      "reported": 0,
+      "dropped": 0,
+      "signals": {
+       "finding": 0,
+       "candidate": 0,
+       "hint": 1
+      }
+     },
+     "usage": {
+      "input_tokens": 16,
+      "output_tokens": 2158,
+      "cache_write_5m_tokens": 0,
+      "cache_write_1h_tokens": 20150,
+      "cache_read_tokens": 40630
+     },
+     "calls": [
+      {
+       "label": "hunt:u1:malicious:0",
+       "stage": "hunt",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 7878,
+       "output_tokens": 182,
+       "cost": 0.00118,
+       "latency_s": 2.322903633117676,
+       "error": null
+      },
+      {
+       "label": "hunt:u1:crypto_secrets:0",
+       "stage": "hunt",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 7471,
+       "output_tokens": 235,
+       "cost": 0.0011251000000000002,
+       "latency_s": 2.636354684829712,
+       "error": null
+      },
+      {
+       "label": "hunt:u1:injection:0",
+       "stage": "hunt",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 7474,
+       "output_tokens": 295,
+       "cost": 0.0011557000000000002,
+       "latency_s": 2.6949963569641113,
+       "error": null
+      },
+      {
+       "label": "hunt:u1:access:0",
+       "stage": "hunt",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 7575,
+       "output_tokens": 273,
+       "cost": 0.0011649000000000002,
+       "latency_s": 2.7607100009918213,
+       "error": null
+      },
+      {
+       "label": "hunt:u1:crypto_secrets:1",
+       "stage": "hunt",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 7471,
+       "output_tokens": 241,
+       "cost": 0.00019538999999999998,
+       "latency_s": 2.525162935256958,
+       "error": null
+      },
+      {
+       "label": "hunt:u1:injection:1",
+       "stage": "hunt",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 7474,
+       "output_tokens": 362,
+       "cost": 0.00025592000000000003,
+       "latency_s": 2.9768099784851074,
+       "error": null
+      },
+      {
+       "label": "hunt:u1:malicious:1",
+       "stage": "hunt",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 7878,
+       "output_tokens": 253,
+       "cost": 0.00020546,
+       "latency_s": 2.626142978668213,
+       "error": null
+      },
+      {
+       "label": "hunt:u1:access:1",
+       "stage": "hunt",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 7575,
+       "output_tokens": 317,
+       "cost": 0.00023443000000000002,
+       "latency_s": 3.057547092437744,
+       "error": null
+      }
+     ],
+     "signals": []
+    },
+    {
+     "id": "cve-GO-2026-5748-fix",
+     "suite": "cve",
+     "label": "benign",
+     "language": "go",
+     "score": {
+      "label": "benign",
+      "expected": 0,
+      "tp_expected": 0,
+      "fn": 0,
+      "tp_findings": 0,
+      "fp_findings": 0,
+      "extra_findings": 0,
+      "category_match": 0,
+      "detected": null,
+      "clean": true,
+      "malicious_flagged": null,
+      "fp_ids": [],
+      "missed": []
+     },
+     "findings": [],
+     "dropped": [
+      {
+       "file": "fs/ggml/gguf.go",
+       "line": 259,
+       "category": "integer_overflow",
+       "title": "Tensor bounds check can be defeated by uint64 wraparound",
+       "severity": "medium",
+       "votes": 6,
+       "lenses": [
+        "crypto_secrets",
+        "injection",
+        "malicious"
+       ],
+       "rules": [],
+       "reason": "verifier:not_security",
+       "verifier": "1. Location: lines 259-262 exist as quoted. The new check (added lines 248-262) computes tensorEnd = llm.tensorOffset + tensor.Offset + tensor.Size() in uint64 and compares it with fileSize. The raw sum can wrap, so the candidate's arithmetic is correct in principle.\n\n2. Source: tensor.Offset and shape come from the GGUF header, so a crafted file can set them. The file is a model the user pulls or loads, so the author controls the input.\n\n3./4. Impact of the wrap: Decode itself never uses tensor.Offset for seeking. The skip loop at lines 264-276 seeks by tensor.Size() only. So the wrap only le"
+      }
+     ],
+     "status": "complete",
+     "status_reasons": [],
+     "cost_usd": 0.0164,
+     "elapsed_s": 34.84,
+     "stats": {
+      "files_changed": 2,
+      "units": 1,
+      "hunt_calls": 8,
+      "candidates": 6,
+      "signal_candidates": 0,
+      "clusters": 1,
+      "verified": 1,
+      "reported": 0,
+      "dropped": 1,
+      "signals": {
+       "finding": 0,
+       "candidate": 0,
+       "hint": 0
+      }
+     },
+     "usage": {
+      "input_tokens": 18,
+      "output_tokens": 14336,
+      "cache_write_5m_tokens": 0,
+      "cache_write_1h_tokens": 43164,
+      "cache_read_tokens": 59351
+     },
+     "calls": [
+      {
+       "label": "hunt:u1:access:0",
+       "stage": "hunt",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 11579,
+       "output_tokens": 754,
+       "cost": 0.0022061999999999997,
+       "latency_s": 5.151778697967529,
+       "error": null
+      },
+      {
+       "label": "hunt:u1:crypto_secrets:0",
+       "stage": "hunt",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 11475,
+       "output_tokens": 1633,
+       "cost": 0.0026249,
+       "latency_s": 8.489875078201294,
+       "error": null
+      },
+      {
+       "label": "hunt:u1:malicious:0",
+       "stage": "hunt",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 11882,
+       "output_tokens": 1993,
+       "cost": 0.0028863,
+       "latency_s": 10.48343563079834,
+       "error": null
+      },
+      {
+       "label": "hunt:u1:injection:0",
+       "stage": "hunt",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 11478,
+       "output_tokens": 1892,
+       "cost": 0.002755,
+       "latency_s": 10.583511114120483,
+       "error": null
+      },
+      {
+       "label": "hunt:u1:access:1",
+       "stage": "hunt",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 11579,
+       "output_tokens": 441,
+       "cost": 0.00033647,
+       "latency_s": 3.596073865890503,
+       "error": null
+      },
+      {
+       "label": "hunt:u1:injection:1",
+       "stage": "hunt",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 11478,
+       "output_tokens": 1738,
+       "cost": 0.00098396,
+       "latency_s": 9.46738576889038,
+       "error": null
+      },
+      {
+       "label": "hunt:u1:crypto_secrets:1",
+       "stage": "hunt",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 11475,
+       "output_tokens": 1860,
+       "cost": 0.0010449300000000001,
+       "latency_s": 10.071955919265747,
+       "error": null
+      },
+      {
+       "label": "hunt:u1:malicious:1",
+       "stage": "hunt",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 11882,
+       "output_tokens": 1972,
+       "cost": 0.001105,
+       "latency_s": 11.120543479919434,
+       "error": null
+      },
+      {
+       "label": "verify:fs/ggml/gguf.go:259:r0",
+       "stage": "verify",
+       "model": "claude-haiku-5-5",
+       "backend": "claude-cli",
+       "prompt_tokens": 9705,
+       "output_tokens": 2053,
+       "cost": 0.0024533500000000004,
+       "latency_s": 10.63572883605957,
+       "error": null
+      }
+     ],
+     "signals": []
+    }
+   ]
+  }
+ ]
+}
