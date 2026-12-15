@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How Vigil reviews a PR</title>
+<meta name="claude:search" content="A plain-language explainer of how Vigil, an AI security reviewer for pull requests, works. A top-to-bottom flow diagram shows a code change passing through free pattern checks, eight AI readers, a quote check, voting, house rules and an independent judge before a report is written. Also shows test results and cost per review. Similar to a process flowchart or funnel diagram.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffe3dc,#1c1512);--ink:light-dark(#1a1817,#f4e9e4);--soft:light-dark(#5b514c,#c7b8b1);--teal:light-dark(#0d7680,#4fc3cc);--claret:light-dark(#990f3d,#ff7a9e);--card:light-dark(#fff6f3,#271e1a);--line:light-dark(#e9c7bd,#45352f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Libre Franklin",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.05;font-weight:800;margin:0 0 14px;max-width:22ch}
+h2{font-size:clamp(24px,3vw,32px);line-height:1.1;font-weight:800;margin:0 0 16px}
+p{margin:0 0 12px;max-width:68ch}
+.lede{font-size:18px;color:var(--soft)}
+.grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+figure{margin:0}
+svg{width:100%;height:auto;display:block}
+figcaption{font-size:14px;color:var(--soft);margin-top:10px}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.steps li{background:var(--card);border-radius:10px;padding:14px 16px}
+.steps b{display:block;font-size:17px}
+.steps span{color:var(--soft);font-size:15px}
+.steps i{font-style:normal;color:var(--teal);font-weight:600}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-top:8px}
+.stat{border-top:3px solid var(--ink);padding-top:10px}
+.stat strong{display:block;font-size:clamp(34px,5vw,48px);line-height:1;font-weight:800}
+.stat.good strong{color:var(--teal)}
+.stat span{font-size:15px;color:var(--soft)}
+.note{font-size:14px;color:var(--soft);margin-top:18px}
+.dark{background:var(--ink);color:var(--bg)}
+.dark p{color:inherit;opacity:.85}
+</style>
+</head>
+<body>
+
+<header class="band">
+<div class="wrap">
+<h1>Vigil reads every pull request like a small security team</h1>
+<p class="lede">Cheap automatic checks first, then eight AI readers each looking for one kind of problem, then an independent judge who has to be convinced. Only what survives reaches the developer. A typical review costs about 2 cents and takes under a minute.</p>
+</div>
+</header>
+
+<section class="band" style="padding-top:0">
+<div class="wrap grid">
+<figure>
+<svg viewBox="0 0 640 1130" role="img" aria-label="Flow of a Vigil review: a code change passes through free pattern checks, is cut into pieces, read by eight AI readers, quote-checked, grouped and voted on, filtered by house rules and judged independently before a report is written. Rejected suspicions drop out to the right at three points.">
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker>
+<marker id="ahc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--claret)"/></marker>
+</defs>
+<g id="flow" font-family="Libre Franklin, system-ui, sans-serif"></g>
+</svg>
+<figcaption>Read top to bottom. Each red arrow is a point where suspicions are thrown away. Steps in teal use the AI; the rest are plain code and cost nothing.</figcaption>
+</figure>
+
+<ol class="steps" id="steps"></ol>
+</div>
+</section>
+
+<section class="band dark">
+<div class="wrap">
+<h2>How well it works so far</h2>
+<p>Measured on 40 test pull requests written by a separate agent that Vigil's builder never looked at: real-looking Go services plus some Python, TypeScript and Rust, with planted bugs, planted sabotage and harmless changes mixed together.</p>
+<div class="stats">
+<div class="stat good"><strong>26 of 27</strong><span>bad pull requests caught (the one miss was in Rust)</span></div>
+<div class="stat good"><strong>8 of 8</strong><span>deliberate sabotage attempts called out as possibly malicious</span></div>
+<div class="stat good"><strong>0 of 13</strong><span>harmless pull requests wrongly flagged</span></div>
+<div class="stat"><strong>2¢</strong><span>average cost per review, against a hard limit of 35¢</span></div>
+</div>
+<p class="note">On 20 real Go security bugs from late 2026 it caught 19, with no false alarms on the 20 matching fixes. Each test set has been run only a few times, and results move a little from run to run.</p>
+</div>
+</section>
+
+<script>
+{
+const S=[
+ {t:"A pull request arrives",s:"the code change to review",k:"in"},
+ {t:"Free alarm checks",s:"pattern scans, no AI, zero cost",k:"code"},
+ {t:"Cut into bite-size pieces",s:"each change + the code it touches",k:"code"},
+ {t:"Eight specialist readers",s:"4 kinds of problem × 2 reads each",k:"ai"},
+ {t:"Check the quotes",s:"claims must quote real code",k:"code",d:"made-up quotes"},
+ {t:"Group and count votes",s:"same problem, several readers",k:"code"},
+ {t:"House rules",s:"things we never report",k:"code",d:"out of scope"},
+ {t:"Independent judge",s:"fresh AI with more context decides",k:"ai",d:"not a real problem"},
+ {t:"Report to the developer",s:"PR comment + GitHub code scanning",k:"out"}
+];
+const L=["diff","alerts + pieces","pieces, riskiest first","up to ~80 suspicions","grounded suspicions","a few distinct problems","worth judging","confirmed or needs a human"];
+const x=40,w=400,h=78,g=46,top=20;
+let o="";
+S.forEach((b,i)=>{
+ const y=top+i*(h+g);
+ const ai=b.k==="ai",end=b.k==="in"||b.k==="out";
+ const fill=ai?"var(--teal)":end?"var(--ink)":"var(--card)";
+ const tc=ai||end?"var(--bg)":"var(--ink)";
+ o+=`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10" fill="${fill}" stroke="${ai||end?"none":"var(--line)"}"/>`;
+ o+=`<text x="${x+20}" y="${y+33}" font-size="19" font-weight="800" fill="${tc}">${b.t}</text>`;
+ o+=`<text x="${x+20}" y="${y+58}" font-size="15" fill="${tc}" opacity=".85">${b.s}</text>`;
+ if(i<S.length-1){
+  const y1=y+h,y2=y+h+g;
+  o+=`<line x1="${x+w/2}" y1="${y1}" x2="${x+w/2}" y2="${y2-2}" stroke="currentColor" stroke-width="2" marker-end="url(#ah)"/>`;
+  o+=`<text x="${x+w/2+12}" y="${y1+g/2+5}" font-size="13" fill="var(--soft)">${L[i]}</text>`;
+ }
+ if(b.d){
+  const yy=y+h/2;
+  o+=`<line x1="${x+w}" y1="${yy}" x2="${x+w+58}" y2="${yy}" stroke="var(--claret)" stroke-width="2.5" marker-end="url(#ahc)"/>`;
+  o+=`<text x="${x+w+66}" y="${yy-4}" font-size="14" font-weight="600" fill="var(--claret)">thrown out:</text>`;
+  o+=`<text x="${x+w+66}" y="${yy+14}" font-size="14" fill="var(--claret)">${b.d}</text>`;
+ }
+});
+// second-opinion loop beside the judge
+const jy=top+7*(h+g);
+o+=`<rect x="${x+w+60}" y="${jy+h/2+26}" width="136" height="52" rx="8" fill="none" stroke="var(--teal)" stroke-width="2" stroke-dasharray="5 4"/>`;
+o+=`<text x="${x+w+70}" y="${jy+h/2+47}" font-size="13" font-weight="600" fill="var(--teal)">6+ of 8 agreed?</text>`;
+o+=`<text x="${x+w+70}" y="${jy+h/2+66}" font-size="13" fill="var(--teal)">second judge first</text>`;
+// budget rail
+const by=top+3*(h+g);
+o+=`<rect x="${x+w+60}" y="${by+4}" width="120" height="70" rx="8" fill="none" stroke="currentColor" stroke-dasharray="4 4"/>`;
+o+=`<text x="${x+w+72}" y="${by+30}" font-size="14" font-weight="800" fill="currentColor">35¢ hard cap</text>`;
+o+=`<text x="${x+w+72}" y="${by+50}" font-size="13" fill="var(--soft)">every AI call</text>`;
+o+=`<text x="${x+w+72}" y="${by+66}" font-size="13" fill="var(--soft)">is pre-paid</text>`;
+document.getElementById("flow").innerHTML=o;
+
+const D=[
+ ["A pull request arrives","Vigil gets the before and after versions of the code. It never runs the code or trusts any settings inside the PR, so a malicious change can't take over the reviewer."],
+ ["Free alarm checks","Simple pattern scans catch the obvious tricks instantly: invisible or look-alike characters, passwords pasted into code, code that sends data to an outside server, risky build-pipeline changes, comments trying to sweet-talk an AI reviewer, and deleted safety checks. Some of these are reported straight away."],
+ ["Cut into bite-size pieces","Each changed area is packaged with the code around it: who calls it, what it calls, the data types it uses. The riskiest pieces (login code, database access, build scripts) go first."],
+ ["Eight specialist readers","Claude Haiku reads each piece eight times, each read wearing one hat: break-ins through user input, who-is-allowed-to-do-what, secrets and encryption, and deliberate sabotage. Each hat reads twice, because real problems keep showing up and imagined ones usually don't."],
+ ["Check the quotes","Every suspicion must quote the exact line of code it is about. If that line doesn't exist, the AI made it up and the suspicion is dropped."],
+ ["Group and count votes","Several readers often spot the same problem. Those are merged into one, and the number of readers who found it becomes a confidence score."],
+ ["House rules","A fixed list of things Vigil never reports, enforced in code rather than just asked of the AI: slow-downs, style advice, test files, documentation, and other noise that wastes a developer's time."],
+ ["Independent judge","A fresh AI call that hasn't seen the readers' reasoning gets more surrounding code and decides: real, not real, or unsure. If the change deleted a safety check, the judge has to show the protection still exists instead of assuming it does. If the judge says no to something nearly every reader agreed on, a second judge takes a look (this last step is still being tested)."],
+ ["Report to the developer","Plain-English findings with the exact lines, why it matters and how to fix it, as a PR comment and in GitHub's code-scanning format. If any part couldn't be reviewed (the AI refused, or the budget ran out), the report says so instead of pretending everything is fine."]
+];
+document.getElementById("steps").innerHTML=D.map(([a,b],i)=>`<li><b>${a}${[3,7].includes(i)?' <i>· AI</i>':''}</b><span>${b}</span></li>`).join("");
+}
+</script>
+</body>
+</html>
