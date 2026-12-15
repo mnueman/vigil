@@ -508,7 +508,7 @@ class Reviewer:
         elif any(m.intent == "suspicious" for m in cl.members):
             intent = "suspicious"
         return Finding(
-            id="", file=r.file, line=line, end_line=max(line, r.end_line), category=cat, cwe=default_cwe(cat),
+            id="", file=r.file, line=line, end_line=max(line, r.end_line), category=cat, cwe=_cwe(v, cat),
             severity=sev, confidence=conf, status=status,
             title=((v or {}).get("title") or r.title)[:240],
             explanation=((v or {}).get("explanation") or r.attack_path or r.title)[:1500],
@@ -575,3 +575,11 @@ def _cites(a: Finding, b: Finding) -> bool:
         if abs(int(m.group(1)) - b.line) <= 3:
             return True
     return False
+
+
+def _cwe(v: dict | None, cat: str) -> str:
+    """The verifier's specific CWE when it is well-formed, else the category default."""
+    import re as _re
+    c = str((v or {}).get("cwe") or "").strip().upper()
+    m = _re.fullmatch(r"(?:CWE-)?(\d{1,4})", c)
+    return f"CWE-{m.group(1)}" if m else default_cwe(cat)

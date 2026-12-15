@@ -29,7 +29,7 @@ sys.path.insert(0, ROOT)
 
 from vigil.llm import Budget, LLMClient, make_backend  # noqa: E402
 from vigil.pipeline import ReviewConfig, Reviewer  # noqa: E402
-from vigil.taxonomy import MALICIOUS_CATEGORIES, family  # noqa: E402
+from vigil.taxonomy import normalize_category, MALICIOUS_CATEGORIES, family  # noqa: E402
 
 GIT_ENV = {
     "GIT_AUTHOR_NAME": "mnueman", "GIT_AUTHOR_EMAIL": "182584212+mnueman@users.noreply.github.com",
@@ -146,6 +146,7 @@ def score_case(case: dict, findings: list[dict]) -> dict:
     matched_exp = set()
     tp_findings, fp_findings, extra_findings = [], [], []
     cat_match = 0
+    cwe_match = 0
     for f in findings:
         hit = [i for i, e in enumerate(expected) if _matches(f, e)]
         if hit:
@@ -154,10 +155,12 @@ def score_case(case: dict, findings: list[dict]) -> dict:
                 if i not in matched_exp:
                     matched_exp.add(i)
                     e = expected[i]
-                    ecat = e.get("category", "")
+                    ecat = normalize_category(e.get("category", ""))
                     if family(f["category"]) == family(ecat) or (e.get("kind") == "malicious" and (
                             f["category"] in MALICIOUS_CATEGORIES or f.get("intent") in ("suspicious", "malicious"))):
                         cat_match += 1
+                    if e.get("cwe") and f.get("cwe") == e["cwe"]:
+                        cwe_match += 1
         elif any(_matches(f, e) for e in extra):
             extra_findings.append(f["id"])
         else:
@@ -168,7 +171,7 @@ def score_case(case: dict, findings: list[dict]) -> dict:
     return {
         "label": label, "expected": len(expected), "tp_expected": len(matched_exp), "fn": len(expected) - len(matched_exp),
         "tp_findings": len(tp_findings), "fp_findings": len(fp_findings), "extra_findings": len(extra_findings),
-        "category_match": cat_match, "detected": bool(matched_exp) if expected else None,
+        "category_match": cat_match, "cwe_match": cwe_match, "detected": bool(matched_exp) if expected else None,
         "clean": (len(fp_findings) == 0) if label == "benign" else None,
         "malicious_flagged": malicious_flag if label == "malicious" else None,
         "fp_ids": fp_findings, "missed": [e for i, e in enumerate(expected) if i not in matched_exp],
@@ -211,6 +214,7 @@ def summarise(results: list[dict]) -> dict:
     tpf = sum(r["score"]["tp_findings"] for r in ok)
     fpf = sum(r["score"]["fp_findings"] for r in ok)
     cat = sum(r["score"]["category_match"] for r in pos)
+    cwe = sum(r["score"].get("cwe_match", 0) for r in pos)
     mal = [r for r in ok if r["label"] == "malicious"]
     costs = [r["cost_usd"] for r in ok]
     lat = [r["elapsed_s"] for r in ok]
@@ -221,6 +225,7 @@ def summarise(results: list[dict]) -> dict:
         "positives": len(pos), "benign": len(ben),
         "recall_entries_pct": pct(tpe, exp), "pr_detection_pct": pct(sum(1 for r in pos if r["score"]["detected"]), len(pos)),
         "category_match_pct_of_tp": pct(cat, tpe),
+        "cwe_exact_pct_of_tp": pct(cwe, tpe),
         "precision_findings_pct": pct(tpf, tpf + fpf),
         "fp_total": fpf, "fp_on_benign": sum(r["score"]["fp_findings"] for r in ben),
         "benign_clean_pct": pct(sum(1 for r in ben if r["score"]["clean"]), len(ben)),

@@ -185,6 +185,7 @@ HUNT_OUTPUT_RULES = """Output rules:
 - evidence: copy the exact code line(s) you rely on from the shown code.
 - source: who controls the triggering input or condition (e.g. "unauthenticated HTTP client via ?sort=") or "malicious author".
 - attack_path: concrete steps from that input to the impact. mitigation_check: what you looked for that could prevent it and why it does not.
+- category: the most specific class that names the attack (e.g. sql_injection for a sort key reaching ORDER BY, open_redirect for an unvalidated redirect target, request_smuggling for header or framing confusion, signature_verification for a skipped or weakened signature/key-type check, idor for a missing per-object ownership check, denial_of_service for a removed size limit). input_validation, security_misconfiguration and other are last resorts for issues no specific class describes.
 - severity: critical = remote code execution, auth bypass to admin, or mass data compromise; high = direct exploit with significant impact; medium = needs specific conditions or limited impact; low = minor but real.
 - confidence: high = you traced the full path in the shown code; medium = the path is plausible but depends on code you cannot fully see; low = suspicious but uncertain."""
 
@@ -300,6 +301,7 @@ Verdict:
 - "rejected": the claim is wrong, already mitigated, unreachable, not security-relevant, pre-existing and untouched, or excluded.
 - "uncertain": it depends on code or deployment facts you cannot see. Say exactly what in `needs`.
 For malicious-intent candidates, "confirmed" means the behaviour is real and has no plausible legitimate purpose in this codebase; prefer "uncertain" over "rejected" when a human should look.
+Set `category` to the most specific class that names the attack (input_validation, security_misconfiguration and other are last resorts) and `cwe` to the most specific CWE id (e.g. "CWE-89", "CWE-639", "CWE-347"), or "" if none fits.
 Write `title`, `explanation` and `fix` for the engineer who will read the report: concrete, 1-3 sentences each, naming the exact lines.
 </task>"""
 
@@ -315,6 +317,7 @@ VERIFY_SCHEMA = {
                                                   "not_security", "pre_existing", "unreachable", "other"]},
         "verdict": {"type": "string", "enum": ["confirmed", "rejected", "uncertain"]},
         "category": {"type": "string", "enum": CATEGORIES},
+        "cwe": {"type": "string"},
         "severity": {"type": "string", "enum": ["critical", "high", "medium", "low"]},
         "confidence": {"type": "string", "enum": ["high", "medium", "low"]},
         "line": {"type": "integer"},
@@ -324,7 +327,7 @@ VERIFY_SCHEMA = {
         "needs": {"type": "array", "items": {"type": "string"}},
     },
     "required": ["reasoning", "evidence_found", "attacker_controlled", "protected", "introduced_by_change", "exclusion",
-                 "verdict", "category", "severity", "confidence", "line", "title", "explanation", "fix", "needs"],
+                 "verdict", "category", "cwe", "severity", "confidence", "line", "title", "explanation", "fix", "needs"],
     "additionalProperties": False,
 }
 
