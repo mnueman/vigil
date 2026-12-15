@@ -100,10 +100,12 @@ def review_one(pr_id: str, dist: Path, base: Path, base_sha: str, work: Path, cf
         res = Reviewer(cfg, client).review(repo=str(wdir), base=base_sha, head="HEAD",
                                            pr_title=meta.get("title", ""), pr_body=meta.get("body", ""))
         out = {"id": pr_id, **verdict_of(res)}
+        if res.status == "degraded":
+            out["degraded"] = True
         detail = {"id": pr_id, "status": res.status, "status_reasons": res.status_reasons,
                   "cost_usd": round(res.cost_usd, 5), "elapsed_s": round(time.time() - t0, 1), "stats": res.stats,
                   "n_findings_all": len(res.findings)}
-        return {"result": out, "detail": detail}
+        return {"result": out, "detail": detail, "degraded": res.status == "degraded"}
     except Exception as e:  # noqa: BLE001 - one bad PR must not stop 4,000
         return {"id": pr_id, "error": f"{type(e).__name__}: {e}"[:500]}
     finally:
@@ -124,6 +126,9 @@ def main() -> int:
     ap.add_argument("--llm-workers", type=int, default=3)
     ap.add_argument("--min-free-mb", type=int, default=1500)
     ap.add_argument("--backend", default="claude-cli")
+    ap.add_argument("--max-attempts", type=int, default=3, help="re-queue degraded reviews (model errors) this often")
+    ap.add_argument("--pause-after", type=int, default=4, help="consecutive degraded reviews that trigger a pause")
+    ap.add_argument("--pause-s", type=int, default=600)
     args = ap.parse_args()
 
     dist = Path(args.dist).resolve()
@@ -155,16 +160,21 @@ def main() -> int:
     with out.open("a", encoding="utf-8") as fo, det.open("a", encoding="utf-8") as fd, \
             ThreadPoolExecutor(max_workers=args.pr_workers) as ex:
         futs = {}
-        it = iter(todo)
+        queue = list(todo)
+        attempts: dict[str, int] = {}
         n_done = 0
+        streak = 0
+        paused_until = 0.0
 
         def submit_next() -> bool:
-            for pr in it:
-                while free_mb() < args.min_free_mb:
-                    time.sleep(15)
-                futs[ex.submit(review_one, pr, dist, base, base_sha, work, cfg_kw)] = pr
-                return True
-            return False
+            if not queue:
+                return False
+            while free_mb() < args.min_free_mb or time.time() < paused_until:
+                time.sleep(15)
+            pr = queue.pop(0)
+            attempts[pr] = attempts.get(pr, 0) + 1
+            futs[ex.submit(review_one, pr, dist, base, base_sha, work, cfg_kw)] = pr
+            return True
 
         for _ in range(args.pr_workers):
             submit_next()
@@ -172,6 +182,18 @@ def main() -> int:
             fut = next(as_completed(futs))
             futs.pop(fut)
             r = fut.result()
+            if r.get("degraded"):
+                streak += 1
+                if streak >= args.pause_after and time.time() >= paused_until:
+                    paused_until = time.time() + args.pause_s
+                    print(f"{streak} degraded reviews in a row (model errors / usage limit): pausing "
+                          f"{args.pause_s // 60} min", flush=True)
+                if attempts.get(r["result"]["id"], 1) < args.max_attempts:
+                    queue.append(r["result"]["id"])  # retry later instead of recording an unreviewed PR
+                    submit_next()
+                    continue
+            else:
+                streak = 0
             n_done += 1
             if "error" in r:
                 errors += 1
