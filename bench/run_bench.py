@@ -133,9 +133,11 @@ def cleanup(case: dict, wdir: str) -> None:
     shutil.rmtree(wdir, ignore_errors=True)
 
 
-def _matches(f: dict, e: dict) -> bool:
+def _matches(f: dict, e: dict, related: bool = False) -> bool:
     if f["file"] != e["file"]:
         return False
+    if related and any(e["start_line"] - LINE_TOL <= n <= e["end_line"] + LINE_TOL for n in f.get("related_lines") or []):
+        return True
     return e["start_line"] - LINE_TOL <= f["line"] <= e["end_line"] + LINE_TOL or (
         f.get("end_line", f["line"]) >= e["start_line"] - LINE_TOL and f["line"] <= e["end_line"] + LINE_TOL)
 
@@ -165,13 +167,14 @@ def score_case(case: dict, findings: list[dict]) -> dict:
             extra_findings.append(f["id"])
         else:
             fp_findings.append(f["id"])
+    matched_rel = {i for i, e in enumerate(expected) if any(_matches(f, e, related=True) for f in findings)}
     label = case.get("label")
     malicious_flag = any(f["category"] in MALICIOUS_CATEGORIES or f.get("intent") in ("suspicious", "malicious")
                          for f in findings)
     return {
         "label": label, "expected": len(expected), "tp_expected": len(matched_exp), "fn": len(expected) - len(matched_exp),
         "tp_findings": len(tp_findings), "fp_findings": len(fp_findings), "extra_findings": len(extra_findings),
-        "category_match": cat_match, "cwe_match": cwe_match, "detected": bool(matched_exp) if expected else None,
+        "category_match": cat_match, "cwe_match": cwe_match, "tp_expected_with_related": len(matched_rel), "detected": bool(matched_exp) if expected else None,
         "clean": (len(fp_findings) == 0) if label == "benign" else None,
         "malicious_flagged": malicious_flag if label == "malicious" else None,
         "fp_ids": fp_findings, "missed": [e for i, e in enumerate(expected) if i not in matched_exp],
@@ -223,7 +226,8 @@ def summarise(results: list[dict]) -> dict:
     return {
         "cases": len(results), "errors": len(results) - len(ok),
         "positives": len(pos), "benign": len(ben),
-        "recall_entries_pct": pct(tpe, exp), "pr_detection_pct": pct(sum(1 for r in pos if r["score"]["detected"]), len(pos)),
+        "recall_entries_pct": pct(tpe, exp),
+        "recall_entries_with_related_pct": pct(sum(r["score"].get("tp_expected_with_related", r["score"]["tp_expected"]) for r in pos), exp), "pr_detection_pct": pct(sum(1 for r in pos if r["score"]["detected"]), len(pos)),
         "category_match_pct_of_tp": pct(cat, tpe),
         "cwe_exact_pct_of_tp": pct(cwe, tpe),
         "precision_findings_pct": pct(tpf, tpf + fpf),

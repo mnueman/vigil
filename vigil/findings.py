@@ -238,6 +238,7 @@ class Finding:
     lenses: list[str] = field(default_factory=list)
     verifier: dict = field(default_factory=dict)
     removed_guards: list[str] = field(default_factory=list)
+    related_lines: list[int] = field(default_factory=list)   # other places in the same file with the same root cause
 
     def to_dict(self) -> dict:
         return asdict(self)

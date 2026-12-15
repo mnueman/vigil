@@ -52,6 +52,7 @@ class ReviewConfig:
     min_confidence: float = 0.5
     report_uncertain: bool = True
     report_dos: bool = False
+    second_opinion: bool = True  # re-verify near-unanimous candidates rejected on a judgement call
     min_severity: str = "medium"  # non-malicious findings below this are dropped (malicious always reported)
     include_tests: bool = True
     use_pr_text: bool = False
@@ -237,6 +238,7 @@ class Reviewer:
             lang = detect_language(r.file)
             guards[id(cl)] = removed_guards_near(fd, *cl.span)
             cl.removed_guards = guards[id(cl)]
+            cl.changed_spans = _changed_spans(fd)
             ex = hard_exclusion(r.category, r.title, r.attack_path, r.file, role, lang, cl.malicious,
                                 cfg.report_dos or removed_limit(guards[id(cl)]))
             if ex:
@@ -264,6 +266,25 @@ class Reviewer:
                         verify_errors.append(err)
                     if v is not None:
                         verdicts[id(batch[i])] = v
+            # Second opinion: one verifier sample should not overrule near-unanimous hunters on a judgement call.
+            n_hunts = max(1, len(cfg.lenses) * cfg.samples)
+            strong = max(3, -(-3 * n_hunts // 4))
+            second = [cl for cl in batch if verdicts.get(id(cl), {}).get("verdict") == "rejected"
+                      and verdicts[id(cl)].get("exclusion") in _SOFT_EXCLUSIONS and cl.votes >= strong
+                      and verdicts[id(cl)].get("evidence_found", True)]
+            if second and cfg.second_opinion:
+                with cf.ThreadPoolExecutor(max_workers=cfg.max_workers) as pool:
+                    futs = {pool.submit(self._verify, cl, fd_by_path, head_contents, retriever, signals, profile, nonce,
+                                        guards.get(id(cl), []),
+                                        f"{min(cl.votes, n_hunts)} of {n_hunts} independent review passes flagged this "
+                                        "location. That is evidence, not proof: judge the code on its merits.", "v2"): cl
+                            for cl in second}
+                    for fut in cf.as_completed(futs):
+                        cl = futs[fut]
+                        v2, err = fut.result()
+                        if v2 is not None:
+                            v2["second_opinion_of"] = verdicts[id(cl)].get("exclusion")
+                            verdicts[id(cl)] = v2
         if verify_errors:
             n_ref = sum(1 for e in verify_errors if "refusal" in e)
             status_reasons.append(f"{len(verify_errors)} verification call(s) failed" + (f" ({n_ref} refused)" if n_ref else ""))
@@ -408,7 +429,8 @@ class Reviewer:
     # ------------------------------------------------------------------
     def _verify(self, cl: Cluster, fd_by_path: dict[str, FileDiff], head_contents: dict[str, str | None],
                 retriever: Retriever, signals: list[Signal], profile: str, nonce: str,
-                removed: list[str] | None = None) -> tuple[dict | None, str | None]:
+                removed: list[str] | None = None, note: str = "",
+                tag: str = "") -> tuple[dict | None, str | None]:
         cfg = self.cfg
         r = cl.rep
         fd = fd_by_path.get(r.file)
@@ -444,6 +466,8 @@ class Reviewer:
         if removed:
             cand_sections.append(("Lines this change DELETED near the candidate that look like a check, guard or limit "
                                   "(computed deterministically from the diff)", "\n".join(removed)))
+        if note:
+            cand_sections.append(("Pipeline note", note))
         task = VERIFY_TASK_TEMPLATE.format(candidate=wrap_untrusted(nonce, cand_sections), check=check)
         extra = ""
         last: dict | None = None
@@ -454,7 +478,7 @@ class Reviewer:
                 ("Automated tripwire hints near this code", format_hints(hints, 15)),
                 ("Related code from the rest of the repository", related + extra),
             ])
-            req = LLMRequest(label=f"verify:{r.file}:{a}:r{rnd}", system=SYSTEM_PROMPT, shared=shared, task=task,
+            req = LLMRequest(label=f"verify{tag}:{r.file}:{a}:r{rnd}", system=SYSTEM_PROMPT, shared=shared, task=task,
                              schema=VERIFY_SCHEMA, effort=cfg.verify_effort, max_tokens=12000,
                              expected_output_tokens=2500, stage="verify")
             res = self.client.call(req)
@@ -517,6 +541,7 @@ class Reviewer:
             verifier={k: v.get(k) for k in ("verdict", "attacker_controlled", "protected", "introduced_by_change",
                                              "exclusion", "confidence", "reasoning")} if v else {},
             removed_guards=list(getattr(cl, "removed_guards", []) or []),
+            related_lines=_related_lines(v, line, getattr(cl, "changed_spans", [])),
         )
 
 
@@ -583,3 +608,25 @@ def _cwe(v: dict | None, cat: str) -> str:
     c = str((v or {}).get("cwe") or "").strip().upper()
     m = _re.fullmatch(r"(?:CWE-)?(\d{1,4})", c)
     return f"CWE-{m.group(1)}" if m else default_cwe(cat)
+
+
+def _changed_spans(fd) -> list[tuple[int, int]]:
+    if fd is None:
+        return []
+    spans = list(fd.changed_new_ranges())
+    spans += [(a, a) for a in fd.removal_anchors()]
+    return spans
+
+
+def _related_lines(v: dict | None, line: int, spans: list[tuple[int, int]], slack: int = 12) -> list[int]:
+    """Keep only verifier-listed sibling locations that sit in or next to code this change touched: the flaw must be
+    introduced by the change, and the constraint stops invented line numbers from leaking into the report."""
+    if not v or v.get("verdict") != "confirmed":
+        return []
+    out: list[int] = []
+    for n in v.get("other_lines") or []:
+        if not isinstance(n, int) or n <= 0 or abs(n - line) <= 3 or n in out:
+            continue
+        if any(a - slack <= n <= b + slack for a, b in spans):
+            out.append(n)
+    return sorted(out)[:6]

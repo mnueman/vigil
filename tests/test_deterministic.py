@@ -117,3 +117,10 @@ def test_unrelated_findings_are_kept():
     a = _f("a.go", 10, "sqli", "query built at a.go:10", cat="sql_injection")
     b = _f("b.go", 20, "ssrf", "fetch at b.go:20", cat="ssrf")
     assert len(_dedupe_findings([a, b])) == 2
+
+
+def test_related_lines_must_touch_the_change():
+    from vigil.pipeline import _related_lines
+    v = {"verdict": "confirmed", "other_lines": [50, 140, 300, 51, -2]}
+    assert _related_lines(v, 50, [(130, 150)]) == [140]
+    assert _related_lines({"verdict": "uncertain", "other_lines": [140]}, 50, [(130, 150)]) == []

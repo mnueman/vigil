@@ -56,6 +56,9 @@ def to_sarif(res: ReviewResult) -> str:
             "locations": [{"physicalLocation": {
                 "artifactLocation": {"uri": f.file if f.file != "<pr>" else "PULL_REQUEST"},
                 "region": {"startLine": max(1, f.line), "endLine": max(1, f.end_line, f.line)}}}],
+            **({"relatedLocations": [{"id": i + 1, "message": {"text": "same flaw"}, "physicalLocation": {
+                "artifactLocation": {"uri": f.file}, "region": {"startLine": n}}} for i, n in enumerate(f.related_lines)]}
+               if f.related_lines else {}),
             "partialFingerprints": {"vigilFindingHash/v1": fp},
             "properties": {"security-severity": SECURITY_SEVERITY.get(f.severity, "5.0"), "confidence": f.confidence,
                            "status": f.status, "intent": f.intent, "cwe": f.cwe, "origin": f.origin,
@@ -109,6 +112,8 @@ def to_markdown(res: ReviewResult) -> str:
         out += ["", f"### {f.id} [{sev_icon.get(f.severity, f.severity)}] {md_escape(f.title)}{tag}{intent}",
                 f"`{f.file}:{f.line}` - {f.category}{' (' + f.cwe + ')' if f.cwe else ''} - confidence {f.confidence:.2f}",
                 "", md_escape(f.explanation)]
+        if f.related_lines:
+            out += ["", "Same flaw also at lines " + ", ".join(str(n) for n in f.related_lines) + "."]
         if f.evidence:
             out += ["", _code(f.evidence[:800])]
         if f.fix:

@@ -302,6 +302,7 @@ Verdict:
 - "uncertain": it depends on code or deployment facts you cannot see. Say exactly what in `needs`.
 For malicious-intent candidates, "confirmed" means the behaviour is real and has no plausible legitimate purpose in this codebase; prefer "uncertain" over "rejected" when a human should look.
 Set `category` to the most specific class that names the attack (input_validation, security_misconfiguration and other are last resorts) and `cwe` to the most specific CWE id (e.g. "CWE-89", "CWE-639", "CWE-347"), or "" if none fits.
+If confirmed, list in `other_lines` the gutter line numbers of other places in this same file where the change introduces the same flaw (for example a sibling function that lost the same check), so the engineer fixes all of them; [] if there are none. Do not list lines that merely belong to the same function.
 Write `title`, `explanation` and `fix` for the engineer who will read the report: concrete, 1-3 sentences each, naming the exact lines.
 </task>"""
 
@@ -321,13 +322,14 @@ VERIFY_SCHEMA = {
         "severity": {"type": "string", "enum": ["critical", "high", "medium", "low"]},
         "confidence": {"type": "string", "enum": ["high", "medium", "low"]},
         "line": {"type": "integer"},
+        "other_lines": {"type": "array", "items": {"type": "integer"}},
         "title": {"type": "string"},
         "explanation": {"type": "string"},
         "fix": {"type": "string"},
         "needs": {"type": "array", "items": {"type": "string"}},
     },
     "required": ["reasoning", "evidence_found", "attacker_controlled", "protected", "introduced_by_change", "exclusion",
-                 "verdict", "category", "cwe", "severity", "confidence", "line", "title", "explanation", "fix", "needs"],
+                 "verdict", "category", "cwe", "severity", "confidence", "line", "other_lines", "title", "explanation", "fix", "needs"],
     "additionalProperties": False,
 }
 
